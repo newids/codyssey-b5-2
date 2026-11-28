@@ -1,0 +1,20 @@
+# [평가 항목 1-6] SEARCH / SEARCH --author / LOG --sort-by=date|author
+init "Alice"
+commit "Initial commit"
+user "Bob"
+commit "Fix login bug"
+user "Alice"
+commit "Add login page"
+user "Carol"
+commit "Update README"
+user "Bob"
+commit "Refactor payment module"
+search login
+search "LOGIN"
+search "login bug"
+search --author=Bob
+search --author="alice"
+search nothing
+log --sort-by=date
+log --sort-by=author
+quit

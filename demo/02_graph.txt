@@ -1,0 +1,29 @@
+# [평가 항목 1-4, 1-5] PATH(최단·사전순·No path) / ANCESTORS (merge 포함 DAG)
+init "Alice"
+commit "Initial commit"
+branch feature
+switch feature
+commit "Add login feature"
+commit "Add login test"
+switch main
+commit "Add payment feature"
+merge feature
+commit "Release v1"
+log
+# 무방향 최단 경로: login test -> merge -> payment (길이 2, 공통 조상 경유 길이 3보다 짧음)
+path da1122f a2b633d
+# 형제 브랜치 커밋: 공통 조상을 거쳐 감
+path 806ef5d a2b633d
+# 같은 커밋이면 경로는 자기 자신
+path 05123e5 05123e5
+# 모든 조상 (merge 다이아몬드에서도 중복 없음)
+ancestors 6c57917
+ancestors 05123e5
+# 루트가 2개인 끊어진 그래프 -> No path
+init "Alice"
+branch orphan
+commit "A on main"
+switch orphan
+commit "B on orphan"
+path c64eb8f cb184f8
+quit

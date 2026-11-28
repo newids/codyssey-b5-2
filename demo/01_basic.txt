@@ -1,0 +1,15 @@
+# [평가 항목 1-1~1-3] INIT / BRANCH / SWITCH / COMMIT / LOG  (결과 예시 재현)
+init "Alice"
+status
+commit "Initial commit"
+branch feature
+switch feature
+commit "Add login feature"
+switch main
+commit "Add payment feature"
+status
+log
+path 05123e5 56701b8
+search "login"
+log --sort-by=author
+quit

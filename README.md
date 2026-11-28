@@ -1,1 +1,173 @@
-# codyssey-b5-2
+# Mini Git
+
+커밋 그래프(DAG), 역색인, 정렬 알고리즘을 직접 구현한 CLI 기반 Mini Git입니다. (B5-2 미션)
+
+파일 내용은 추적하지 않고 **커밋 메타데이터(hash, message, author, timestamp, parents)** 만 메모리에서 관리합니다.
+
+## 실행
+
+```bash
+python main.py                      # Python 3.10 이상, 외부 패키지 없음
+python main.py < demo/01_basic.txt  # 시나리오 파일로 시연 (명령도 함께 출력됨)
+bash demo/run_all.sh                # 모든 시연 시나리오 실행
+python -m unittest discover -s tests -t . -v   # 테스트 (44개)
+```
+
+## 명령어
+
+명령어는 대소문자를 구분하지 않습니다. 공백이 들어간 인자는 따옴표로 감쌉니다(`commit "Add login feature"`).
+
+| 명령 | 동작 |
+| --- | --- |
+| `init <user_name>` | 저장소 초기화, `main` 브랜치 생성, HEAD → main, 현재 사용자 설정 |
+| `branch <name>` | 현재 HEAD 커밋을 가리키는 브랜치 생성 |
+| `switch <name>` | HEAD를 해당 브랜치로 이동 |
+| `commit <message>` | 현재 HEAD를 부모로 커밋 생성, 역색인 갱신 |
+| `log` | 부모가 항상 자식보다 먼저 나오는 위상 정렬 순서 |
+| `log --sort-by=date\|author` | 직접 구현한 안정 병합 정렬로 정렬 |
+| `path <hash1> <hash2>` | 무방향 최단 경로(사전순 최소), 없으면 `No path` |
+| `ancestors <hash>` | 도달 가능한 모든 조상 (가까운 순) |
+| `search <keyword>` | 키워드 역색인 검색 (여러 단어면 AND) |
+| `search --author=<name>` | 작성자 역색인 검색 |
+| `status` | 현재 브랜치 / HEAD 커밋 / 사용자 / 브랜치 목록 (확장) |
+| `user <name>` | 저장소를 유지한 채 현재 작성자 변경 (확장, 여러 작성자 시연용) |
+| `merge <branch>` | 부모가 2개인 merge 커밋 생성 (보너스) |
+| `diff <file1> <file2>` | LCS 기반 줄 단위 비교 (보너스) |
+| `bench` | 정렬 알고리즘 3종 실행 시간 비교 (보너스) |
+| `help`, `exit`, `quit` | 도움말 / 종료 (Ctrl+D도 종료) |
+
+### 실행 예시
+
+```text
+mini-git> init "Alice"
+Initialized repository.
+Current branch: main
+Current user: Alice
+
+mini-git> commit "Initial commit"
+[main 05123e5] Initial commit
+
+mini-git> branch feature
+Created branch: feature
+
+mini-git> switch feature
+Switched to branch: feature
+
+mini-git> commit "Add login feature"
+[feature 806ef5d] Add login feature
+
+mini-git> switch main
+Switched to branch: main
+
+mini-git> commit "Add payment feature"
+[main 56701b8] Add payment feature
+
+mini-git> log
+commit 05123e5 (Alice, 2024-01-15 09:00:00) [main]
+Initial commit
+commit 806ef5d (Alice, 2024-01-15 09:15:00) [feature] <- 05123e5
+Add login feature
+commit 56701b8 (Alice, 2024-01-15 09:30:00) [main] <- 05123e5
+Add payment feature
+
+mini-git> path 806ef5d 56701b8
+Path: 806ef5d -> 05123e5 -> 56701b8
+
+mini-git> search "LOGIN"
+Found 1 commit:
+- 806ef5d: Add login feature (Alice)
+```
+
+시각은 실제 실행 시각으로 찍힙니다(위 예시는 설명용 시각). LOG 한 항목은 `commit <hash> (<author>, <timestamp>) [생성 브랜치] <- <부모 hash들>` 다음 줄에 메시지입니다.
+
+### 에러 메시지
+
+| 상황 | 출력 |
+| --- | --- |
+| 인자 개수 오류, 따옴표 짝 불일치, 잘못된 옵션 | `Invalid args` |
+| 없는 브랜치 | `Unknown branch: <name>` |
+| 없는 커밋 hash | `Unknown commit: <hash>` |
+| 이미 있는 브랜치 | `Branch already exists: <name>` |
+| 없는 명령 | `Unknown command: <name>` |
+| `init` 전 명령 | `Not initialized. Run: init <user_name>` |
+
+## 구조
+
+```text
+main.py                    REPL (입력 → execute → print)
+mini_git/
+  commit.py                Commit(frozen dataclass), make_hash
+  repository.py            커밋 저장소·브랜치·HEAD·사용자·역색인 (상태 + 조율)
+  graph.py                 build_children, bfs_distances, topological_order, shortest_path, ancestors
+  min_heap.py              직접 구현한 이진 최소 힙 (위상 정렬 준비 목록)
+  sorting.py               merge_sort(사용), quick_sort, insertion_sort(비교용)
+  inverted_index.py        InvertedIndex, tokenize, intersect
+  parser.py                shlex 기반 파서, --key=value 옵션
+  commands.py              명령 핸들러, 출력 포맷, 에러 메시지
+  diff.py / benchmark.py   보너스
+tests/                     unittest 44개 (단위 + CLI 통합 + REPL)
+demo/                      시연 시나리오 5개 + run_all.sh
+docs/                      수행 가이드, 학습 정리, 평가 답변서
+```
+
+## 설계 결정
+
+| 항목 | 결정 |
+| --- | --- |
+| 커밋 저장소 | `dict[hash, Commit]`, 평균 O(1) 조회. 커밋은 `frozen=True`로 불변 |
+| HEAD | 브랜치 **이름**을 가리킴 (HEAD → branch → commit). 브랜치는 `dict[name, hash \| None]` |
+| hash 생성 | `sha1(f"{seq}\|{author}\|{message}")` 앞 7자리. seq가 매번 달라 중복이 사실상 없고, 앞 7자리가 이미 있으면 길이를 1씩 늘려 **중복을 보장적으로 차단**. 시각을 넣지 않아 같은 입력이면 같은 hash(재현 가능한 시연·테스트) |
+| 역색인 갱신 시점 | 커밋 생성 직후 즉시(쓰기 시 색인). 토큰 = `message.split()` + `lower()`. 작성자도 소문자 키 |
+| 중복 토큰 | `"fix fix bug"`처럼 반복돼도 posting 목록 끝이 같은 hash면 추가하지 않음 |
+| LOG 순서 | Kahn 위상 정렬. 준비된 커밋이 여럿이면 생성 순번(seq)이 작은 것부터 (최소 힙) |
+| `--sort-by` 동률 | date: `(timestamp, seq)` / author: `(author 소문자, timestamp, seq)` |
+| PATH 동률 | goal에서 BFS로 거리표 → start부터 "거리가 1 줄어드는 이웃 중 가장 작은 hash"를 탐욕 선택 |
+| 따옴표 없는 여러 단어 | `commit Add login` → 인자 2개이므로 `Invalid args` (명세의 따옴표 규칙을 엄격히 적용) |
+| merge | 대상이 현재 커밋의 조상이면 `Already up to date.`, 그 외에는 fast-forward 없이 항상 merge 커밋 생성 |
+| 재귀 | 탐색·퀵 정렬 모두 큐/스택 반복 구현 (재귀 한도 회피). 병합 정렬 재귀 깊이는 log n |
+
+## 시간복잡도
+
+V = 커밋 수, E = 부모 간선 수, L = 메시지 토큰 수, k = 결과 수
+
+| 명령 | 자료구조 / 알고리즘 | 시간 |
+| --- | --- | --- |
+| COMMIT | dict 삽입 + 역색인 갱신 | O(L) |
+| BRANCH / SWITCH | dict | O(1) |
+| LOG | Kahn 위상 정렬 + 최소 힙 | O((V + E) log V) |
+| LOG --sort-by | 병합 정렬 (안정) | 평균·최악 O(V log V) |
+| PATH | 무방향 BFS + 탐욕 선택 | O(V + E) |
+| ANCESTORS | 부모 방향 BFS + visited | O(V + E) |
+| SEARCH | 역색인 조회 | O(1 + k), 여러 단어면 O(Σ 목록 길이) |
+
+## 정렬 알고리즘 비교 (보너스, `bench`)
+
+| 알고리즘 | 평균 | 최악 | 안정 |
+| --- | --- | --- | --- |
+| 병합 정렬 (사용) | O(n log n) | O(n log n) | O |
+| 퀵 정렬 (첫 원소 피벗) | O(n log n) | O(n²) — 정렬된 입력 | 일반적인 제자리 구현은 X |
+| 삽입 정렬 | O(n²) | O(n²), 최선 O(n) | O |
+
+측정 예시 (Apple Silicon, Python 3.13, ms):
+
+| 입력 | n | merge | quick | insertion |
+| --- | ---: | ---: | ---: | ---: |
+| random | 1000 | 2.26 | 1.88 | 25.41 |
+| random | 3000 | 7.74 | 6.77 | 240.46 |
+| sorted | 1000 | 1.54 | 67.54 | 0.16 |
+| sorted | 3000 | 5.10 | 590.21 | 0.47 |
+
+무작위 입력에서는 퀵·병합이 비슷하고 삽입 정렬은 n²로 늘어납니다. 정렬된 입력에서는 퀵 정렬이 최악(n²)으로, 삽입 정렬이 최선(n)으로 바뀝니다. 병합 정렬은 입력과 무관하게 안정적이라 LOG 정렬에 채택했습니다.
+
+## 제약 준수 확인
+
+```bash
+grep -rnE "sorted\(|\.sort\(|heapq|networkx" --include='*.py' .   # docstring 2줄(“미사용” 명시) 외 결과 없음
+```
+
+## 문서
+
+- `docs/01_GUIDE.md` 수행 가이드
+- `docs/02_LEARNING.md` 학습 정리
+- `docs/03_EVALUATION.md` 예상 질문
+- `docs/04_ANSWERS.md` **평가문항별 답변서 + 시연 순서**

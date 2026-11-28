@@ -1,0 +1,16 @@
+# 표준 에러 메시지
+log
+init
+init "Alice"
+log
+commit "unclosed
+commit Add login
+switch nope
+branch main
+ancestors zzzz
+path zzzz yyyy
+log --sort-by=size
+search --author=
+foo
+help
+quit
