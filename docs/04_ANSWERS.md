@@ -10,8 +10,20 @@ python main.py < demo/02_graph.txt     # 항목 1-4, 1-5
 python main.py < demo/03_search_sort.txt  # 항목 1-6
 python main.py < demo/04_errors.txt    # 에러 메시지
 python main.py < demo/05_bonus.txt     # merge / diff / bench
-python -m unittest discover -s tests -t . -v   # 44개 테스트
+python -m unittest discover -s tests -t . -v   # 53개 테스트
 ```
+
+`demo/motion/index.html`(시연 재생기)을 브라우저로 열면 같은 명령을 단계별 그림으로 보여 줄 수 있습니다. 주소 끝에 아래 값을 붙이면 해당 장에서 시작합니다.
+
+| 평가 항목 | 재생기 위치 |
+| --- | --- |
+| 1-1 INIT / 1-2 BRANCH·SWITCH·COMMIT | `#e1-1` / `#e1-2` |
+| 1-3 LOG (3-2 위상 정렬) | `#e1-3`, merge가 있는 이력은 `#e1-3m` |
+| 1-4 PATH (3-3 BFS) | `#e1-4`, `No path`는 `#e1-4n`, 동률은 `#b1b` |
+| 1-5 ANCESTORS | `#e1-5` |
+| 1-6 SEARCH (2-3, 3-5 역색인) | `#e1-6a`, `#e1-6b` |
+| 1-6 정렬 (3-4 정렬 알고리즘) | `#e1-6c`, 실행 시간 비교는 `#b3` |
+| 에러 메시지 / MERGE / DIFF | `#x1` / `#b1` / `#b2` |
 
 ---
 
@@ -195,4 +207,4 @@ python -m unittest discover -s tests -t . -v   # 44개 테스트
 | `No path` 시연 | 첫 커밋 전에 브랜치를 만들어 루트 2개를 생성 |
 | 재귀 한도 | BFS와 퀵 정렬은 반복문으로 구현. 정렬된 입력 3000개로 테스트 |
 | 테스트 재현성 | `clock` 주입(가짜 시계), 결정적 hash |
-| 커버리지 | unittest 44개, 라인 커버리지 99% |
+| 커버리지 | unittest 53개, 라인 커버리지 99% |

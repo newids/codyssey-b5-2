@@ -10,8 +10,29 @@
 python main.py                      # Python 3.10 이상, 외부 패키지 없음
 python main.py < demo/01_basic.txt  # 시나리오 파일로 시연 (명령도 함께 출력됨)
 bash demo/run_all.sh                # 모든 시연 시나리오 실행
-python -m unittest discover -s tests -t . -v   # 테스트 (44개)
+python -m unittest discover -s tests -t . -v   # 테스트 (53개)
 ```
+
+## 시연 재생기
+
+온라인: <https://newids.github.io/codyssey-b5-2/> (`main`에 푸시하면 테스트를 통과한 뒤 자동 배포)
+
+`demo/motion/index.html`을 브라우저로 열면 `demo/0*.txt`의 명령이 실행되면서 커밋 그래프, 브랜치, 역색인, BFS 큐, 위상 정렬 준비 목록이 바뀌는 과정을 한 단계씩 볼 수 있습니다. 서버나 설치가 필요 없는 파일 하나이고, 인터넷이 없으면 글꼴만 기본 글꼴로 바뀝니다.
+
+```bash
+open demo/motion/index.html              # macOS (Windows는 start, Linux는 xdg-open)
+python3 demo/motion/build_motion.py      # 엔진, 시나리오, 템플릿을 고친 뒤 다시 만들기
+```
+
+| 조작 | 동작 |
+| --- | --- |
+| 스페이스 | 재생 / 일시 정지 |
+| ← → | 이전 / 다음 단계 |
+| Enter | 다음 명령 |
+| `명령마다 멈춤` 버튼 | 명령 하나가 끝날 때마다 멈춤. 질문을 받으며 진행할 때 사용 |
+| 아래쪽 장 버튼, 주소 끝의 `#e1-4` | 평가 항목으로 바로 이동 |
+
+화면의 상태와 출력은 실제 엔진을 실행한 기록입니다. 시각은 15분씩 가는 가짜 시계를 쓰고, `bench`의 실행 시간은 한 번 측정해 둔 값입니다. 시나리오 파일에 명령을 더하면 `demo/motion/scenario.py`의 장 구성도 고쳐야 합니다.
 
 ## 명령어
 
@@ -105,8 +126,9 @@ mini_git/
   parser.py                shlex 기반 파서, --key=value 옵션
   commands.py              명령 핸들러, 출력 포맷, 에러 메시지
   diff.py / benchmark.py   보너스
-tests/                     unittest 44개 (단위 + CLI 통합 + REPL)
+tests/                     unittest 53개 (단위 + CLI 통합 + REPL + 시연 재생기)
 demo/                      시연 시나리오 5개 + run_all.sh
+  motion/                  시연 재생기 (index.html, 생성기, 템플릿)
 docs/                      수행 가이드, 학습 정리, 평가 답변서
 ```
 
