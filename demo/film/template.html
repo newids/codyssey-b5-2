@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Mini Git 수행 과정과 결과</title>
+<meta name="description" content="수행 가이드의 Step 1부터 9까지 Mini Git을 쌓아 올리고 실행 결과를 확인하는 모션 그래픽.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#0a0d18;color:#eef1ff;font:16px/1.4 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;display:flex;flex-direction:column}
+#film{flex:1;min-height:0;width:100%;display:block;cursor:pointer}
+#film text{white-space:pre}
+.s{font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+.m{font-family:"IBM Plex Mono",Menlo,Consolas,"IBM Plex Sans KR","Apple SD Gothic Neo",monospace}
+#bar{display:flex;align-items:center;gap:16px;padding:10px 20px}
+#bar button{font:inherit;font-weight:600;color:inherit;background:#22326f;border:1px solid #33406e;border-radius:8px;min-height:44px;min-width:104px;cursor:pointer}
+#seek{flex:1;min-width:0;height:44px;accent-color:#8ea6ff;cursor:pointer}
+#clock{font-variant-numeric:tabular-nums;white-space:nowrap}
+:focus-visible{outline:3px solid #8ea6ff;outline-offset:2px}
+body.capture #bar{display:none}
+@media(max-width:620px){#bar{flex-wrap:wrap}#seek{order:3;flex-basis:100%}}
+</style>
+</head>
+<body>
+<svg id="film" viewBox="0 0 1920 1080" role="img" aria-label="Mini Git을 단계별로 만들고 실행하는 모션 그래픽"></svg>
+<div id="bar">
+ <button id="play">재생</button>
+ <input id="seek" type="range" min="0" step="0.01" value="0" aria-label="재생 위치">
+ <span id="clock"></span>
+</div>
+<script>
+{
+const DATA=/*DATA*/null;
+/*SCRIPTS*/
+}
+</script>
+</body>
+</html>

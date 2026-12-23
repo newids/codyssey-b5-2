@@ -10,7 +10,7 @@
 python main.py                      # Python 3.10 이상, 외부 패키지 없음
 python main.py < demo/01_basic.txt  # 시나리오 파일로 시연 (명령도 함께 출력됨)
 bash demo/run_all.sh                # 모든 시연 시나리오 실행
-python -m unittest discover -s tests -t . -v   # 테스트 (53개)
+python -m unittest discover -s tests -t . -v   # 테스트 (57개)
 ```
 
 ## 시연 재생기
@@ -33,6 +33,17 @@ python3 demo/motion/build_motion.py      # 엔진, 시나리오, 템플릿을 �
 | 아래쪽 장 버튼, 주소 끝의 `#e1-4` | 평가 항목으로 바로 이동 |
 
 화면의 상태와 출력은 실제 엔진을 실행한 기록입니다. 시각은 15분씩 가는 가짜 시계를 쓰고, `bench`의 실행 시간은 한 번 측정해 둔 값입니다. 시나리오 파일에 명령을 더하면 `demo/motion/scenario.py`의 장 구성도 고쳐야 합니다.
+
+## 수행 과정 영상
+
+`demo/film/mini-git-guide.mp4`는 `docs/01_GUIDE.md`의 Step 1~9를 순서대로 쌓고 실행 결과, 보너스, 테스트까지 보여 주는 2분 35초 모션 그래픽입니다(소리 없음). `demo/film/index.html`을 브라우저로 열면 같은 내용을 재생 위치를 옮겨 가며 볼 수 있습니다.
+
+```bash
+python3 demo/film/build_film.py      # 엔진을 실행해 index.html을 다시 만들기
+python3 demo/film/render_film.py     # mp4로 녹화 (playwright의 chromium과 ffmpeg 필요)
+```
+
+hash, 출력, 정렬 순서, 체크리스트 결과는 엔진을 실행해 얻은 값이고, `bench`의 실행 시간은 시연 재생기와 같은 측정값입니다.
 
 ## 명령어
 
@@ -126,9 +137,10 @@ mini_git/
   parser.py                shlex 기반 파서, --key=value 옵션
   commands.py              명령 핸들러, 출력 포맷, 에러 메시지
   diff.py / benchmark.py   보너스
-tests/                     unittest 53개 (단위 + CLI 통합 + REPL + 시연 재생기)
+tests/                     unittest 57개 (단위 + CLI 통합 + REPL + 시연 재생기와 영상)
 demo/                      시연 시나리오 5개 + run_all.sh
   motion/                  시연 재생기 (index.html, 생성기, 템플릿)
+  film/                    수행 과정 영상 (mp4, index.html, 생성기, 녹화기)
 docs/                      수행 가이드, 학습 정리, 평가 답변서
 ```
 
