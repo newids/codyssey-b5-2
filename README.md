@@ -36,12 +36,14 @@ python3 demo/player/build_motion.py      # 엔진, 시나리오, 템플릿을 �
 
 ## 수행 과정 영상
 
-`demo/video/mini-git-guide.mp4`는 `docs/01_GUIDE.md`의 Step 1~9를 순서대로 쌓고 실행 결과, 보너스, 테스트까지 보여 주는 3분 모션 그래픽입니다(소리 없음). `demo/video/index.html`을 브라우저로 열면 같은 내용을 재생 위치를 옮겨 가며 볼 수 있습니다.
+[mini-git-guide.mp4](https://newids.github.io/codyssey-b5-2/video/mini-git-guide.mp4)는 `docs/01_GUIDE.md`의 Step 1~9를 순서대로 쌓고 실행 결과, 보너스, 테스트까지 보여 주는 3분 모션 그래픽입니다(소리 없음). `demo/video/index.html`을 브라우저로 열면 같은 내용을 재생 위치를 옮겨 가며 볼 수 있습니다.
 
 ```bash
 python3 demo/video/build_film.py      # 엔진을 실행해 index.html을 다시 만들기
 python3 demo/video/render_film.py     # mp4로 녹화 (playwright의 chromium과 ffmpeg 필요)
 ```
+
+mp4는 저장소에 넣지 않습니다. `main`에 푸시하면 GitHub Actions가 녹화해 위 주소에 올리고, `index.html`이나 `render_film.py`가 바뀌지 않았으면 전에 녹화한 파일을 다시 씁니다.
 
 hash, 출력, 정렬 순서, 체크리스트 결과는 엔진을 실행해 얻은 값이고, `bench`의 실행 시간은 시연 재생기와 같은 측정값입니다. 카드에 보이는 코드와 모듈 연결도 `mini_git/` 소스에서 읽습니다.
 
@@ -153,7 +155,7 @@ mini_git/
 tests/                     unittest 59개 (단위 + CLI 통합 + REPL + 시연 재생기와 영상)
 demo/                      시연 시나리오 5개 + run_all.sh
   player/                  시연 재생기 (index.html, 생성기, 템플릿)
-  video/                   수행 과정 영상 (mp4, index.html, 생성기, 녹화기)
+  video/                   수행 과정 영상 (index.html, 생성기, 녹화기)
 docs/                      수행 가이드, 학습 정리, 평가 답변서
 ```
 
