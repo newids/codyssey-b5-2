@@ -1,4 +1,4 @@
-/* 결과: 시나리오 실행, 보너스, 테스트와 체크리스트, 마무리 */
+/* 결과: 시나리오 실행, 보너스 */
 const heading=(t,title,sub)=>rise(text(80,130,title,{size:64,weight:700,fill:C.snow}),t,.1)+rise(text(80,188,sub,{size:32,fill:C.fog}),t,.25);
 
 /* 명령마다 [입력 시작, 결과 표시] 시각을 앞에서부터 쌓는다 */
@@ -14,7 +14,7 @@ function terminal(t){
   const body=lines.map((l,i)=>{const y=TERM[1]+62+sum(heights.slice(0,i))-Math.max(0,total-room);
     if(y<TERM[1]+34||l.gap)return'';
     return l.cmd!==undefined?mono(112,y,'mini-git>',{size:TS,fill:C.fog})+mono(112+wide('mini-git> ',TS),y,l.cmd,{size:TS,weight:600,fill:C.sky}):mono(112,y,l.v,{size:TS,fill:C.snow})}).join('');
-  return rect(...TERM,{r:20,fill:C.panel})+body;
+  return body;
 }
 const RPOS=[[1250,620],[1520,430],[1740,620]];
 function liveGraph(t){
@@ -33,14 +33,13 @@ function liveGraph(t){
     rise(rect(head[0]-56,head[1]-24,112,48,{r:10,fill:C.snow})+mono(head[0],head[1]+10,'HEAD',{size:28,weight:700,anchor:'middle',fill:C.night}),t,RUN[0].show);
 }
 function sceneRun(t){
-  /* 완성된 부품 더미의 맨 위 main.py가 터미널 화면으로 커진다 */
-  const p=ramp(t,0,.8,io),box=slotBox(7),full=[0,0,1920,1080];
-  return rect(...box.map((v,i)=>mix(v,full[i],p)),{r:14*(1-p),fill:p<.5?C.blue:C.night})+
-    (p<.5?'':rect(0,0,1920,1080,{r:0,fill:C.blue,op:1-ramp(t,.4,.4)}))+
-    group(heading(t-.4,'실행 결과','미션 결과 예시의 명령을 차례로 입력했다')+terminal(t)+liveGraph(t),{op:ramp(t,.6,.4)});
+  /* 앞 장면의 입력창이 그대로 넓어져 터미널이 된다 */
+  const p=ramp(t,0,.65,io);
+  return night+rect(...PILL.map((v,i)=>mix(v,TERM[i],p)),{r:mix(66,20,p),fill:C.panel,stroke:C.fog,op:1})+
+    mono(mix(PILL[0]+58,112,p),mix(560,302,p),PILL_LINE,{size:mix(56,TS,p),weight:600,fill:C.snow,op:1-ramp(t,.4,.25)})+
+    group(heading(t-.4,'실행 결과','미션 결과 예시의 명령을 차례로 입력했다')+terminal(t)+liveGraph(t),{op:ramp(t,.5,.3)});
 }
 
-const night=rect(0,0,1920,1080,{r:0,fill:C.night});
 function sceneDiff(t){
   const {old,new:fresh,out:lines}=DATA.diff,size=40,y=i=>400+i*96;
   const file=(x,name,rows,start)=>rise(mono(x,310,name,{size:32,fill:C.fog}),t,start)+rows.map((v,i)=>rise(rect(x,y(i)-52,380,76,{r:12,fill:C.panel})+mono(x+24,y(i),v,{size,fill:C.snow}),t,start+.1+i*.1)).join('');
@@ -61,26 +60,4 @@ function sceneBench(t){
       (grow>0?rect(220,y,w,54,{r:8,fill:mine?C.sky:C.nline})+mono(220+w+20,y+39,`${(ms*grow).toFixed(2)} ms`,{size:34,weight:600,fill:mine?C.snow:C.fog}):'')};
   return night+heading(t,'보너스: 정렬 성능 비교','병합 정렬은 입력 모양이 달라져도 느려지지 않아 log 정렬에 썼다')+
     [0,1].map(g=>rise(text(220,304+g*340,INPUT[g?'sorted':'random'],{size:32,weight:600,fill:C.snow}),t,.3+g*.1)).join('')+DATA.bench.map(bar).join('');
-}
-
-function sceneVerify(t){
-  const total=sum(DATA.tests.map(r=>r.count)),shown=Math.round(ramp(t,.6,2.4,io)*total);
-  let seen=0;                          /* 파일별 시작 번호 */
-  const files=DATA.tests.map(({file,count},f)=>{const base=seen;seen+=count;const y=470+f*78;
-    return rise(mono(80,y+10,file,{size:28,fill:C.fog}),t,.3+f*.05)+range(count).map(i=>{const on=base+i<shown;return dot(440+i*32,y,on?12:7,on?C.sky:C.nline)}).join('')}).join('');
-  const checks=DATA.checks.filter(c=>c.ok).map(({label},i)=>{const y=290+i*62,at=2.6+i*.28,p=ramp(t,at,.35);
-    return text(1090,y+11,label,{size:32,weight:500,fill:C.snow,op:mix(.35,1,p)})+rect(1020,y-20,40,40,{r:10,stroke:p>.5?C.sky:C.nline,sw:3,fill:p>.5?C.sky:'none'})+
-      path(`M1030 ${y}l8 9 14-17`,{stroke:C.night,sw:5,p})}).join('');
-  return night+heading(t,'테스트와 체크리스트','가이드 5장의 테스트와 7장의 최종 점검')+
-    rise(mono(74,380,shown,{size:150,weight:700,fill:C.snow})+text(268,376,'개 테스트 통과',{size:44,weight:600,fill:C.snow}),t,.3)+files+group(checks,{op:ramp(t,.5,.5)});
-}
-
-function sceneEnd(t){
-  const wipe=ramp(t,0,.8,io);
-  const tower=SLOTS.map((name,i)=>{const y=912-i*98,p=ramp(t,.6+i*.1,.55);
-    return group(rect(1400,y,400,84,{r:14,fill:C.paper})+mono(1432,y+54,name,{size:32,weight:600,fill:C.blue}),{y:(1-p)*-120,op:p})}).join('');
-  return night+rect(0,1080*(1-wipe),1920,1080,{r:0,fill:C.blue})+tower+
-    rise(text(140,430,'Mini Git',{size:190,weight:700,fill:C.paper}),t,.9,40)+
-    rise(text(148,540,'아래에서 위로 9단계, 파일 8개',{size:52,weight:500,fill:C.paper}),t,1.3)+
-    rise(rect(148,640,640,100,{r:16,fill:C.night})+mono(184,704,'python main.py',{size:44,weight:600,fill:C.snow})+(Math.floor(t*2)%2?'':rect(570,664,24,50,{r:2,fill:C.sky})),t,1.7);
 }

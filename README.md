@@ -10,18 +10,18 @@
 python main.py                      # Python 3.10 이상, 외부 패키지 없음
 python main.py < demo/01_basic.txt  # 시나리오 파일로 시연 (명령도 함께 출력됨)
 bash demo/run_all.sh                # 모든 시연 시나리오 실행
-python -m unittest discover -s tests -t . -v   # 테스트 (57개)
+python -m unittest discover -s tests -t . -v   # 테스트 (59개)
 ```
 
 ## 시연 재생기
 
 온라인: <https://newids.github.io/codyssey-b5-2/> (`main`에 푸시하면 테스트를 통과한 뒤 자동 배포)
 
-`demo/motion/index.html`을 브라우저로 열면 `demo/0*.txt`의 명령이 실행되면서 커밋 그래프, 브랜치, 역색인, BFS 큐, 위상 정렬 준비 목록이 바뀌는 과정을 한 단계씩 볼 수 있습니다. 서버나 설치가 필요 없는 파일 하나이고, 인터넷이 없으면 글꼴만 기본 글꼴로 바뀝니다.
+`demo/player/index.html`을 브라우저로 열면 `demo/0*.txt`의 명령이 실행되면서 커밋 그래프, 브랜치, 역색인, BFS 큐, 위상 정렬 준비 목록이 바뀌는 과정을 한 단계씩 볼 수 있습니다. 서버나 설치가 필요 없는 파일 하나이고, 인터넷이 없으면 글꼴만 기본 글꼴로 바뀝니다.
 
 ```bash
-open demo/motion/index.html              # macOS (Windows는 start, Linux는 xdg-open)
-python3 demo/motion/build_motion.py      # 엔진, 시나리오, 템플릿을 고친 뒤 다시 만들기
+open demo/player/index.html              # macOS (Windows는 start, Linux는 xdg-open)
+python3 demo/player/build_motion.py      # 엔진, 시나리오, 템플릿을 고친 뒤 다시 만들기
 ```
 
 | 조작 | 동작 |
@@ -32,18 +32,31 @@ python3 demo/motion/build_motion.py      # 엔진, 시나리오, 템플릿을 �
 | `명령마다 멈춤` 버튼 | 명령 하나가 끝날 때마다 멈춤. 질문을 받으며 진행할 때 사용 |
 | 아래쪽 장 버튼, 주소 끝의 `#e1-4` | 평가 항목으로 바로 이동 |
 
-화면의 상태와 출력은 실제 엔진을 실행한 기록입니다. 시각은 15분씩 가는 가짜 시계를 쓰고, `bench`의 실행 시간은 한 번 측정해 둔 값입니다. 시나리오 파일에 명령을 더하면 `demo/motion/scenario.py`의 장 구성도 고쳐야 합니다.
+화면의 상태와 출력은 실제 엔진을 실행한 기록입니다. 시각은 15분씩 가는 가짜 시계를 쓰고, `bench`의 실행 시간은 한 번 측정해 둔 값입니다. 시나리오 파일에 명령을 더하면 `demo/player/scenario.py`의 장 구성도 고쳐야 합니다.
 
 ## 수행 과정 영상
 
-`demo/film/mini-git-guide.mp4`는 `docs/01_GUIDE.md`의 Step 1~9를 순서대로 쌓고 실행 결과, 보너스, 테스트까지 보여 주는 2분 35초 모션 그래픽입니다(소리 없음). `demo/film/index.html`을 브라우저로 열면 같은 내용을 재생 위치를 옮겨 가며 볼 수 있습니다.
+`demo/video/mini-git-guide.mp4`는 `docs/01_GUIDE.md`의 Step 1~9를 순서대로 쌓고 실행 결과, 보너스, 테스트까지 보여 주는 3분 모션 그래픽입니다(소리 없음). `demo/video/index.html`을 브라우저로 열면 같은 내용을 재생 위치를 옮겨 가며 볼 수 있습니다.
 
 ```bash
-python3 demo/film/build_film.py      # 엔진을 실행해 index.html을 다시 만들기
-python3 demo/film/render_film.py     # mp4로 녹화 (playwright의 chromium과 ffmpeg 필요)
+python3 demo/video/build_film.py      # 엔진을 실행해 index.html을 다시 만들기
+python3 demo/video/render_film.py     # mp4로 녹화 (playwright의 chromium과 ffmpeg 필요)
 ```
 
-hash, 출력, 정렬 순서, 체크리스트 결과는 엔진을 실행해 얻은 값이고, `bench`의 실행 시간은 시연 재생기와 같은 측정값입니다.
+hash, 출력, 정렬 순서, 체크리스트 결과는 엔진을 실행해 얻은 값이고, `bench`의 실행 시간은 시연 재생기와 같은 측정값입니다. 카드에 보이는 코드와 모듈 연결도 `mini_git/` 소스에서 읽습니다.
+
+움직임은 [video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft)(Apache-2.0)의 레시피를 참고해 SVG로 새로 구현했습니다.
+
+| 장면 | 참고한 레시피 | 파일 |
+| --- | --- | --- |
+| 제목: 고쳐 쓰는 부제 | typewriter-moves | `relay_scenes.js` |
+| 제약: 코드 카드와 낱말이 한 칸씩 교대 | word-relay-filmstrip | `relay_scenes.js` |
+| Step 4: 같은 작성자 카드를 한 장씩 들기 | element-body-moves | `build_scenes.js` |
+| Step 8: 뒤집혀 모듈 5개와 연결되는 허브 | integration-hub-map | `hub_scene.js` |
+| 실행: 빛을 거두는 입력창 | glass-pill-dictation-typing | `tour_scenes.js` |
+| 출력 살펴보기: 저공 비행 | graze-face-tour | `tour_scenes.js` |
+| 검증: 쌓이는 테스트 카드 | list-stack-press | `tour_scenes.js` |
+| 마무리: 끝 낱말 롤러 | vertical-word-roll-blur-cycle | `relay_scenes.js` |
 
 ## 명령어
 
@@ -137,10 +150,10 @@ mini_git/
   parser.py                shlex 기반 파서, --key=value 옵션
   commands.py              명령 핸들러, 출력 포맷, 에러 메시지
   diff.py / benchmark.py   보너스
-tests/                     unittest 57개 (단위 + CLI 통합 + REPL + 시연 재생기와 영상)
+tests/                     unittest 59개 (단위 + CLI 통합 + REPL + 시연 재생기와 영상)
 demo/                      시연 시나리오 5개 + run_all.sh
-  motion/                  시연 재생기 (index.html, 생성기, 템플릿)
-  film/                    수행 과정 영상 (mp4, index.html, 생성기, 녹화기)
+  player/                  시연 재생기 (index.html, 생성기, 템플릿)
+  video/                   수행 과정 영상 (mp4, index.html, 생성기, 녹화기)
 docs/                      수행 가이드, 학습 정리, 평가 답변서
 ```
 

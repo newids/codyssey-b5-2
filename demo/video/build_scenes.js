@@ -1,33 +1,8 @@
-/* 만드는 과정: 제목, 제약, Step 1~9 */
+/* 만드는 과정: Step 1~9 */
 const SLOTS=['commit.py','repository.py','sorting.py','inverted_index.py','graph.py','parser.py','commands.py','main.py'];
 const slotBox=i=>[80,912-i*98,330,84];
 const MID=1160;                       /* 무대 가운데 x */
 const COMMITS=DATA.commits,[ROOT,LOGIN,PAY,MERGE]=COMMITS;
-
-function sceneTitle(t){
-  const y=[800,660],at=[[300,y[0]],[720,y[1]],[1120,y[0]],[1540,y[0]]];
-  const hash=(i,when)=>pop(rect(at[i][0]-100,at[i][1]-36,200,72,{r:36,fill:C.paper})+mono(at[i][0],at[i][1]+12,COMMITS[i].hash,{size:34,weight:600,anchor:'middle',fill:C.blue}),t,when,...at[i]);
-  return rect(0,0,1920,1080,{r:0,fill:C.blue})+
-    path(`M-20 ${y[0]}H1940`,{stroke:C.paper,sw:8,p:ramp(t,.1,2.4,io)})+
-    path(`M300 ${y[0]}C510 ${y[0]} 510 ${y[1]} 720 ${y[1]}H1060C1300 ${y[1]} 1300 ${y[0]} 1540 ${y[0]}`,{stroke:C.paper,sw:8,p:ramp(t,.7,1.8,io)})+
-    hash(0,.5)+hash(1,1.1)+hash(2,1.4)+hash(3,2)+
-    rise(text(140,330,'Mini Git',{size:210,weight:700,fill:C.paper}),t,.2,50)+
-    rise(text(150,430,'가이드 순서대로 만들고, 실행해서 확인한 기록',{size:50,fill:C.paper}),t,.7);
-}
-
-const RULES=[['sorted()  list.sort()','병합 정렬을 직접 구현'],['networkx','그래프 탐색을 직접 구현'],['파일 내용 추적','커밋 메타데이터만 기록'],['디스크 저장','메모리에서만 동작']];
-function sceneRules(t,d){
-  const p=ramp(t,d-.9,.9,io),card=CARD_BIG;
-  const rows=RULES.map(([no,yes],i)=>{
-    const y=430+i*140,at=.5+i*.55,cut=ramp(t,at+.5,.4,io);
-    const isCode=i<2,w=isCode?wide(no,50):[...no].length*39;
-    return rise(text(140,y,no,{size:50,mono:isCode,fill:C.paper,op:mix(1,.55,cut)}),t,at)+
-      path(`M130 ${y-17}h${w+20}`,{stroke:C.paper,sw:6,p:cut})+
-      rise(text(960,y,yes,{size:56,weight:700,fill:C.paper}),t,at+.75)}).join('');
-  /* 파란 화면이 줄어들어 첫 부품인 커밋 카드가 된다 */
-  return rect(mix(0,card[0],p),mix(0,card[1],p),mix(1920,card[2],p),mix(1080,card[3],p),{r:28*p,fill:C.blue})+
-    group(rise(text(140,220,'쓰지 않은 것과 대신 한 일',{size:84,weight:700,fill:C.paper}),t,.05)+rows,{op:1-ramp(t,d-1.1,.35)});
-}
 
 /* Step 1, 2: 커밋 카드와 hash */
 const CARD_BIG=[740,310,840,580],CARD_SLIM=[480,260,1360,150];
@@ -97,7 +72,34 @@ const sortSpot=groups=>{
   groups.reduce((x,g)=>{g.forEach((id,k)=>flat.push([id,x+k*(cw+gap)]));return x+g.length*(cw+gap)-gap+between},MID-total/2);
   return Object.fromEntries(flat);
 };
+/* element-body-moves: 정렬이 끝나면 책상을 비스듬히 눕히고 Alice의 카드를 한 장씩 들어 올린다.
+   그림자는 책상에 남는다. 첫 장은 내려놓고, 둘째 장은 든 채로 끝난다. */
+const DESK_AT=7.6,PICK_AT=[8.7,10];
+function liftOf(t,k){
+  const u=t-PICK_AT[k],up=k?settle(clamp(u/.8)):cubicOut(clamp(u/(10*F)));
+  if(u<=0)return{lift:0,s:1};
+  if(k)return{lift:up,s:1+.05*up};
+  const down=cubicIn(clamp((u-26*F)/(8*F))),landed=u-34*F;
+  return{lift:up-down,s:landed>0?.99+.01*cubicOut(clamp(landed/(5*F))):1+.05*(up-down)};
+}
+function sortDesk(t){
+  const people=DATA.index.commits,order=DATA.sort.stages.at(-1)[0],spot=sortSpot([order]),tilt=ramp(t,DESK_AT,.9,io);
+  const cam=camera({rx:30*tilt,cx:MID,cy:375,ty:mix(375,420,tilt),s:mix(1,1.1,tilt),f:1700}),x0=spot[order[0]],picks=order.filter(id=>people[id].author==='Alice');
+  const moves=order.map(id=>picks.includes(id)?liftOf(t,picks.indexOf(id)):{lift:0,s:1}),busy=Math.max(...moves.map(m=>clamp(m.lift)));
+  const card=(id,{lift,s})=>{
+    const c=people[id],mine=picks.includes(id),w=212*s,h=150*s,x=spot[id]-(w-212)/2,y=300-(h-150)/2,z=110*lift,ink=mine?C.paper:C.ink;
+    return groundShadow(cam,[x,y,w,h],lift)+layRect(cam,x,y,w,h,z,{r:16,fill:mine?C.blue:C.paper,stroke:C.blue,sw:3})+
+      lay(cam,x+24*s,y+62*s,z,text(0,0,c.author,{size:42*s,weight:700,fill:ink}))+layMono(cam,x+24*s,y+114*s,z,`${id+1}번째`,{size:28*s,fill:mine?C.paper:C.mute})};
+  const cards=order.map((id,i)=>({lift:moves[i].lift,body:group(card(id,moves[i]),{op:moves[i].lift>.01?1:1-.35*busy})}));
+  return layRect(cam,x0-14-40*tilt,286-50*tilt,1136+80*tilt,178+100*tilt,0,{r:22,fill:C.tint})+
+    [...cards.filter(c=>c.lift<=.01),...cards.filter(c=>c.lift>.01)].map(c=>c.body).join('');
+}
 function sceneSort(t){
+  const note=rise(text(MID,680,'Alice의 두 커밋은 1번째, 3번째 순서를 그대로 지킨다',{size:40,weight:600,anchor:'middle'}),t,8.2)+
+    rise(text(MID,740,'같은 값이면 먼저 온 쪽을 앞에 두는 안정 정렬',{size:32,anchor:'middle',fill:C.mute}),t,8.5);
+  return t<DESK_AT?sortFlat(t):sortDesk(t)+text(MID,526,'작성자 순서',{size:36,weight:600,anchor:'middle',fill:C.blue,op:1-ramp(t,DESK_AT,.3)})+note;
+}
+function sortFlat(t){
   const people=DATA.index.commits,stages=DATA.sort.stages,spots=stages.map(sortSpot);
   const y=track(t,SORT_AT.map((at,i)=>[at,300+SORT_LEVEL[i]*130]),.65);
   const now=SORT_AT.filter(at=>t>=at).length-1,fade=ramp(t,SORT_AT[now],.65);
@@ -109,9 +111,7 @@ function sceneSort(t){
     return rise(rect(x,y-moving*(id%2?34:-34),212,150,{r:16,fill:C.paper,stroke:C.blue,sw:3})+(alice?rect(x,y,212,150,{r:16,fill:C.blue,op:alice}):'')+
       group(text(x+24,y+62,c.author,{size:42,weight:700,fill:alice>.5?C.paper:C.ink})+mono(x+24,y+114,`${id+1}번째`,{size:28,fill:alice>.5?C.paper:C.mute}),{y:-moving*(id%2?34:-34)}),t,.1+id*.08)}).join('');
   const label=now<1?'만든 순서':now<4?'반으로 나누기':now<6?'작은 이름부터 합치기':'작성자 순서';
-  return zones+cards+text(MID,y+226,label,{size:36,weight:600,anchor:'middle',fill:C.blue,op:fade})+
-    rise(text(MID,680,'Alice의 두 커밋은 1번째, 3번째 순서를 그대로 지킨다',{size:40,weight:600,anchor:'middle'}),t,7.4)+
-    rise(text(MID,740,'같은 값이면 먼저 온 쪽을 앞에 두는 안정 정렬',{size:32,anchor:'middle',fill:C.mute}),t,7.7);
+  return zones+cards+text(MID,y+226,label,{size:36,weight:600,anchor:'middle',fill:C.blue,op:fade});
 }
 
 /* Step 5: 역색인 */
@@ -206,9 +206,10 @@ function sceneParser(t){
 }
 
 /* Step 8: 명령 처리와 에러 메시지 */
-function sceneCommands(t){
+function sceneCommands(t){return t<HUB_END?hubIntro(t):commandFlow(t-HUB_END)}
+function commandFlow(t){
   const notes=['init 전'],y=i=>330+i*125;
-  return rise(rect(960,270,240,600,{r:24,fill:C.blue})+mono(1080,560,'execute()',{size:36,weight:700,anchor:'middle',fill:C.paper})+text(1080,612,'문자열 반환',{size:28,anchor:'middle',fill:C.paper}),t,.1)+
+  return rect(960,270,240,600,{r:24,fill:C.blue})+group(mono(1080,560,'execute()',{size:36,weight:700,anchor:'middle',fill:C.paper})+text(1080,612,'문자열 반환',{size:28,anchor:'middle',fill:C.paper}),{op:ramp(t,0,.3)})+
     DATA.errors.map(({line,out:reply},i)=>{
       const at=.7+i*.95,p=ramp(t,at+.45,.5,io);
       return rise(mono(480,y(i)+12,line,{size:36,weight:600})+(notes[i]?text(480,y(i)+52,notes[i],{size:26,fill:C.mute}):''),t,at)+

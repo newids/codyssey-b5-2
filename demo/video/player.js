@@ -1,21 +1,23 @@
 /* 장면 목록, 화면 합성, 재생기 */
 const SCENES=[
-  {name:'제목',dur:4.4,draw:sceneTitle},
-  {name:'제약',dur:5.2,draw:sceneRules},
+  {name:'제목',dur:5.6,draw:sceneTitle},
+  {name:'제약',dur:RULES_END,draw:sceneRules},
   {name:'Step 1',dur:6.4,draw:sceneCommit,slot:0,caps:[[0,'Step 1. 커밋 노드','누가, 언제, 무슨 메시지로, 어떤 부모 위에 만들었는지 담는다'],[4.3,'Step 1. 커밋 노드','한 번 만든 커밋은 바뀌지 않는다']]},
   {name:'Step 2',dur:9,draw:sceneHash,slot:0,lands:true,caps:[[0,'Step 2. 커밋 hash','순번, 작성자, 메시지를 섞어 SHA-1을 계산한다'],[4.7,'Step 2. 커밋 hash','메시지가 같아도 순번이 다르면 hash가 달라진다']]},
   {name:'Step 3',dur:12.6,draw:sceneRepo,slot:1,lands:true,caps:[[0,'Step 3. 저장소','HEAD는 브랜치를 가리키고, 브랜치는 커밋을 가리킨다'],[6.4,'Step 3. 저장소','커밋하면 새 커밋이 부모에 연결되고 현재 브랜치가 따라온다']]},
-  {name:'Step 4',dur:11,draw:sceneSort,slot:2,lands:true,caps:[[0,'Step 4. 병합 정렬','하나가 될 때까지 나눈 뒤, 순서를 맞추며 다시 합친다'],[7.1,'Step 4. 병합 정렬','입력이 어떤 순서여도 O(n log n)']]},
+  {name:'Step 4',dur:12.6,draw:sceneSort,slot:2,lands:true,caps:[[0,'Step 4. 병합 정렬','하나가 될 때까지 나눈 뒤, 순서를 맞추며 다시 합친다'],[7.1,'Step 4. 병합 정렬','입력이 어떤 순서여도 O(n log n)']]},
   {name:'Step 5',dur:11.6,draw:sceneIndex,slot:3,lands:true,caps:[[0,'Step 5. 역색인','커밋할 때마다 단어를 소문자로 바꿔 색인에 넣는다'],[6.3,'Step 5. 역색인','검색은 색인 한 줄만 본다. 전체 커밋을 훑지 않는다']]},
   {name:'Step 6',dur:21,draw:sceneGraph,slot:4,lands:true,caps:[[0,'Step 6. 그래프 알고리즘','merge 커밋은 부모가 둘이다'],[LOG_AT,'Step 6. log: 위상 정렬','남은 부모가 0인 커밋부터 꺼내면 부모가 항상 먼저 나온다'],[PATH_AT,'Step 6. path: BFS 최단 경로','도착점에서 거리를 재고, 거리가 줄어드는 쪽으로 걷는다'],[PATH_AT+3.4,'Step 6. path: BFS 최단 경로','거리가 같으면 사전순으로 앞선 hash를 고른다'],[ANC_AT,'Step 6. ancestors: 조상 탐색','부모를 따라가며 방문한 커밋을 기억해 한 번만 센다']]},
   {name:'Step 7',dur:8.4,draw:sceneParser,slot:5,lands:true,caps:[[0,'Step 7. 파서','명령어는 소문자로, 따옴표 안은 인자 하나로 읽는다'],[4,'Step 7. 파서','따옴표가 없으면 인자가 둘이 되어 거절한다']]},
-  {name:'Step 8',dur:8.2,draw:sceneCommands,slot:6,lands:true,caps:[[0,'Step 8. 명령 처리','결과를 문자열로 돌려준다. 잘못된 입력에는 정해 둔 문구로 답한다']]},
+  {name:'Step 8',dur:HUB_END+8,draw:sceneCommands,slot:6,lands:true,caps:[[0,'Step 8. 명령 처리',`commands.py가 모듈 ${DATA.hub.length}개를 불러와 한곳에서 부른다`],[HUB_END,'Step 8. 명령 처리','결과를 문자열로 돌려준다. 잘못된 입력에는 정해 둔 문구로 답한다']]},
   {name:'Step 9',dur:8.6,draw:sceneRepl,slot:7,lands:true,caps:[[0,'Step 9. REPL','읽고, 실행하고, 출력하는 일을 exit까지 반복한다']]},
-  {name:'실행 결과',dur:RUN_END+.4,draw:sceneRun,stack:true},
+  {name:'실행',dur:PROMPT_END,draw:scenePrompt,stack:true},
+  {name:'실행 결과',dur:RUN_END+.4,draw:sceneRun},
+  {name:'출력 살펴보기',dur:TOUR_END,draw:sceneTour},
   {name:'diff',dur:6.4,draw:sceneDiff},
   {name:'정렬 비교',dur:7,draw:sceneBench},
-  {name:'검증',dur:8.4,draw:sceneVerify},
-  {name:'마무리',dur:5.6,draw:sceneEnd},
+  {name:'검증',dur:VERIFY_END,draw:sceneVerify},
+  {name:'마무리',dur:8.4,draw:sceneEnd},
 ].reduce((list,s)=>[...list,{...s,start:list.length?list.at(-1).start+list.at(-1).dur:0}],[]);
 const TOTAL=SCENES.at(-1).start+SCENES.at(-1).dur;
 const LAND=.7;                        /* 무대가 부품 칸으로 들어가는 시간 */

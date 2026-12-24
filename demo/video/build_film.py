@@ -1,7 +1,7 @@
 """수행 과정 영상 생성기.
 
-    python3 demo/film/build_film.py      # demo/film/index.html 을 다시 만든다
-    python3 demo/film/render_film.py     # index.html 을 mini-git-guide.mp4 로 녹화한다
+    python3 demo/video/build_film.py      # demo/video/index.html 을 다시 만든다
+    python3 demo/video/render_film.py     # index.html 을 mini-git-guide.mp4 로 녹화한다
 
 docs/01_GUIDE.md의 Step 1~9와 실행 결과를 한 편의 모션 그래픽으로 만든다.
 hash, 출력, 정렬 순서, 색인, 경로, 체크리스트는 모두 실제 엔진을 실행해 얻는다.
@@ -16,12 +16,13 @@ import hashlib
 import json
 import os
 import sys
+import textwrap
 from datetime import datetime, timedelta
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEMO = os.path.dirname(HERE)
 ROOT = os.path.dirname(DEMO)
-for folder in (ROOT, HERE, os.path.join(DEMO, "motion")):
+for folder in (ROOT, HERE, os.path.join(DEMO, "player")):
     if folder not in sys.path:
         sys.path.insert(0, folder)
 
@@ -39,7 +40,8 @@ from scenario import BENCH_ROWS  # noqa: E402
 START_TIME = datetime(2024, 1, 15, 9, 0, 0)
 STEP_MINUTES = 15
 BENCH_SIZE = 3000
-SCRIPTS = ("kit.js", "build_scenes.js", "result_scenes.js", "player.js")
+SCRIPTS = ("kit.js", "motion.js", "build_scenes.js", "relay_scenes.js", "hub_scene.js", "result_scenes.js",
+           "tour_scenes.js", "player.js")
 SCRIPT_MARK, DATA_MARK = "/*SCRIPTS*/", "/*DATA*/null"
 
 BASIC = ('init "Alice"', 'commit "Initial commit"', "branch feature", "switch feature",
@@ -47,6 +49,11 @@ BASIC = ('init "Alice"', 'commit "Initial commit"', "branch feature", "switch fe
 AUTHORS = ('init "Alice"', 'commit "Initial commit"', 'user "Bob"', 'commit "Fix login bug"', 'user "Alice"',
            'commit "Add login page"', 'user "Carol"', 'commit "Update README"', 'user "Bob"',
            'commit "Refactor payment module"')
+# 필름스트립 카드에 코드를 인용할 정의: (파일, 함수나 클래스 이름, 줄 수)
+EVIDENCE = (("sorting.py", "merge_sort", 7), ("graph.py", "bfs_distances", 6), ("commit.py", "Commit", 7),
+            ("repository.py", "__init__", 6))
+HUB_ROLES = {"benchmark": "정렬 성능 측정", "commit": "커밋 노드", "diff": "파일 비교", "parser": "명령 해석",
+             "repository": "저장소와 HEAD"}
 ERRORS = (((), "log"), (("init Alice",), "foo"), (("init Alice",), "switch nope"),
           (("init Alice",), "branch main"), (("init Alice",), "ancestors zzzz"))
 
@@ -114,6 +121,27 @@ def parse_data() -> list[dict]:
     return rows
 
 
+def read_source(name) -> str:
+    with open(os.path.join(ROOT, "mini_git", name), encoding="utf-8") as fh:
+        return fh.read()
+
+
+def quote_code(file, name, count) -> dict:
+    """정의의 docstring 바로 다음 줄부터 소스를 그대로 인용한다."""
+    source = read_source(file)
+    target = next(node for node in ast.walk(ast.parse(source)) if getattr(node, "name", None) == name)
+    first = target.body[1].lineno - 1
+    lines = source.splitlines()[first:first + count]
+    return {"file": file, "code": textwrap.dedent("\n".join(lines)).splitlines()}
+
+
+def hub_modules() -> list[dict]:
+    """commands.py가 불러오는 mini_git 모듈. 소스의 import 문에서 얻는다."""
+    names = [node.module.split(".")[1] for node in ast.parse(read_source("commands.py")).body
+             if isinstance(node, ast.ImportFrom) and node.module.startswith("mini_git.")]
+    return [{"file": f"{name}.py", "role": HUB_ROLES[name]} for name in names]
+
+
 def test_counts() -> list[dict]:
     rows = []
     for path in glob.glob(os.path.join(ROOT, "tests", "test_*.py")):
@@ -144,6 +172,7 @@ def build() -> dict:
         "diff": {"old": read_lines("a.txt"), "new": read_lines("b.txt"),
                  "out": diff_files(os.path.join(DEMO, "a.txt"), os.path.join(DEMO, "b.txt"))},
         "bench": [list(row) for row in BENCH_ROWS if row[1] == BENCH_SIZE],
+        "evidence": [quote_code(*item) for item in EVIDENCE], "hub": hub_modules(),
         "tests": test_counts(), "checks": run_checks(),
     }
 

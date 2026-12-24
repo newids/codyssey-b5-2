@@ -1,6 +1,6 @@
 """시연 재생기 생성기.
 
-    python3 demo/motion/build_motion.py      # demo/motion/index.html 을 다시 만든다
+    python3 demo/player/build_motion.py      # demo/player/index.html 을 다시 만든다
 
 demo/0*.txt의 명령을 실제 Mini Git 엔진으로 실행하면서 상태를 기록하고(tracer.py),
 그 기록을 template.html에 넣어 파일 하나짜리 HTML을 만든다. 화면의 상태와 출력은 모두 이 기록에서 나온다.

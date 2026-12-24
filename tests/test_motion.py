@@ -1,4 +1,4 @@
-"""시연 재생기(demo/motion)가 실제 엔진 동작과 같은 내용을 보여 주는지 확인한다."""
+"""시연 재생기(demo/player)가 실제 엔진 동작과 같은 내용을 보여 주는지 확인한다."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from mini_git import graph, repository, sorting
 from mini_git.commands import Session, execute
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MOTION = os.path.join(ROOT, "demo", "motion")
+MOTION = os.path.join(ROOT, "demo", "player")
 sys.path.insert(0, MOTION)
 
 import build_motion  # noqa: E402
@@ -102,7 +102,7 @@ class MotionTest(unittest.TestCase):
     def test_generated_html_is_up_to_date(self):
         """엔진, 시나리오, 템플릿을 고쳤다면 build_motion.py를 다시 실행해야 한다."""
         with open(os.path.join(MOTION, "index.html"), encoding="utf-8") as fh:
-            self.assertTrue(fh.read() == build_motion.render(), "python3 demo/motion/build_motion.py 를 다시 실행하세요")
+            self.assertTrue(fh.read() == build_motion.render(), "python3 demo/player/build_motion.py 를 다시 실행하세요")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Mini Git 수행 과정과 결과</title>
+<meta name="description" content="수행 가이드의 Step 1부터 9까지 Mini Git을 쌓아 올리고 실행 결과를 확인하는 모션 그래픽.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#0a0d18;color:#eef1ff;font:16px/1.4 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;display:flex;flex-direction:column}
+#film{flex:1;min-height:0;width:100%;display:block;cursor:pointer}
+#film text{white-space:pre}
+.s{font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+.m{font-family:"IBM Plex Mono",Menlo,Consolas,"IBM Plex Sans KR","Apple SD Gothic Neo",monospace}
+#bar{display:flex;align-items:center;gap:16px;padding:10px 20px}
+#bar button{font:inherit;font-weight:600;color:inherit;background:#22326f;border:1px solid #33406e;border-radius:8px;min-height:44px;min-width:104px;cursor:pointer}
+#seek{flex:1;min-width:0;height:44px;accent-color:#8ea6ff;cursor:pointer}
+#clock{font-variant-numeric:tabular-nums;white-space:nowrap}
+:focus-visible{outline:3px solid #8ea6ff;outline-offset:2px}
+body.capture #bar{display:none}
+@media(max-width:620px){#bar{flex-wrap:wrap}#seek{order:3;flex-basis:100%}}
+</style>
+</head>
+<body>
+<svg id="film" viewBox="0 0 1920 1080" role="img" aria-label="Mini Git을 단계별로 만들고 실행하는 모션 그래픽"></svg>
+<div id="bar">
+ <button id="play">재생</button>
+ <input id="seek" type="range" min="0" step="0.01" value="0" aria-label="재생 위치">
+ <span id="clock"></span>
+</div>
+<script>
+{
+const DATA={"commits":[{"hash":"05123e5","message":"Initial commit","author":"Alice","time":"2024-01-15 09:00:00","parents":[],"branch":"main"},{"hash":"806ef5d","message":"Add login feature","author":"Alice","time":"2024-01-15 09:15:00","parents":["05123e5"],"branch":"feature"},{"hash":"56701b8","message":"Add payment feature","author":"Alice","time":"2024-01-15 09:30:00","parents":["05123e5"],"branch":"main"},{"hash":"6b5b581","message":"Merge branch 'feature' into main","author":"Alice","time":"2024-01-15 09:45:00","parents":["56701b8","806ef5d"],"branch":"main"}],"hashes":[{"source":"0|Alice|Initial commit","digest":"05123e58119543b53965c8dd8e639d1209ddc4e4","hash":"05123e5"},{"source":"1|Alice|Initial commit","digest":"5a805c291070ff80f1a9b0234c15adda2c294e93","hash":"5a805c2"}],"graph":{"order":["05123e5","806ef5d","56701b8","6b5b581"],"start":"05123e5","goal":"6b5b581","dist":{"6b5b581":0,"56701b8":1,"806ef5d":1,"05123e5":2},"path":"Path: 05123e5 -> 56701b8 -> 6b5b581","ancestors":["56701b8","806ef5d","05123e5"]},"sort":{"stages":[[[0,1,2,3,4]],[[0,1],[2,3,4]],[[0],[1],[2],[3,4]],[[0],[1],[2],[3],[4]],[[0],[1],[2],[4,3]],[[0,1],[2,4,3]],[[0,2,1,4,3]]]},"index":{"commits":[{"hash":"05123e5","message":"Initial commit","author":"Alice","time":"2024-01-15 09:00:00","parents":[],"branch":"main"},{"hash":"f9cdeec","message":"Fix login bug","author":"Bob","time":"2024-01-15 09:15:00","parents":["05123e5"],"branch":"main"},{"hash":"92a4333","message":"Add login page","author":"Alice","time":"2024-01-15 09:30:00","parents":["f9cdeec"],"branch":"main"},{"hash":"999b6f4","message":"Update README","author":"Carol","time":"2024-01-15 09:45:00","parents":["92a4333"],"branch":"main"},{"hash":"cf2a266","message":"Refactor payment module","author":"Bob","time":"2024-01-15 10:00:00","parents":["999b6f4"],"branch":"main"}],"postings":[["initial",["05123e5"]],["commit",["05123e5"]],["fix",["f9cdeec"]],["login",["f9cdeec","92a4333"]],["bug",["f9cdeec"]],["add",["92a4333"]],["page",["92a4333"]],["update",["999b6f4"]],["readme",["999b6f4"]],["refactor",["cf2a266"]],["payment",["cf2a266"]],["module",["cf2a266"]]],"found":["f9cdeec","92a4333"]},"parse":[{"line":"COMMIT \"Add login\"","name":"commit","args":["Add login"],"out":"[main a931fdc] Add login"},{"line":"commit Add login","name":"commit","args":["Add","login"],"out":"Invalid args"}],"errors":[{"line":"log","out":"Not initialized. Run: init \u003cuser_name>"},{"line":"foo","out":"Unknown command: foo"},{"line":"switch nope","out":"Unknown branch: nope"},{"line":"branch main","out":"Branch already exists: main"},{"line":"ancestors zzzz","out":"Unknown commit: zzzz"}],"terminal":[{"line":"init \"Alice\"","out":"Initialized repository.\nCurrent branch: main\nCurrent user: Alice"},{"line":"commit \"Initial commit\"","out":"[main 05123e5] Initial commit"},{"line":"branch feature","out":"Created branch: feature"},{"line":"switch feature","out":"Switched to branch: feature"},{"line":"commit \"Add login feature\"","out":"[feature 806ef5d] Add login feature"},{"line":"switch main","out":"Switched to branch: main"},{"line":"commit \"Add payment feature\"","out":"[main 56701b8] Add payment feature"},{"line":"log","out":"commit 05123e5 (Alice, 2024-01-15 09:00:00) [main]\nInitial commit\ncommit 806ef5d (Alice, 2024-01-15 09:15:00) [feature] \u003c- 05123e5\nAdd login feature\ncommit 56701b8 (Alice, 2024-01-15 09:30:00) [main] \u003c- 05123e5\nAdd payment feature"},{"line":"path 05123e5 56701b8","out":"Path: 05123e5 -> 56701b8"},{"line":"search \"login\"","out":"Found 1 commit:\n- 806ef5d: Add login feature (Alice)"}],"diff":{"old":["line 1","old line","line 3"],"new":["line 1","new line","line 3","line 4"],"out":["  line 1","- old line","+ new line","  line 3","+ line 4"]},"bench":[["random",3000,"merge",7.54],["random",3000,"quick",6.74],["random",3000,"insertion",239.8],["sorted",3000,"merge",5.07],["sorted",3000,"quick",591.11],["sorted",3000,"insertion",0.48]],"evidence":[{"file":"sorting.py","code":["key_of = key or _identity","if len(items) \u003c= 1:","    return list(items)","mid = len(items) // 2","left = merge_sort(items[:mid], key_of)","right = merge_sort(items[mid:], key_of)","return _merge(left, right, key_of)"]},{"file":"graph.py","code":["dist: dict[str, int] = {}","queue: deque[str] = deque()","for source in sources:","    if source not in dist:","        dist[source] = 0","        queue.append(source)"]},{"file":"commit.py","code":["hash: str","message: str","author: str","timestamp: datetime","parents: tuple[str, ...]","seq: int","branch: str"]},{"file":"repository.py","code":["self.user = user","self.commits: dict[str, Commit] = {}","self.branches: dict[str, str | None] = {DEFAULT_BRANCH: None}","self.head: str = DEFAULT_BRANCH","self.keyword_index = InvertedIndex()","self.author_index = InvertedIndex()"]}],"hub":[{"file":"benchmark.py","role":"정렬 성능 측정"},{"file":"commit.py","role":"커밋 노드"},{"file":"diff.py","role":"파일 비교"},{"file":"parser.py","role":"명령 해석"},{"file":"repository.py","role":"저장소와 HEAD"}],"tests":[{"file":"test_cli.py","count":11},{"file":"test_film.py","count":6},{"file":"test_graph.py","count":13},{"file":"test_index.py","count":5},{"file":"test_motion.py","count":9},{"file":"test_repository.py","count":7},{"file":"test_sorting.py","count":8}],"checks":[{"label":"sorted(), .sort() 호출 0개","ok":true},{"label":"명령어 대소문자 구분 없음","ok":true},{"label":"따옴표 인자는 하나로 처리","ok":true},{"label":"결과 예시 시나리오 재현","ok":true},{"label":"log는 부모가 항상 먼저","ok":true},{"label":"path 동률은 사전순, 끊기면 No path","ok":true},{"label":"ancestors는 merge 뒤에도 중복 없음","ok":true},{"label":"search는 역색인만 조회","ok":true},{"label":"에러 메시지 3종 일치","ok":true},{"label":"exit, quit, Ctrl+D 정상 종료","ok":true},{"label":"주요 함수와 클래스에 docstring","ok":true},{"label":"main.py와 README.md","ok":true}]};
+/* 그리기 도구. 모든 장면은 시각 t만 받아 SVG 문자열을 돌려주는 순수 함수다. */
+const C={blue:'#1240e0',deep:'#0d2796',tint:'#d5deff',zone:'#eef2ff',paper:'#ffffff',ink:'#0b1020',mute:'#525c7a',line:'#c3cdf2',
+  red:'#c81e2b',redT:'#ffdfe1',amber:'#8a4b00',amberT:'#ffe9c7',
+  night:'#0a0d18',panel:'#131a30',nline:'#33406e',sky:'#8ea6ff',skyT:'#22326f',snow:'#eef1ff',fog:'#a3aed0',rose:'#ff8088',gold:'#f5b95e'};
+const LIGHT={bg:C.paper,node:C.paper,ink:C.ink,mute:C.mute,line:C.line,accent:C.blue,on:C.paper,tint:C.tint};
+const DARK={bg:C.night,node:C.panel,ink:C.snow,mute:C.fog,line:C.nline,accent:C.sky,on:C.night,tint:C.skyT};
+
+const clamp=x=>Math.max(0,Math.min(1,x));
+const mix=(a,b,p)=>a+(b-a)*p;
+const out=x=>1-Math.pow(1-x,4);
+const io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const settle=x=>x>=1?1:1-Math.exp(-7*x)*Math.cos(7.5*x)*(1-x);   /* 살짝 넘쳤다가 멈춘다 */
+const ramp=(t,start,dur=.6,ease=out)=>ease(clamp((t-start)/dur));
+const sum=list=>list.reduce((a,b)=>a+b,0);
+const range=n=>Array.from({length:n},(_,i)=>i);
+const esc=v=>String(v).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
+const n=v=>Math.round(v*100)/100;
+/* [[시각, 값]...] 을 따라 움직이는 값. 값이 배열이면 원소마다 보간한다. */
+const track=(t,keys,dur=.7,ease=io)=>keys.slice(1).reduce((now,[at,to])=>{
+  const p=ramp(t,at,dur,ease);
+  return Array.isArray(to)?to.map((v,i)=>mix(now[i],v,p)):mix(now,to,p)},keys[0][1]);
+
+const rect=(x,y,w,h,{r=14,fill='none',stroke='none',sw=2,op=1,dash=''}={})=>
+  `<rect x="${n(x)}" y="${n(y)}" width="${n(Math.max(0,w))}" height="${n(Math.max(0,h))}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" opacity="${n(op)}"${dash?` stroke-dasharray="${dash}"`:''}/>`;
+const text=(x,y,value,{size=32,fill=C.ink,weight=500,anchor='start',mono=false,op=1}={})=>
+  `<text class="${mono?'m':'s'}" x="${n(x)}" y="${n(y)}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}" opacity="${n(op)}">${esc(value)}</text>`;
+const mono=(x,y,value,o={})=>text(x,y,value,{...o,mono:true});
+/* 선은 p(0~1)만큼 그려진다 */
+const path=(d,{stroke=C.mute,sw=4,p=1,op=1}={})=>p<=0?'':
+  `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="${n(1-p)}" opacity="${n(op)}"/>`;
+const dot=(x,y,r,fill,op=1)=>`<circle cx="${n(x)}" cy="${n(y)}" r="${n(Math.max(0,r))}" fill="${fill}" opacity="${n(op)}"/>`;
+const group=(body,{x=0,y=0,s=1,cx=0,cy=0,op=1}={})=>op<=0?'':
+  `<g transform="translate(${n(x+cx)} ${n(y+cy)}) scale(${Math.round(s*1e4)/1e4}) translate(${n(-cx)} ${n(-cy)})" opacity="${n(op)}">${body}</g>`;
+/* 등장: 아래에서 올라오며 나타난다 */
+const rise=(body,t,at,dist=26)=>{const p=ramp(t,at,.6);return group(body,{y:(1-p)*dist,op:p})};
+const pop=(body,t,at,cx,cy)=>{const p=clamp((t-at)/.7);return p<=0?'':group(body,{cx,cy,s:settle(p),op:clamp(p*5)})};
+const MONO=.6;   /* IBM Plex Mono 글자 너비 / 글자 크기 */
+const wide=(value,size)=>value.length*size*MONO;
+const pill=(x,y,value,{size=28,fill=C.blue,ink=C.paper,stroke='none',h=56,pad=20,op=1}={})=>{
+  const w=wide(value,size)+pad*2;
+  return rect(x-w/2,y-h/2,w,h,{r:h/2,fill,stroke,op})+mono(x,y+size*.35,value,{size,fill:ink,anchor:'middle',weight:600,op})};
+const typed=(value,t,at,speed=34)=>value.slice(0,Math.max(0,Math.floor((t-at)*speed)));
+
+/* ---- 커밋 그래프 ---- */
+const curve=(a,b)=>{const m=(a[0]+b[0])/2;return `M${n(a[0])} ${n(a[1])}C${n(m)} ${n(a[1])} ${n(m)} ${n(b[1])} ${n(b[0])} ${n(b[1])}`};
+const NODE_W=184,NODE_H=64;
+const edge=(from,to,o={})=>curve([from[0]+NODE_W/2,from[1]],[to[0]-NODE_W/2,to[1]])&&path(curve([from[0]+NODE_W/2,from[1]],[to[0]-NODE_W/2,to[1]]),o);
+const messageLines=message=>{const cut=message.indexOf(' into ');return cut<0?[message]:[message.slice(0,cut),message.slice(cut+1)]};
+const node=([x,y],commit,{on=0,skin=LIGHT,label=true}={})=>
+  rect(x-NODE_W/2,y-NODE_H/2,NODE_W,NODE_H,{r:32,fill:skin.node,stroke:skin.accent,sw:3})+
+  (on>0?rect(x-NODE_W/2,y-NODE_H/2,NODE_W,NODE_H,{r:32,fill:skin.accent,op:on}):'')+
+  mono(x,y+10,commit.hash,{size:30,weight:600,anchor:'middle',fill:on>.5?skin.on:skin.ink})+
+  (label?messageLines(commit.message).map((line,i)=>text(x,y+68+i*32,line,{size:26,anchor:'middle',fill:skin.ink})).join(''):'');
+const badge=([x,y],value,{fill=C.amber,ink=C.paper,op=1,s=1}={})=>
+  group(dot(x+NODE_W/2-6,y-NODE_H/2-2,23,fill)+mono(x+NODE_W/2-6,y-NODE_H/2+8,value,{size:28,weight:700,anchor:'middle',fill:ink}),{op,s,cx:x+NODE_W/2-6,cy:y-NODE_H/2-2});
+const branchTag=([x,y],name,skin=LIGHT)=>rect(x-72,y-24,144,48,{r:10,fill:skin.tint})+mono(x,y+10,name,{size:28,weight:600,anchor:'middle',fill:skin.ink});
+const headTag=([x,y],skin=LIGHT)=>rect(x-56,y-24,112,48,{r:10,fill:skin.ink})+mono(x,y+10,'HEAD',{size:28,weight:700,anchor:'middle',fill:skin.bg})+
+  path(`M${n(x+58)} ${n(y)}h24`,{stroke:skin.ink,sw:4});
+
+/* 움직임 도구: 원근 투영, 흐림, 글자 단위 배치. 여기도 모두 순수 함수다.
+   장면 레시피는 github.com/Vincentwei1021/video-shotcraft(Apache-2.0)의 카드를 참고해 SVG로 새로 짰다. */
+const F=1/30;                          /* 레시피의 프레임 단위 */
+const cubicOut=x=>1-Math.pow(1-x,3),cubicIn=x=>x*x*x;
+const linear=x=>x;
+const fall=x=>x*x*(1.9-.9*x);          /* 가속하며 떨어져 부드럽게 닿는다 */
+
+/* 방향별 가우시안 흐림. 같은 세기는 같은 필터 id를 쓴다. */
+const blur=(body,sx,sy=sx,pad=40)=>{   /* pad: 좁은 도형은 번질 자리를 %로 더 준다 */
+  const a=Math.round(sx*2)/2,b=Math.round(sy*2)/2;
+  if(!body||(a<.5&&b<.5))return body;
+  const id=`b${a*10}_${b*10}_${pad}`;
+  return `<filter id="${id}" x="-${pad}%" y="-150%" width="${100+pad*2}%" height="400%"><feGaussianBlur stdDeviation="${a} ${b}"/></filter><g filter="url(#${id})">${body}</g>`;
+};
+const clipTo=(id,shape,body)=>`<clipPath id="${id}">${shape}</clipPath><g clip-path="url(#${id})">${body}</g>`;
+const glow=(id,x,y,r,color,op)=>op<=0?'':
+  `<radialGradient id="${id}"><stop offset="0" stop-color="${color}"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></radialGradient><circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="url(#${id})" opacity="${n(op)}"/>`;
+
+/* 글자 너비(글자 크기 1 기준). 본문 글꼴은 자주 쓰는 글자만 실측값을 둔다. */
+const HANGUL=.892,SANS={' ':.236,G:.719,M:.86,i:.286,n:.58,t:.383,',':.3};
+const isHangul=c=>c>='가'&&c<='힣';
+const advance=(c,isMono)=>isHangul(c)?HANGUL:isMono?MONO:SANS[c]??.58;
+const spanOf=(value,size,isMono=false)=>sum([...value].map(c=>advance(c,isMono)))*size;
+
+/* 평면 위의 점 (x, y, 높이 z)를 화면 [x, y, 배율]로 옮기는 카메라. 각도는 도 단위다. */
+function camera({rx=0,ry=0,rz=0,cx=960,cy=540,tx=cx,ty=cy,s=1,f=1800}={}){
+  const [a,b,c]=[rx,ry,rz].map(v=>v*Math.PI/180);
+  return (px,py,pz=0)=>{
+    const x0=(px-cx)*s,y0=(py-cy)*s,z0=pz*s;
+    const x1=x0*Math.cos(c)-y0*Math.sin(c),y1=x0*Math.sin(c)+y0*Math.cos(c);
+    const x2=x1*Math.cos(b)+z0*Math.sin(b),z2=-x1*Math.sin(b)+z0*Math.cos(b);
+    const y3=y1*Math.cos(a)-z2*Math.sin(a),z3=y1*Math.sin(a)+z2*Math.cos(a);
+    const k=f/Math.max(1,f-z3);
+    return [tx+x2*k,ty+y3*k,k];
+  };
+}
+/* 평면 위 한 점 둘레의 내용을 아핀 변환으로 눕힌다. 작은 조각일수록 원근에 가깝다. */
+function lay(cam,x,y,z,body){
+  const o=cam(x,y,z),u=cam(x+1,y,z),v=cam(x,y+1,z),r=q=>Math.round(q*1e4)/1e4;
+  return `<g transform="matrix(${r(u[0]-o[0])} ${r(u[1]-o[1])} ${r(v[0]-o[0])} ${r(v[1]-o[1])} ${n(o[0])} ${n(o[1])})">${body}</g>`;
+}
+const isVisible=([x,y,k],pad=160)=>x>-pad&&x<1920+pad&&y>-pad&&y<1080+pad&&k<6;
+/* 고정폭 글을 몇 글자씩 잘라 눕힌다 */
+function layMono(cam,x,y,z,value,o={},chunk=3){
+  const size=o.size||32,chars=[...value];
+  let at=x;
+  return range(Math.ceil(chars.length/chunk)).map(i=>{
+    const part=chars.slice(i*chunk,(i+1)*chunk).join(''),here=at;
+    at+=spanOf(part,size,true);
+    return part.trim()&&isVisible(cam(here,y,z))?lay(cam,here,y,z,mono(0,0,part,o)):''}).join('');
+}
+const CORNER=range(5).map(i=>i*Math.PI/8);
+function layRect(cam,x,y,w,h,z,{r=14,fill='none',stroke='none',sw=2,op=1}={}){
+  const corner=(cx,cy,from)=>CORNER.map(a=>cam(cx+r*Math.cos(from+a),cy+r*Math.sin(from+a),z));
+  const points=[...corner(x+w-r,y+r,-Math.PI/2),...corner(x+w-r,y+h-r,0),...corner(x+r,y+h-r,Math.PI/2),...corner(x+r,y+r,Math.PI)];
+  return `<path d="M${points.map(p=>`${n(p[0])} ${n(p[1])}`).join('L')}Z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round" opacity="${n(op)}"/>`;
+}
+
+/* 바닥에 남는 그림자 두 겹. 높이 lift(0~1)가 커질수록 크고 흐리고 옅어지며 오른쪽 아래로 밀린다. */
+const groundShadow=(cam,[x,y,w,h],lift)=>lift<=.01?'':
+  group(blur(layRect(cam,x+10*lift,y+26*lift,w+12*lift,h+8*lift,0,{r:18,fill:C.deep}),mix(10,26,lift)),{op:.32*Math.min(1,lift*3)})+
+  group(blur(layRect(cam,x+8*lift,y+10*lift,w,h,0,{r:16,fill:C.ink}),mix(2,14,lift)),{op:mix(.36,.22,lift)*Math.min(1,lift*8)});
+
+/* 한 글자씩 자기 자리에 놓는다. 앞 글자가 바뀌지 않으므로 줄이 떨리지 않는다. */
+function glyphs(x,y,value,o={},each=()=>({})){
+  const chars=[...value],size=o.size||32;
+  return chars.map((c,i)=>c===' '?'':group(text(x+spanOf(chars.slice(0,i).join(''),size,o.mono),y,c,o),each(i))).join('');
+}
+
+/* 만드는 과정: Step 1~9 */
+const SLOTS=['commit.py','repository.py','sorting.py','inverted_index.py','graph.py','parser.py','commands.py','main.py'];
+const slotBox=i=>[80,912-i*98,330,84];
+const MID=1160;                       /* 무대 가운데 x */
+const COMMITS=DATA.commits,[ROOT,LOGIN,PAY,MERGE]=COMMITS;
+
+/* Step 1, 2: 커밋 카드와 hash */
+const CARD_BIG=[740,310,840,580],CARD_SLIM=[480,260,1360,150];
+const FIELDS=[['message','"Initial commit"'],['author','"Alice"'],['timestamp',ROOT.time],['parents','()']];
+const cells=(x,y,value,shown,fill,ink)=>range(7).map(i=>rect(x+i*38,y,33,50,{r:6,fill})+(i<shown?mono(x+i*38+16.5,y+37,value[i],{size:34,weight:700,anchor:'middle',fill:ink}):'')).join('');
+function sceneCommit(t){
+  const [x,y,w,h]=CARD_BIG,frozen=ramp(t,4.4,.6);
+  const row=(i,name,value)=>rise(mono(x+56,y+92+i*102,name,{size:32,fill:C.tint})+(value?mono(x+330,y+92+i*102,value,{size:36,weight:600,fill:C.paper}):''),t,.35+i*.55);
+  return (frozen>0?rect(x-mix(40,16,frozen),y-mix(40,16,frozen),w+2*mix(40,16,frozen),h+2*mix(40,16,frozen),{r:40,stroke:C.blue,sw:5,op:frozen}):'')+
+    rect(x,y,w,h,{r:28,fill:C.blue})+row(0,'hash')+rise(cells(x+330,y+55,'',0,'#ffffff38',C.paper),t,.35)+
+    FIELDS.map(([name,value],i)=>row(i+1,name,value)).join('')+
+    pop(rect(MID-160,y+h-14,320,64,{r:32,fill:C.ink})+mono(MID,y+h+29,'frozen=True',{size:32,weight:600,anchor:'middle',fill:C.paper}),t,4.4,MID,y+h+18);
+}
+
+const HEX='0123456789abcdef';
+function digest(value,t,at){           /* 왼쪽부터 글자가 정해진다 */
+  const fixed=Math.floor(clamp((t-at)/1.2)*40);
+  return [...value].map((c,i)=>i<fixed?c:HEX[(i*7+Math.floor(t*24)*(i%5+3))%16]).join('');
+}
+function hashRow({source,digest:full,hash},t,at,y){
+  if(t<at)return'';
+  const cut=ramp(t,at+2.1,.5),dx=24*.98;
+  const chars=digest(full,t,at+.7),shown=ramp(t,at+.7,.3);
+  return rise(text(480,y,'SHA-1 입력',{size:28,fill:C.mute})+mono(660,y,source,{size:36,weight:600,fill:C.ink}),t,at)+
+    (shown>0?rect(480,y+28,7*dx+26,66,{r:12,fill:C.blue,op:cut})+
+      [...chars].map((c,i)=>mono(493+i*dx+(i<7?0:22*cut),y+74,c,{size:38,weight:i<7?700:400,fill:i<7&&cut>.5?C.paper:C.ink,op:shown*(i<7?1:mix(1,.3,cut))})).join(''):'')+
+    (cut>0?text(480+40*dx+80,y+73,'앞 7자리',{size:30,weight:600,fill:C.blue,op:cut}):'');
+}
+function sceneHash(t){
+  const p=ramp(t,0,.8,io),[x,y,w,h]=CARD_BIG.map((v,i)=>mix(v,CARD_SLIM[i],p));
+  const col=(cx,name,body)=>mono(cx,CARD_SLIM[1]+52,name,{size:28,fill:C.tint})+body;
+  const val=(cx,v)=>mono(cx,CARD_SLIM[1]+110,v,{size:36,weight:600,fill:C.paper});
+  const filled=Math.floor(clamp((t-3.7)/.5)*7);
+  return rect(x,y,w,h,{r:28,fill:C.blue})+
+    group(col(520,'hash',cells(520,CARD_SLIM[1]+72,ROOT.hash,filled,filled?C.paper:'#ffffff38',C.blue))+
+      col(860,'seq',val(860,'0'))+col(1010,'author',val(1010,'"Alice"'))+col(1260,'message',val(1260,'"Initial commit"')),{op:ramp(t,.6,.4)})+
+    hashRow(DATA.hashes[0],t,1.1,510)+hashRow(DATA.hashes[1],t,4.8,730);
+}
+
+/* Step 3: HEAD → 브랜치 → 커밋 */
+const POS=[[700,650],[1010,430],[1320,650],[1650,650]];
+function commandLine(t,list,y=930){
+  const now=list.filter(([at])=>t>=at-.5).at(-1);if(!now)return'';
+  const [at,line]=now;
+  return rect(480,y-48,1360,76,{r:14,fill:C.ink})+mono(512,y+3,'mini-git>',{size:32,fill:C.fog})+mono(706,y+3,typed(line,t,at-.5,52),{size:32,weight:600,fill:C.paper});
+}
+const REPO_STEPS=[[.8,'init "Alice"'],[2.3,'commit "Initial commit"'],[4,'branch feature'],[5.3,'switch feature'],[6.8,'commit "Add login feature"'],[8.5,'switch main'],[9.9,'commit "Add payment feature"']];
+function sceneRepo(t){
+  const [init,first,fork,sw1,c2,sw2,c3]=REPO_STEPS.map(s=>s[0]);
+  const under=([x,y])=>[x,y+128],over=([x,y])=>[x,y-84];
+  const main=track(t,[[0,under(POS[0])],[c3,under(POS[2])]]);
+  const feature=track(t,[[0,over(POS[0])],[c2,over(POS[1])]]);
+  const head=track(t,[[0,[main[0]-154,main[1]]],[sw1,[feature[0]-154,feature[1]]],[sw2,[main[0]-154,main[1]]]]);
+  const born=(i,at)=>pop(node(POS[i],COMMITS[i],{on:1-ramp(t,at+.9,.5)}),t,at,...POS[i]);
+  const link=(at,h)=>path(`M${n(at[0])} ${n(h[0])}V${n(h[1])}`,{stroke:C.blue,sw:4});
+  return edge(POS[0],POS[1],{p:ramp(t,c2-.1,.5,io)})+edge(POS[0],POS[2],{p:ramp(t,c3-.1,.5,io)})+
+    (t<first?rise(text(POS[0][0],POS[0][1]+12,'커밋 없음',{size:30,anchor:'middle',fill:C.mute}),t,init):'')+
+    born(0,first)+born(1,c2)+born(2,c3)+
+    pop(branchTag(main,'main'),t,init,...main)+pop(branchTag(feature,'feature'),t,fork,...feature)+
+    rise(headTag(head),t,init+.3)+commandLine(t,REPO_STEPS);
+}
+
+/* Step 4: 병합 정렬. 나눌 때 내려가고 합칠 때 올라온다 */
+const SORT_AT=[0,1.3,2.2,3.1,4.2,5.2,6.2],SORT_LEVEL=[0,1,2,3,2,1,0];
+const sortSpot=groups=>{
+  const cw=212,gap=12,between=54,total=5*cw+4*gap+(groups.length-1)*(between-gap),flat=[];
+  groups.reduce((x,g)=>{g.forEach((id,k)=>flat.push([id,x+k*(cw+gap)]));return x+g.length*(cw+gap)-gap+between},MID-total/2);
+  return Object.fromEntries(flat);
+};
+/* element-body-moves: 정렬이 끝나면 책상을 비스듬히 눕히고 Alice의 카드를 한 장씩 들어 올린다.
+   그림자는 책상에 남는다. 첫 장은 내려놓고, 둘째 장은 든 채로 끝난다. */
+const DESK_AT=7.6,PICK_AT=[8.7,10];
+function liftOf(t,k){
+  const u=t-PICK_AT[k],up=k?settle(clamp(u/.8)):cubicOut(clamp(u/(10*F)));
+  if(u<=0)return{lift:0,s:1};
+  if(k)return{lift:up,s:1+.05*up};
+  const down=cubicIn(clamp((u-26*F)/(8*F))),landed=u-34*F;
+  return{lift:up-down,s:landed>0?.99+.01*cubicOut(clamp(landed/(5*F))):1+.05*(up-down)};
+}
+function sortDesk(t){
+  const people=DATA.index.commits,order=DATA.sort.stages.at(-1)[0],spot=sortSpot([order]),tilt=ramp(t,DESK_AT,.9,io);
+  const cam=camera({rx:30*tilt,cx:MID,cy:375,ty:mix(375,420,tilt),s:mix(1,1.1,tilt),f:1700}),x0=spot[order[0]],picks=order.filter(id=>people[id].author==='Alice');
+  const moves=order.map(id=>picks.includes(id)?liftOf(t,picks.indexOf(id)):{lift:0,s:1}),busy=Math.max(...moves.map(m=>clamp(m.lift)));
+  const card=(id,{lift,s})=>{
+    const c=people[id],mine=picks.includes(id),w=212*s,h=150*s,x=spot[id]-(w-212)/2,y=300-(h-150)/2,z=110*lift,ink=mine?C.paper:C.ink;
+    return groundShadow(cam,[x,y,w,h],lift)+layRect(cam,x,y,w,h,z,{r:16,fill:mine?C.blue:C.paper,stroke:C.blue,sw:3})+
+      lay(cam,x+24*s,y+62*s,z,text(0,0,c.author,{size:42*s,weight:700,fill:ink}))+layMono(cam,x+24*s,y+114*s,z,`${id+1}번째`,{size:28*s,fill:mine?C.paper:C.mute})};
+  const cards=order.map((id,i)=>({lift:moves[i].lift,body:group(card(id,moves[i]),{op:moves[i].lift>.01?1:1-.35*busy})}));
+  return layRect(cam,x0-14-40*tilt,286-50*tilt,1136+80*tilt,178+100*tilt,0,{r:22,fill:C.tint})+
+    [...cards.filter(c=>c.lift<=.01),...cards.filter(c=>c.lift>.01)].map(c=>c.body).join('');
+}
+function sceneSort(t){
+  const note=rise(text(MID,680,'Alice의 두 커밋은 1번째, 3번째 순서를 그대로 지킨다',{size:40,weight:600,anchor:'middle'}),t,8.2)+
+    rise(text(MID,740,'같은 값이면 먼저 온 쪽을 앞에 두는 안정 정렬',{size:32,anchor:'middle',fill:C.mute}),t,8.5);
+  return t<DESK_AT?sortFlat(t):sortDesk(t)+text(MID,526,'작성자 순서',{size:36,weight:600,anchor:'middle',fill:C.blue,op:1-ramp(t,DESK_AT,.3)})+note;
+}
+function sortFlat(t){
+  const people=DATA.index.commits,stages=DATA.sort.stages,spots=stages.map(sortSpot);
+  const y=track(t,SORT_AT.map((at,i)=>[at,300+SORT_LEVEL[i]*130]),.65);
+  const now=SORT_AT.filter(at=>t>=at).length-1,fade=ramp(t,SORT_AT[now],.65);
+  const zones=stages[now].map(g=>{const x=spots[now][g[0]];return rect(x-14,y-14,g.length*224-12+28,178,{r:22,fill:now>3?C.tint:C.zone,op:fade})}).join('');
+  const done=ramp(t,7.2,.5);
+  const cards=people.map((c,id)=>{
+    const x=track(t,SORT_AT.map((at,i)=>[at,spots[i][id]]),.65),alice=c.author==='Alice'?done:0;
+    const moving=now>0&&spots[now][id]!==spots[now-1][id]&&now>3?Math.sin(Math.PI*clamp((t-SORT_AT[now])/.65)):0;
+    return rise(rect(x,y-moving*(id%2?34:-34),212,150,{r:16,fill:C.paper,stroke:C.blue,sw:3})+(alice?rect(x,y,212,150,{r:16,fill:C.blue,op:alice}):'')+
+      group(text(x+24,y+62,c.author,{size:42,weight:700,fill:alice>.5?C.paper:C.ink})+mono(x+24,y+114,`${id+1}번째`,{size:28,fill:alice>.5?C.paper:C.mute}),{y:-moving*(id%2?34:-34)}),t,.1+id*.08)}).join('');
+  const label=now<1?'만든 순서':now<4?'반으로 나누기':now<6?'작은 이름부터 합치기':'작성자 순서';
+  return zones+cards+text(MID,y+226,label,{size:36,weight:600,anchor:'middle',fill:C.blue,op:fade});
+}
+
+/* Step 5: 역색인 */
+const LIST_X=480,LIST_Y=330,TABLE_X=1150,ROW=48;
+function sceneIndex(t){
+  const {commits,postings,found}=DATA.index,ask=6.6,hit=8,rowOf=Object.fromEntries(postings.map(([term],i)=>[term,i]));
+  const rowY=i=>300+i*ROW,lit=ramp(t,hit,.4);
+  const words=commits.flatMap((c,ci)=>c.message.split(' ').map((w,wi,all)=>({ci,w,hash:c.hash,x:LIST_X+150+wide(all.slice(0,wi).join(' ')+(wi?' ':''),28),y:LIST_Y+ci*96})));
+  const timed=words.map((o,i)=>({...o,at:.9+o.ci*.95+(i%3)*.14}));
+  const seenAt=postings.map(([term])=>Math.min(...timed.filter(o=>o.w.toLowerCase()===term).map(o=>o.at)));
+  const list=commits.map((c,i)=>{const on=found.includes(c.hash)?lit:0;
+    return rise((on?rect(LIST_X-14,LIST_Y+i*96-46,LIST_X+128,70,{r:12,fill:C.tint,op:on}):'')+mono(LIST_X,LIST_Y+i*96,c.hash,{size:28,weight:600,fill:C.blue})+mono(LIST_X+150,LIST_Y+i*96,c.message,{size:28}),t,.1+i*.08)}).join('');
+  const rows=postings.map(([term,hashes],i)=>{
+    const p=ramp(t,seenAt[i]+.55,.3),on=term==='login'?lit:0;
+    return p<=0?'':(on?rect(TABLE_X-18,rowY(i)-35,708,ROW,{r:10,fill:C.blue,op:on}):'')+mono(TABLE_X,rowY(i),term,{size:30,weight:600,fill:on>.5?C.paper:C.ink,op:p})+
+      hashes.map((h,k)=>{const from=timed.find(o=>o.hash===h&&o.w.toLowerCase()===term);return mono(TABLE_X+230+k*160,rowY(i),h,{size:28,fill:on>.5?C.paper:C.mute,op:ramp(t,from.at+.55,.3)})}).join('')}).join('');
+  const flying=timed.map(o=>{const p=ramp(t,o.at,.6,io);if(p<=0||p>=1)return'';
+    return mono(mix(o.x,TABLE_X,p),mix(o.y,rowY(rowOf[o.w.toLowerCase()]),p)-Math.sin(p*Math.PI)*40,p>.5?o.w.toLowerCase():o.w,{size:30,weight:700,fill:C.blue})}).join('');
+  const go=ramp(t,hit-.55,.55,io);
+  const query=t<ask-.4?'':commandLine(t,[[ask,'search "LOGIN"']],945)+
+    (go>0&&go<1?mono(mix(870,TABLE_X,go),mix(948,rowY(rowOf.login),go),'login',{size:34,weight:700,fill:C.blue}):'');
+  return rect(TABLE_X-40,250,730,610,{r:20,fill:C.zone,op:ramp(t,.3,.5)})+list+rows+flying+query+
+    (lit?rise(text(LIST_X,LIST_Y+5*96-10,`Found ${found.length} commits`,{size:36,weight:700,fill:C.blue}),t,hit+.3):'');
+}
+
+/* Step 6: 위상 정렬, 최단 경로, 조상 */
+const GPOS=[[620,560],[1160,400],[1160,690],[1690,560]];
+const idOf=hash=>COMMITS.findIndex(c=>c.hash===hash);
+const EDGES=[[0,1],[0,2],[2,3],[1,3]];
+const LOG_AT=2.8,PATH_AT=8.2,ANC_AT=14.8,GAP=1;
+function resultRow(label,items){
+  return rect(480,880,1360,96,{r:16,fill:C.ink})+mono(516,940,label,{size:32,weight:600,fill:C.fog})+items;
+}
+function logBeat(t){
+  const order=DATA.graph.order.map(idOf),popAt=order.map((_,k)=>LOG_AT+.9+k*GAP);
+  const when=id=>popAt[order.indexOf(id)];
+  return {on:id=>ramp(t,when(id),.3),
+    over:COMMITS.map((c,id)=>{const parents=c.parents.map(idOf),left=parents.filter(p=>t<when(p)+.35).length;
+      const bump=parents.some(p=>Math.abs(t-when(p)-.45)<.12)?1.3:1;
+      return badge(GPOS[id],left,{op:ramp(t,LOG_AT,.4),s:bump,fill:left?C.amber:C.blue})}).join(''),
+    row:resultRow('log',order.map((id,k)=>{const p=ramp(t,popAt[k]+.1,.6,io),x=730+k*240;
+      return p<=0?'':pill(mix(GPOS[id][0],x,p),mix(GPOS[id][1],928,p),COMMITS[id].hash,{fill:C.paper,ink:C.blue,stroke:C.blue})}).join(''))};
+}
+function pathBeat(t){
+  const dist=DATA.graph.dist,steps=DATA.graph.path.replace('Path: ','').split(' -> ').map(idOf),walk=PATH_AT+3.4;
+  const seen=id=>PATH_AT+.6+dist[COMMITS[id].hash]*.8,reach=id=>steps.includes(id)?walk+steps.indexOf(id)*1:Infinity;
+  return {on:id=>ramp(t,reach(id),.3),
+    over:COMMITS.map((c,id)=>pop(badge(GPOS[id],dist[c.hash]),t,seen(id),GPOS[id][0]+86,GPOS[id][1]-34)).join('')+
+      rise(mono(MID,560,`${PAY.hash} < ${LOGIN.hash}`,{size:36,weight:700,anchor:'middle',fill:C.blue}),t,walk+.3),
+    hot:(a,b)=>{const i=steps.indexOf(a);return i>=0&&steps[i+1]===b?ramp(t,walk+.6+i*1,.4,io):0},
+    row:resultRow('path',group(mono(630,940,`${DATA.graph.start} ${DATA.graph.goal}`,{size:32,weight:600,fill:C.paper}),{op:1-ramp(t,walk+2.1,.2)})+rise(mono(630,940,DATA.graph.path,{size:32,weight:600,fill:C.paper}),t,walk+2.3))};
+}
+function ancestorBeat(t){
+  const list=DATA.graph.ancestors.map(idOf),at=list.map((_,k)=>ANC_AT+1.2+k*.9),again=ANC_AT+3.9;
+  const travel=(from,to,start,fill)=>{const p=ramp(t,start,.7,io);if(p<=0||p>=1)return'';
+    return dot(mix(GPOS[from][0]-92,GPOS[to][0]+92,p),mix(GPOS[from][1],GPOS[to][1],p),13,fill)};
+  const root=GPOS[0],knock=ramp(t,again,.25);
+  return {on:id=>id===3?ramp(t,ANC_AT+.3,.3):ramp(t,at[list.indexOf(id)],.3),
+    over:travel(3,2,at[0]-.7,C.blue)+travel(3,1,at[1]-.7,C.blue)+travel(2,0,at[2]-.7,C.blue)+travel(1,0,again-.7,C.amber)+
+      (knock?rise(text(root[0],root[1]-60,'이미 방문함',{size:30,weight:700,anchor:'middle',fill:C.amber}),t,again):''),
+    row:resultRow('ancestors',list.map((id,k)=>{const p=ramp(t,at[k]+.1,.6,io);return p<=0?'':pill(mix(GPOS[id][0],860+k*240,p),mix(GPOS[id][1],928,p),COMMITS[id].hash,{fill:C.paper,ink:C.blue,stroke:C.blue})}).join(''))};
+}
+function sceneGraph(t){
+  const beat=t<LOG_AT?null:t<PATH_AT?logBeat(t):t<ANC_AT?pathBeat(t):ancestorBeat(t);
+  const start=t<PATH_AT?LOG_AT:t<ANC_AT?PATH_AT:ANC_AT,end=t<PATH_AT?PATH_AT:t<ANC_AT?ANC_AT:Infinity;
+  const show=beat?Math.min(ramp(t,start,.4),1-ramp(t,end-.35,.35)):0;
+  const p=ramp(t,0,.9,io),pos=GPOS.map((g,i)=>[mix(POS[i][0],g[0],p),mix(POS[i][1],g[1],p)]);
+  const grown=i=>i===3?t>=1.2:true;
+  const edges=EDGES.map(([a,b])=>edge(pos[a],pos[b],{p:b===3?ramp(t,1,.6,io):1})+(beat?.hot?edge(pos[a],pos[b],{stroke:C.blue,sw:10,p:beat.hot(a,b),op:show}):'')).join('');
+  const nodes=COMMITS.map((c,i)=>!grown(i)?'':i===3?pop(node(pos[i],c,{on:beat?beat.on(i)*show:0}),t,1.2,...pos[i]):node(pos[i],c,{on:beat?beat.on(i)*show:0})).join('');
+  return edges+nodes+(beat?group(beat.over+beat.row,{op:show}):'');
+}
+
+/* Step 7: 파서 */
+function parseBeat(t,row){
+  const size=60,{line,name,args}=row,x0=MID-wide(line,size)/2,cut=ramp(t,1.1,.7,io);
+  const parts=[name,...args],bad=row.out==='Invalid args';
+  const boxW=[330,...args.map(a=>Math.max(260,wide(a,48)+80))],total=sum(boxW)+(parts.length-1)*36;
+  const lefts=parts.map((_,i)=>MID-total/2+sum(boxW.slice(0,i))+i*36);
+  const low=line.toLowerCase(),starts=parts.map((p,i)=>low.indexOf(p.toLowerCase(),i?name.length:0));
+  return mono(x0,380,typed(line,t,.1,40),{size,weight:600,fill:C.ink,op:mix(1,.22,cut)})+
+    parts.map((part,i)=>{
+      const from=line.slice(starts[i],starts[i]+part.length),tx=lefts[i]+boxW[i]/2-wide(part,48)/2;
+      return rect(lefts[i],500,boxW[i],180,{r:20,fill:i?C.zone:C.tint,op:cut})+
+        text(lefts[i]+boxW[i]/2,552,i?`인자 ${i}`:'명령',{size:28,anchor:'middle',fill:C.mute,op:cut})+
+        (cut>0?mono(mix(x0+wide(line.slice(0,starts[i]),size),tx,cut),mix(380,630,cut),cut>.6?part:from,{size:mix(size,48,cut),weight:700,fill:C.blue}):'')}).join('')+
+    pop(rect(MID-430,760,860,90,{r:45,fill:bad?C.redT:C.blue})+mono(MID,817,row.out,{size:36,weight:700,anchor:'middle',fill:bad?C.red:C.paper}),t,2.1,MID,805);
+}
+function sceneParser(t){
+  const [good,bad]=DATA.parse,turn=4;
+  return group(parseBeat(t,good),{op:1-ramp(t,turn-.35,.35)})+(t>=turn?parseBeat(t-turn,bad):'');
+}
+
+/* Step 8: 명령 처리와 에러 메시지 */
+function sceneCommands(t){return t<HUB_END?hubIntro(t):commandFlow(t-HUB_END)}
+function commandFlow(t){
+  const notes=['init 전'],y=i=>330+i*125;
+  return rect(960,270,240,600,{r:24,fill:C.blue})+group(mono(1080,560,'execute()',{size:36,weight:700,anchor:'middle',fill:C.paper})+text(1080,612,'문자열 반환',{size:28,anchor:'middle',fill:C.paper}),{op:ramp(t,0,.3)})+
+    DATA.errors.map(({line,out:reply},i)=>{
+      const at=.7+i*.95,p=ramp(t,at+.45,.5,io);
+      return rise(mono(480,y(i)+12,line,{size:36,weight:600})+(notes[i]?text(480,y(i)+52,notes[i],{size:26,fill:C.mute}):''),t,at)+
+        path(`M${500+wide(line,36)} ${y(i)}H944`,{stroke:C.line,p:ramp(t,at+.1,.4,io)})+
+        (p>0&&p<1?dot(mix(500+wide(line,36),1230,p),y(i),12,p>.62&&p<.9?C.paper:C.blue):'')+
+        rise(mono(1236,y(i)+10,reply,{size:26,weight:600,fill:C.red}),t,at+.9,0)}).join('');
+}
+
+/* Step 9: REPL */
+const LOOP=[['input()','한 줄 읽기'],['execute()','명령 실행'],['print()','결과 출력']];
+function sceneRepl(t){
+  const spots=[[700,440],[1160,440],[1620,440]],lap=2.2,laps=['log','search "login"','exit'];
+  const k=Math.min(2,Math.max(0,Math.floor((t-.9)/lap))),q=clamp((t-.9-k*lap)/lap),last=k===2;
+  const at=last?track(q,[[0,spots[0]],[.15,[700,790]]],.35):q<.3?[mix(700,1160,io(q/.3)),440]:q<.6?[mix(1160,1620,io((q-.3)/.3)),440]:null;
+  const back=q>=.6&&!last?io((q-.6)/.4):0;
+  const round=back<.18?[1620,mix(440,680,back/.18)]:back<.82?[mix(1620,700,(back-.18)/.64),680]:[700,mix(680,440,(back-.82)/.18)];
+  const [x,y]=at||round,label=laps[k],w=wide(label,30)+44;
+  const active=i=>!last&&(i===0?q<.08||back>.9:i===1?q>.22&&q<.4:q>.52&&q<.68);
+  return path('M700 440H1620V680H700V440',{stroke:C.line,sw:8,p:ramp(t,.1,.9,io)})+
+    LOOP.map(([name,desc],i)=>rise(rect(spots[i][0]-170,360,340,160,{r:24,fill:active(i)?C.blue:C.tint})+mono(spots[i][0],432,name,{size:40,weight:700,anchor:'middle',fill:active(i)?C.paper:C.ink})+text(spots[i][0],484,desc,{size:28,anchor:'middle',fill:active(i)?C.paper:C.mute}),t,.1+i*.12)).join('')+
+    (t>.9?group(rect(x-w/2,y+88,w,56,{r:28,fill:last?C.red:C.ink})+mono(x,y+126,label,{size:30,weight:600,anchor:'middle',fill:C.paper}),{}):'')+
+    (last?rise(text(700,1000,'루프를 빠져나와 종료',{size:32,weight:600,anchor:'middle',fill:C.red}),t,.9+2*lap+1):'');
+}
+
+/* 글이 이끄는 장면: 제목(고쳐 쓰기), 제약(필름스트립), 마무리(낱말 롤러) */
+
+/* typewriter-moves: 평범한 말을 치고, 망설이고, 지우고, 더 빠르게 고쳐 쓴다.
+   치기 2프레임, 지우기와 다시 치기 1.5프레임. 속도 차이가 곧 연기다. */
+const DRAFT='Git을 써 본 기록',FINAL='Git을 직접 만들고 확인한 기록',KEEP=5;
+const TYPE_AT=1.1,HESITATE=16*F;
+function retype(t){
+  const typedAt=TYPE_AT+DRAFT.length*2*F,eraseAt=typedAt+HESITATE,erased=DRAFT.length-KEEP;
+  const againAt=eraseAt+erased*1.5*F,doneAt=againAt+(FINAL.length-KEEP)*1.5*F;
+  const value=t<eraseAt?DRAFT.slice(0,Math.max(0,Math.floor((t-TYPE_AT)/(2*F)+1e-6))):
+    t<againAt?DRAFT.slice(0,DRAFT.length-Math.floor((t-eraseAt)/(1.5*F)+1e-6)):
+    FINAL.slice(0,KEEP+Math.floor((t-againAt)/(1.5*F)+1e-6));
+  const blink=from=>Math.floor((t-from)/(4*F))%2===0;
+  const caret=t<TYPE_AT-.3?false:t<typedAt?true:t<eraseAt?blink(typedAt):t<doneAt?true:t<doneAt+HESITATE&&blink(doneAt);
+  return {value,caret};
+}
+function sceneTitle(t){
+  const y=[800,660],at=[[300,y[0]],[720,y[1]],[1120,y[0]],[1540,y[0]]];
+  const hash=(i,when)=>pop(rect(at[i][0]-100,at[i][1]-36,200,72,{r:36,fill:C.paper})+mono(at[i][0],at[i][1]+12,COMMITS[i].hash,{size:34,weight:600,anchor:'middle',fill:C.blue}),t,when,...at[i]);
+  const {value,caret}=retype(t),size=68;
+  return rect(0,0,1920,1080,{r:0,fill:C.blue})+
+    path(`M-20 ${y[0]}H1940`,{stroke:C.paper,sw:8,p:ramp(t,.1,2.4,io)})+
+    path(`M300 ${y[0]}C510 ${y[0]} 510 ${y[1]} 720 ${y[1]}H1060C1300 ${y[1]} 1300 ${y[0]} 1540 ${y[0]}`,{stroke:C.paper,sw:8,p:ramp(t,.7,1.8,io)})+
+    hash(0,.5)+hash(1,1.1)+hash(2,1.4)+hash(3,2)+
+    rise(text(140,330,'Mini Git',{size:210,weight:700,fill:C.paper}),t,.2,50)+
+    glyphs(150,450,value,{size,weight:600,fill:C.paper})+
+    (caret?rect(150+spanOf(value,size)+8,392,6,72,{r:3,fill:C.paper}):'');
+}
+
+/* word-relay-filmstrip: 왼쪽 증거 카드는 낱말이 바뀌는 순간에만 정확히 한 칸 움직인다.
+   낱말 묶음의 가운데와 초점 카드의 가운데는 언제나 y=540이다. */
+const RULES=[
+  {no:'sorted()  list.sort()',verb:'직접 정렬한다',note:'내장 정렬 대신 병합 정렬을 구현'},
+  {no:'networkx',verb:'직접 탐색한다',note:'라이브러리 없이 BFS와 위상 정렬을 구현'},
+  {no:'파일 내용 추적',verb:'기록만 남긴다',note:'파일 대신 커밋 메타데이터만 기록'},
+  {no:'디스크 저장',verb:'메모리에 둔다',note:'저장소 상태는 실행하는 동안만 유지'},
+];
+const CARD=[120,860,480],CARD_STEP=576,WORD_X=1090;
+const CUTS=[0,2.1,4.1,6.1],RULES_END=8.9;
+const stripAt=t=>sum(CUTS.slice(1).map(at=>ramp(t,at,18*F,io)));
+function evidenceCard(i,t){
+  const {no}=RULES[i],{file,code}=DATA.evidence[i],[,w,h]=CARD,dark=i%2===1;
+  const [fill,ink]=dark?[C.night,C.snow]:[C.paper,C.ink];
+  const cut=ramp(t,CUTS[i]+(i?.75:.95),.4,io),isCode=i<2,size=46;
+  const codeSize=Math.min(24,(w-112)/Math.max(...code.map(line=>wide(line,1))));
+  return rect(0,0,w,h,{r:26,fill})+text(48,92,no,{size,weight:600,mono:isCode,fill:ink,op:mix(1,.5,cut)})+
+    path(`M40 77h${n(spanOf(no,size,isCode)+16)}`,{stroke:dark?C.rose:C.red,sw:6,p:cut})+
+    text(w-48,90,'쓰지 않음',{size:28,weight:600,anchor:'end',fill:dark?C.rose:C.red,op:cut})+
+    rect(28,132,w-56,h-160,{r:18,fill:dark?C.panel:C.zone})+
+    mono(56,178,`mini_git/${file}`,{size:24,weight:600,fill:dark?C.sky:C.blue})+
+    code.map((line,k)=>mono(56,222+k*34,line,{size:n(codeSize),fill:ink})).join('');
+}
+function filmstrip(t){
+  const pos=stripAt(t),speed=Math.abs(stripAt(t+F/2)-stripAt(t-F/2))*CARD_STEP,[x,w,h]=CARD;
+  return RULES.map((_,i)=>{
+    const off=i-pos,far=Math.min(1,Math.abs(off));
+    if(Math.abs(off)>1.6)return'';
+    const y=540-h/2+off*CARD_STEP;
+    return blur(group(evidenceCard(i,t)+rect(0,0,w,h,{r:26,fill:C.deep,op:.62*far}),{x,y,cx:w/2,cy:h/2,s:mix(1,.94,far)}),2.5*far,2.5*far+Math.min(9,speed*.09))}).join('');
+}
+function relayWord(t){
+  return RULES.map(({verb,note},i)=>{
+    const from=i?CUTS[i]+7*F:.35,leave=(CUTS[i+1]??Infinity)-2*F,p=ramp(t,leave,8*F,cubicIn);
+    if(t<from||p>=1)return'';
+    const o={size:108,weight:700,fill:C.paper,op:1-.6*ramp(t,leave-8*F,8*F)};
+    return clipTo('word',rect(WORD_X-10,546,840,142,{r:0,fill:'#000'}),group(glyphs(WORD_X,654,verb,o,k=>({y:150*(1-ramp(t,from+k*1.2*F,16*F))})),{y:-150*p}))+
+      group(text(WORD_X+4,742,note,{size:32,fill:C.tint}),{op:ramp(t,from+.15,.4)*(1-p),y:12*(1-ramp(t,from+.15,.4))})}).join('');
+}
+function sceneRules(t,d){
+  const p=ramp(t,d-.9,.9,io),now=CUTS.filter(at=>t>=at).length-1,cut=CUTS[now],next=CUTS[now+1]??Infinity;
+  const line=ramp(t,cut+(now?10*F:.5),16*F)*(1-ramp(t,next-6*F,6*F)),lineX=CARD[0]+CARD[1]+14;
+  /* 파란 화면이 줄어들어 첫 부품인 커밋 카드가 된다 */
+  return rect(mix(0,CARD_BIG[0],p),mix(0,CARD_BIG[1],p),mix(1920,CARD_BIG[2],p),mix(1080,CARD_BIG[3],p),{r:28*p,fill:C.blue})+
+    group(group(filmstrip(t),{y:(1-ramp(t,0,.7))*260,op:ramp(t,0,.3)})+
+      (line>0?path(`M${lineX} 540H${WORD_X-24}`,{stroke:C.tint,sw:4,p:line})+dot(lineX,540,8,C.tint,line):'')+
+      rise(text(WORD_X,512,'Mini Git은',{size:108,weight:600,fill:C.tint}),t,.15)+
+      rise(mono(WORD_X+4,376,`${now+1} / ${RULES.length}`,{size:32,weight:600,fill:C.tint}),t,.15)+relayWord(t),{op:1-ramp(t,d-1.2,.35)});
+}
+
+/* vertical-word-roll-blur-cycle: 앞말은 못 박아 두고 끝 낱말만 롤러처럼 넘긴다.
+   이웃 줄은 세로로만 흐리고, 자리를 잡는 순간에만 제 색이 된다. */
+const ROLL=['병합 정렬','최소 힙','역색인','Mini Git'],ROLL_AT=[1.9,3,4.1],ROLL_ROW=172,ROLL_DUR=.55;
+const outBack=x=>1+2.70158*Math.pow(x-1,3)+1.70158*Math.pow(x-1,2);
+const rollEase=x=>.7*(1-Math.pow(1-x,5))+.3*outBack(x);
+const rollPos=t=>sum(ROLL_AT.map(at=>ramp(t,at,ROLL_DUR,rollEase)));
+function wordRoll(t,x,y,size){
+  const p=rollPos(t),speed=Math.abs(rollPos(t+F/2)-rollPos(t-F/2))*ROLL_ROW,last=ramp(t,ROLL_AT.at(-1)+ROLL_DUR,.5);
+  const rows=ROLL.map((word,i)=>{
+    const d=Math.abs(i-p);if(d>1.7)return'';
+    const op=d<1?1-.65*d:Math.max(.1,.35-.23*(d-1)),soft=d<1?6*d:6+4*Math.min(d-1,1);
+    return blur(text(x,y+(i-p)*ROLL_ROW,word,{size,weight:700,fill:1-2.4*d>0?C.paper:C.tint,op:op*(d>.5?1-last:1)}),0,soft+Math.min(8,speed*.12))}).join('');
+  return clipTo('roll',rect(x-20,y-ROLL_ROW*1.5-size*.35,760,ROLL_ROW*3,{r:0,fill:'#000'}),rows);
+}
+function sceneEnd(t){
+  const wipe=ramp(t,0,.8,io),size=136,y=460,close=5.1;
+  const tower=SLOTS.map((name,i)=>{const ty=912-i*98,p=ramp(t,.6+i*.1,.55);
+    return group(rect(1440,ty,360,84,{r:14,fill:C.paper})+mono(1468,ty+54,name,{size:30,weight:600,fill:C.blue}),{y:(1-p)*-120,op:p})}).join('');
+  const stem='직접 만든';
+  return night+rect(0,1080*(1-wipe),1920,1080,{r:0,fill:C.blue})+tower+
+    rise(text(140,y,stem,{size,weight:700,fill:C.paper}),t,.8,40)+
+    group(wordRoll(t,140+spanOf(stem,size)+42,y,size),{op:ramp(t,1,.5)})+
+    rise(text(148,720,'아래에서 위로 9단계, 파일 8개',{size:52,weight:500,fill:C.paper}),t,close)+
+    rise(rect(148,790,640,100,{r:16,fill:C.night})+mono(184,854,'python main.py',{size:44,weight:600,fill:C.snow})+(Math.floor(t*2)%2?'':rect(570,814,24,50,{r:2,fill:C.sky})),t,close+.3);
+}
+
+/* Step 8 앞부분. integration-hub-map: 파서 페이지가 한 번에 뒤집혀 commands.py 허브가 되고,
+   모듈 다섯 개가 동시에 나타난 뒤(1박) 동시에 연결된다(2박). 연결된 뒤에는 관 안으로 신호가 계속 흐른다. */
+const HUB=[900,370,520,460],HUB_MID=[1160,600];
+const HUB_SPOTS=[[640,380],[640,600],[640,820],[1680,470],[1680,730]];
+const FLIP_AT=.5,FLIP_DUR=35*F,CHIP_AT=FLIP_AT+FLIP_DUR+3*F,PIPE_AT=CHIP_AT+10*F,HUB_END=5.4;
+const CHIP=[310,124];
+
+function hubPipe([x,y],t){
+  const left=x<HUB_MID[0],from=[left?x+CHIP[0]/2:x-CHIP[0]/2,y],to=[left?HUB[0]:HUB[0]+HUB[2],mix(HUB_MID[1],y,.55)];
+  const d=curve(from,to),length=Math.hypot(to[0]-from[0],to[1]-from[1]),p=ramp(t,PIPE_AT,9*F,linear);
+  if(p<=0)return'';
+  const phase=(x*7+y*3)%130,flow=ramp(t,PIPE_AT+9*F,.3);
+  const pulse=`<path d="${d}" fill="none" stroke="${C.paper}" stroke-width="7" stroke-linecap="round" pathLength="${n(length)}" stroke-dasharray="26 104" stroke-dashoffset="${n(-(t*30*4.6+phase)%130)}" opacity="${n(flow*.95)}"/>`;
+  return path(d,{stroke:C.tint,sw:30,p})+path(d,{stroke:C.blue,sw:15,p})+pulse;
+}
+function flipFace(t){
+  const angle=180*ramp(t,FLIP_AT,FLIP_DUR,cubicOut),isBack=angle>90;
+  const [x,y,w,h]=HUB,cam=camera({ry:isBack?angle-180:angle,cx:HUB_MID[0],cy:HUB_MID[1],f:1700});
+  const beat=t>PIPE_AT+.4?1+.008*Math.sin((t-PIPE_AT-.4)*5):1;
+  const line=(dy,value,o)=>layMono(cam,HUB_MID[0]-spanOf(value,o.size,true)/2,y+dy,0,value,o,1);
+  const face=isBack?layRect(cam,x,y,w,h,0,{r:32,fill:C.blue})+line(170,'commands.py',{size:54,weight:700,fill:C.paper})+
+      line(248,'execute()',{size:42,weight:600,fill:C.tint})+line(350,`모듈 ${DATA.hub.length}개를 한곳에서`,{size:30,fill:C.paper})
+    :layRect(cam,x,y,w,h,0,{r:32,fill:C.zone,stroke:C.line,sw:3})+line(100,'parser.py',{size:42,weight:700,fill:C.ink})+
+      [[DATA.parse[0].name,170],[DATA.parse[0].args[0],280]].map(([value,dy],i)=>layRect(cam,x+70,y+dy,w-140,88,0,{r:18,fill:i?C.paper:C.tint})+line(dy+58,value,{size:38,weight:600,fill:C.blue})).join('');
+  /* 옆면이 되는 순간만 두 프레임 번쩍인다 */
+  const edgeAt=FLIP_AT+FLIP_DUR*(1-Math.cbrt(.5)),flash=Math.max(0,1-Math.abs(t-edgeAt)/(2.5*F));
+  return group(face,{cx:HUB_MID[0],cy:HUB_MID[1],s:beat})+
+    (flash>0?group(blur(rect(HUB_MID[0]-14,y-20,28,h+40,{r:14,fill:C.sky}),16,6,250)+rect(HUB_MID[0]-4,y-10,8,h+20,{r:4,fill:C.blue}),{op:flash}):'');
+}
+function hubIntro(t){
+  const go=ramp(t,HUB_END-.6,.6,io),gone=1-ramp(t,HUB_END-.6,.3,linear);
+  const chips=DATA.hub.map(({file,role},i)=>{const [x,y]=HUB_SPOTS[i],[w,h]=CHIP;
+    return pop(rect(x-w/2,y-h/2,w,h,{r:24,fill:C.paper,stroke:C.blue,sw:3})+mono(x,y-4,file,{size:30,weight:700,anchor:'middle'})+text(x,y+38,role,{size:28,anchor:'middle',fill:C.mute}),t,CHIP_AT,x,y)}).join('');
+  /* 허브가 그대로 줄어 다음 장면의 execute() 기둥이 된다 */
+  const pillar=[960,270,240,600],box=HUB.map((v,i)=>mix(v,pillar[i],go));
+  return group(HUB_SPOTS.slice(0,DATA.hub.length).map(spot=>hubPipe(spot,t)).join('')+chips,{op:gone})+
+    (go>0?rect(...box,{r:mix(32,24,go),fill:C.blue})+group(flipFace(t),{op:gone}):rise(flipFace(t),t,0));
+}
+
+/* 결과: 시나리오 실행, 보너스 */
+const heading=(t,title,sub)=>rise(text(80,130,title,{size:64,weight:700,fill:C.snow}),t,.1)+rise(text(80,188,sub,{size:32,fill:C.fog}),t,.25);
+
+/* 명령마다 [입력 시작, 결과 표시] 시각을 앞에서부터 쌓는다 */
+const HOLD={log:3.4,path:2.4,search:2.6};
+const RUN=DATA.terminal.reduce((list,{line,out:reply})=>{
+  const at=list.length?list.at(-1).end:.8,show=at+line.length/34+.2;
+  return [...list,{line,reply:reply.split('\n'),at,show,end:show+(HOLD[line.split(' ')[0]]||.75)}]},[]);
+const RUN_END=RUN.at(-1).end;
+const TERM=[80,240,1000,760],LH=38,TS=24;
+function terminal(t){
+  const lines=RUN.filter(r=>t>=r.at).flatMap(r=>[{cmd:typed(r.line,t,r.at)},...(t>=r.show?r.reply.map(v=>({v})):[]),{gap:true}]);
+  const heights=lines.map(l=>l.gap?16:LH),total=sum(heights),room=TERM[3]-60;
+  const body=lines.map((l,i)=>{const y=TERM[1]+62+sum(heights.slice(0,i))-Math.max(0,total-room);
+    if(y<TERM[1]+34||l.gap)return'';
+    return l.cmd!==undefined?mono(112,y,'mini-git>',{size:TS,fill:C.fog})+mono(112+wide('mini-git> ',TS),y,l.cmd,{size:TS,weight:600,fill:C.sky}):mono(112,y,l.v,{size:TS,fill:C.snow})}).join('');
+  return body;
+}
+const RPOS=[[1250,620],[1520,430],[1740,620]];
+function liveGraph(t){
+  const when=line=>RUN.find(r=>r.line.startsWith(line)).show;
+  const born=[when('commit "Initial'),when('commit "Add login'),when('commit "Add pay')],fork=when('branch'),s1=when('switch feature'),s2=when('switch main');
+  const log=when('log'),route=when('path'),search=when('search');
+  const main=track(t,[[0,[1250,748]],[born[2],[1740,748]]],.5),feature=track(t,[[0,[1250,536]],[born[1],[1520,346]]],.5);
+  const head=track(t,[[0,[main[0],main[1]+62]],[s1,[feature[0],feature[1]-62]],[s2,[main[0],main[1]+62]]],.5);
+  const glow=i=>t>=search?(i===1?ramp(t,search,.3):0):t>=route?(i!==1?ramp(t,route+(i?.4:0),.3):0):t>=log?ramp(t,log+i*.6,.3)*(1-ramp(t,route-.4,.3)):0;
+  const hot=t<search?ramp(t,route+.1,.4,io):0;
+  return edge(RPOS[0],RPOS[1],{stroke:C.fog,p:ramp(t,born[1]-.1,.4,io)})+edge(RPOS[0],RPOS[2],{stroke:C.fog,p:ramp(t,born[2]-.1,.4,io)})+
+    edge(RPOS[0],RPOS[2],{stroke:C.sky,sw:10,p:hot})+
+    born.map((at,i)=>pop(node(RPOS[i],COMMITS[i],{skin:DARK,on:glow(i)}),t,at,...RPOS[i])).join('')+
+    (t>=log&&t<route-.4?born.map((_,i)=>pop(badge(RPOS[i],i+1,{fill:C.gold,ink:C.night}),t,log+i*.6,RPOS[i][0]+86,RPOS[i][1]-34)).join(''):'')+
+    pop(branchTag(main,'main',DARK),t,RUN[0].show,...main)+pop(branchTag(feature,'feature',DARK),t,fork,...feature)+
+    rise(rect(head[0]-56,head[1]-24,112,48,{r:10,fill:C.snow})+mono(head[0],head[1]+10,'HEAD',{size:28,weight:700,anchor:'middle',fill:C.night}),t,RUN[0].show);
+}
+function sceneRun(t){
+  /* 앞 장면의 입력창이 그대로 넓어져 터미널이 된다 */
+  const p=ramp(t,0,.65,io);
+  return night+rect(...PILL.map((v,i)=>mix(v,TERM[i],p)),{r:mix(66,20,p),fill:C.panel,stroke:C.fog,op:1})+
+    mono(mix(PILL[0]+58,112,p),mix(560,302,p),PILL_LINE,{size:mix(56,TS,p),weight:600,fill:C.snow,op:1-ramp(t,.4,.25)})+
+    group(heading(t-.4,'실행 결과','미션 결과 예시의 명령을 차례로 입력했다')+terminal(t)+liveGraph(t),{op:ramp(t,.5,.3)});
+}
+
+function sceneDiff(t){
+  const {old,new:fresh,out:lines}=DATA.diff,size=40,y=i=>400+i*96;
+  const file=(x,name,rows,start)=>rise(mono(x,310,name,{size:32,fill:C.fog}),t,start)+rows.map((v,i)=>rise(rect(x,y(i)-52,380,76,{r:12,fill:C.panel})+mono(x+24,y(i),v,{size,fill:C.snow}),t,start+.1+i*.1)).join('');
+  const kind={' ':[C.panel,C.snow],'-':['#51202b',C.rose],'+':['#4a3413',C.gold]};
+  const oldAt=i=>lines.slice(0,i+1).filter(l=>l[0]!=='+').length-1,newAt=i=>lines.slice(0,i+1).filter(l=>l[0]!=='-').length-1;
+  const merged=lines.map((l,i)=>{const p=ramp(t,1.4+i*.5,.6,io);if(p<=0)return'';
+    const fromNew=l[0]==='+',fx=fromNew?540:80,fy=fromNew?y(newAt(i)):y(oldAt(i)),x=mix(fx,1080,p),yy=mix(fy,y(i),p),[fill,ink]=kind[l[0]];
+    return rect(x,yy-52,mix(380,760,p),76,{r:12,fill})+mono(x+24,yy,p>.6?l:l.slice(2),{size,weight:600,fill:ink})}).join('');
+  return night+heading(t,'보너스: diff','LCS로 두 파일의 공통 줄을 찾고, 나머지를 삭제와 추가로 표시한다')+file(80,'a.txt',old,.3)+file(540,'b.txt',fresh,.5)+rise(mono(1080,310,'diff a.txt b.txt',{size:32,fill:C.fog}),t,1.2)+merged;
+}
+
+const ALGO={merge:'병합',quick:'퀵',insertion:'삽입'},INPUT={random:'무작위 3,000개',sorted:'이미 정렬된 3,000개'};
+function sceneBench(t){
+  const top=Math.max(...DATA.bench.map(r=>r[3])),grow=ramp(t,1.2,2.6,io);
+  const bar=([kind,,algo,ms],i)=>{
+    const g=kind==='random'?0:1,y=330+g*340+(i%3)*78,w=Math.max(4,ms/top*1130*grow),mine=algo==='merge';
+    return rise(text(80,y+38,ALGO[algo],{size:36,weight:mine?700:500,fill:mine?C.snow:C.fog}),t,.4+i*.07)+
+      (grow>0?rect(220,y,w,54,{r:8,fill:mine?C.sky:C.nline})+mono(220+w+20,y+39,`${(ms*grow).toFixed(2)} ms`,{size:34,weight:600,fill:mine?C.snow:C.fog}):'')};
+  return night+heading(t,'보너스: 정렬 성능 비교','병합 정렬은 입력 모양이 달라져도 느려지지 않아 log 정렬에 썼다')+
+    [0,1].map(g=>rise(text(220,304+g*340,INPUT[g?'sorted':'random'],{size:32,weight:600,fill:C.snow}),t,.3+g*.1)).join('')+DATA.bench.map(bar).join('');
+}
+
+/* 결과 화면을 다루는 장면: 유리 입력창, 출력 위 저공 비행, 테스트 카드 쌓기 */
+const night=rect(0,0,1920,1080,{r:0,fill:C.night});
+
+/* glass-pill-dictation-typing: 빛나며 기다리던 입력창이 글자를 받는 만큼 빛을 거둔다. */
+const PILL=[340,474,1240,132],PILL_AT=.75,PILL_LINE='python main.py';
+function scenePrompt(t){
+  /* 완성된 부품 더미의 맨 위 main.py가 화면 전체로 커진다 */
+  const p=ramp(t,0,.8,io),full=[0,0,1920,1080];
+  const cover=rect(...slotBox(7).map((v,i)=>mix(v,full[i],p)),{r:14*(1-p),fill:C.blue});
+  const dim=ramp(t,.35,.4,linear);
+  if(t<PILL_AT)return cover+group(night,{op:dim});
+  const at=PILL_AT+8*F,step=3*F,end=at+PILL_LINE.length*step,k=t-PILL_AT;
+  const light=1-ramp(t,at,end-at+.3,x=>x*x*(3-2*x)),shown=PILL_LINE.slice(0,Math.max(0,Math.floor((t-at)/step+1e-6)));
+  const [x,y,w,h]=PILL,mid=[960,540],hit=ramp(t,end+.35,.12)*(1-ramp(t,end+.5,.2));
+  const leave=ramp(t,end+.6,.35,linear);      /* 빛과 버튼을 거두고 터미널 판의 색으로 바뀐다 */
+  const lamps=glow('lampA',1330,600,430,C.blue,.25+.75*light)+glow('lampB',1500,520,230,C.sky,.12+.6*light);
+  const inner=`<linearGradient id="inner"><stop offset="0" stop-color="${C.sky}" stop-opacity="0"/><stop offset=".38" stop-color="${C.sky}" stop-opacity=".14"/><stop offset=".78" stop-color="${C.sky}" stop-opacity=".55"/><stop offset="1" stop-color="${C.tint}" stop-opacity=".95"/></linearGradient>`;
+  const button=[x+w-66,540],on=light>.5;
+  const body=clipTo('pill',rect(x,y,w,h,{r:66,fill:'#000'}),blur(lamps,26))+inner+
+    rect(x,y,w,h,{r:66,fill:'#ffffff',op:.09})+rect(x,y,w,h,{r:66,fill:'url(#inner)',op:light})+rect(x,y,w,h,{r:66,fill:C.panel,op:leave})+rect(x,y,w,h,{r:66,stroke:C.fog,sw:2,op:mix(.55,1,leave)})+
+    mono(x+58,560,shown,{size:56,weight:600,fill:C.snow})+
+    (t<end+.3?rect(x+62+wide(shown,56),510,5,62,{r:2,fill:C.snow}):'')+
+    group(dot(...button,46*(1-.1*hit),C.tint,light)+`<circle cx="${button[0]}" cy="540" r="${n(45*(1-.1*hit))}" fill="${C.sky}" fill-opacity="${n(hit*.6)}" stroke="${C.fog}" stroke-width="2"/>`+
+    path(`M${button[0]+16} 522v20h-32m11-11l-11 11 11 11`,{stroke:on?C.night:C.snow,sw:5}),{op:1-leave});
+  return cover+night+group(lamps,{op:ramp(t,PILL_AT,.35)*(1-leave)})+
+    blur(group(body,{cx:mid[0],cy:mid[1],s:mix(1.25,1,ramp(k,0,20*F)),op:clamp(k/(2*F))}),6*(1-clamp(k/(14*F))));
+}
+const PROMPT_END=PILL_AT+8*F+PILL_LINE.length*3*F+1;
+
+/* graze-face-tour: 실제 출력이 인쇄된 면 위를 낮게 지나간다.
+   글은 떠 있다가 카메라가 다가오는 순서대로 겹치며 떨어지고, 같은 모양의 그림자가 함께 모인다. */
+const TOUR_END=6.6,PAGE=[2560,1500],PAGE_LINE=82;
+const TOUR_ROWS=DATA.terminal.slice(-3).flatMap(({line,out:reply})=>[{cmd:line},...reply.split('\n').map(v=>({v})),{gap:true}]);
+const tourLift=(u,land)=>1-fall(clamp((u-(land-.34))/.34));
+function tourCamera(u){
+  const e=u*u*(3-2*u),go=mix(u,e,.6);
+  return camera({rx:mix(54,34,go),rz:mix(-17,-4,go),cx:mix(560,1270,go),cy:mix(120,800,go),tx:960,ty:mix(600,620,go),s:mix(1.55,.72,go),f:1500});
+}
+function tourRow(cam,row,y,h){
+  const o={size:44,weight:row.cmd?700:500,fill:row.cmd?C.blue:C.ink},value=row.cmd?`mini-git> ${row.cmd}`:row.v,x=130,H=110*h;
+  const spot=cam(x+500,y),soft=Math.min(5,Math.max(0,(Math.abs(spot[1]-590)-230)/90));
+  if(spot[1]<-200||spot[1]>1500)return'';
+  const shade=h>.01?group(blur(layMono(cam,x+H*.28,y+H*.5,0,value,{...o,fill:C.deep},5),2+13*h),{op:.16+.3*(1-h)}):'';
+  return shade+blur(layMono(cam,x,y,H,value,o),soft);
+}
+function tourCard(cam,i,h){
+  const c=COMMITS[i],x=1990,y=150+i*330,w=470,H=170*h,lines=[[c.hash,54,700,C.blue,90],[c.message,30,500,C.ink,150],[`${c.author}  [${c.branch}]`,30,500,C.mute,205]];
+  return (h>.01?group(blur(layRect(cam,x+H*.3,y+H*.5,w,250,0,{r:26,fill:C.deep}),4+20*h),{op:.14+.2*(1-h)}):'')+
+    layRect(cam,x,y,w,250,H,{r:26,fill:C.paper,stroke:C.line,sw:3})+
+    lines.map(([value,size,weight,fill,dy])=>layMono(cam,x+36,y+dy,H,value,{size,weight,fill})).join('');
+}
+function sceneTour(t){
+  const u=clamp(t/(TOUR_END-.5)),cam=tourCamera(u),[w,h]=PAGE;
+  const body=TOUR_ROWS.map((row,i)=>row.gap?'':tourRow(cam,row,130+i*PAGE_LINE,tourLift(u,.2+.62*i/TOUR_ROWS.length))).join('');
+  const cards=range(3).map(i=>tourCard(cam,i,tourLift(u,.42+i*.17))).join('');
+  const label=text(80,130,'출력 살펴보기',{size:64,weight:700,fill:C.snow})+text(80,188,'방금 실행한 log, path, search의 결과',{size:32,fill:C.fog});
+  return night+group(blur(layRect(cam,-40,-40,w+80,h+80,-30,{r:60,fill:C.blue,op:.8}),26)+layRect(cam,0,0,w,h,0,{r:44,fill:C.zone})+
+    layRect(cam,60,50,1830,h-100,0,{r:30,fill:C.paper,stroke:C.line})+body+cards+rise(label,t,.2),{op:ramp(t,0,.35)*(1-ramp(t,TOUR_END-.35,.35))});
+}
+
+/* list-stack-press: 테스트 파일 카드가 아래에서 날아와 쌓이고, 닿을 때마다 먼저 쌓인 카드가 눌렸다 돌아온다. */
+const STACK_CUE=i=>.45+i*.4,STACK_FLY=22*F,STACK_FROM=720,stackLand=i=>STACK_CUE(i)+STACK_FLY*.86;
+const STACK_AT=[80,390,840,84],STACK_STEP=88;
+const flyEase=x=>{const p=1-Math.pow(1-x,3);return p+Math.sin(Math.PI*x)*.045*x};
+const press=(t,at)=>{const k=(t-at)/(8*F);return k<=0||k>=1?0:Math.sin(Math.PI*k)};
+/* 자릿수마다 0~9 띠가 이어서 돈다 */
+function odometer(t,x,y,size){
+  const totals=DATA.tests.reduce((list,{count})=>[...list,list.at(-1)+count],[0]);
+  const row=size*1.02,digitW=size*.6;
+  const at=(time,unit)=>sum(DATA.tests.map((_,i)=>(Math.floor(totals[i+1]/unit)-Math.floor(totals[i]/unit))*ramp(time,stackLand(i),8*F)));
+  return clipTo('count',rect(x-6,y-size*.86,digitW*2+12,size*1.02,{r:0,fill:'#000'}),[10,1].map((unit,col)=>{
+    const pos=at(t,unit),speed=Math.abs(at(t+F/2,unit)-at(t-F/2,unit));
+    return blur([0,1].map(k=>{const digit=Math.floor(pos)+k;
+      return mono(x+col*digitW,y+(digit-pos)*row,digit%10,{size,weight:700,fill:C.snow})}).join(''),0,Math.min(12,speed*7))}).join(''));
+}
+function testCard(t,{file,count},i){
+  const [x,y0,w,h]=STACK_AT,p=clamp((t-STACK_CUE(i))/STACK_FLY);if(p<=0)return'';
+  const e=flyEase(p),air=1-Math.min(1,e),push=Math.max(0,...DATA.tests.map((_,j)=>j>i?press(t,stackLand(j)):0));
+  const y=y0+i*STACK_STEP+STACK_FROM*(1-e)+9*push,tilt=(i%2?-2:2)*air,mark=ramp(t,stackLand(i)+3*F,7*F),fade=mix(1,.55,ramp(t,stackLand(i)+12*F,.4));
+  const speed=STACK_FROM*Math.abs(flyEase(clamp(p+.02))-flyEase(clamp(p-.02)))/(.04*22);
+  const card=rect(x,y,w,h,{r:16,fill:C.panel,stroke:C.nline})+rect(x+18,y+20,(wide(file,28)+20)*mark,44,{r:10,fill:C.skyT,op:fade})+
+    mono(x+28,y+52,file,{size:28,weight:600,fill:C.snow})+range(count).map(k=>dot(x+400+k*25,y+42,7,C.sky,ramp(t,stackLand(i)+k*F,.2))).join('')+
+    mono(x+w-28,y+52,count,{size:30,weight:700,anchor:'end',fill:C.snow});
+  return `<g transform="rotate(${n(tilt)} ${x+w/2} ${n(y+h/2)})">${blur(rect(x+4,y+8+30*air,w-8,h,{r:18,fill:'#000',op:mix(.5,.25,air)}),mix(4,22,air))}${blur(group(card,{cx:x+w/2,cy:y+h/2,s:mix(1,1.06,air)}),0,Math.min(7,speed*.16))}</g>`;
+}
+function stackGlaze(t){
+  const at=stackLand(DATA.tests.length-1)+.2,p=ramp(t,at,.7,io);if(p<=0||p>=1)return'';
+  const [x,y,w,h]=STACK_AT,gx=mix(x-420,x+w+120,p);
+  return clipTo('glaze',DATA.tests.map((_,i)=>rect(x,y+i*STACK_STEP,w,h,{r:16,fill:'#000'})).join(''),
+    `<linearGradient id="shine"><stop offset="0" stop-color="${C.snow}" stop-opacity="0"/><stop offset=".5" stop-color="${C.snow}" stop-opacity=".22"/><stop offset="1" stop-color="${C.snow}" stop-opacity="0"/></linearGradient><g transform="rotate(14 ${n(gx)} 700)">${rect(gx,200,300,1000,{r:0,fill:'url(#shine)'})}</g>`);
+}
+const CHECKS_AT=stackLand(DATA.tests.length-1)+.5,VERIFY_END=CHECKS_AT+DATA.checks.length*.24+1.7;
+function sceneVerify(t){
+  const ready=ramp(t,.15,6*F);
+  const checks=DATA.checks.filter(c=>c.ok).map(({label},i)=>{const y=290+i*62,at=CHECKS_AT+i*.24,p=ramp(t,at,.35);
+    return text(1090,y+11,label,{size:32,weight:500,fill:C.snow,op:mix(.35,1,p)})+rect(1020,y-20,40,40,{r:10,stroke:p>.5?C.sky:C.nline,sw:3,fill:p>.5?C.sky:'none'})+
+      path(`M1030 ${y}l8 9 14-17`,{stroke:C.night,sw:5,p})}).join('');
+  return night+heading(t,'테스트와 체크리스트','가이드 5장의 테스트와 7장의 최종 점검')+
+    group(odometer(t,74,350,140)+text(262,346,'개 테스트 통과',{size:44,weight:600,fill:C.snow}),{cx:80,cy:330,s:mix(.96,1,ready),op:mix(.3,1,ready)})+
+    DATA.tests.map((row,i)=>testCard(t,row,i)).join('')+stackGlaze(t)+group(checks,{op:ramp(t,.5,.5)});
+}
+
+/* 장면 목록, 화면 합성, 재생기 */
+const SCENES=[
+  {name:'제목',dur:5.6,draw:sceneTitle},
+  {name:'제약',dur:RULES_END,draw:sceneRules},
+  {name:'Step 1',dur:6.4,draw:sceneCommit,slot:0,caps:[[0,'Step 1. 커밋 노드','누가, 언제, 무슨 메시지로, 어떤 부모 위에 만들었는지 담는다'],[4.3,'Step 1. 커밋 노드','한 번 만든 커밋은 바뀌지 않는다']]},
+  {name:'Step 2',dur:9,draw:sceneHash,slot:0,lands:true,caps:[[0,'Step 2. 커밋 hash','순번, 작성자, 메시지를 섞어 SHA-1을 계산한다'],[4.7,'Step 2. 커밋 hash','메시지가 같아도 순번이 다르면 hash가 달라진다']]},
+  {name:'Step 3',dur:12.6,draw:sceneRepo,slot:1,lands:true,caps:[[0,'Step 3. 저장소','HEAD는 브랜치를 가리키고, 브랜치는 커밋을 가리킨다'],[6.4,'Step 3. 저장소','커밋하면 새 커밋이 부모에 연결되고 현재 브랜치가 따라온다']]},
+  {name:'Step 4',dur:12.6,draw:sceneSort,slot:2,lands:true,caps:[[0,'Step 4. 병합 정렬','하나가 될 때까지 나눈 뒤, 순서를 맞추며 다시 합친다'],[7.1,'Step 4. 병합 정렬','입력이 어떤 순서여도 O(n log n)']]},
+  {name:'Step 5',dur:11.6,draw:sceneIndex,slot:3,lands:true,caps:[[0,'Step 5. 역색인','커밋할 때마다 단어를 소문자로 바꿔 색인에 넣는다'],[6.3,'Step 5. 역색인','검색은 색인 한 줄만 본다. 전체 커밋을 훑지 않는다']]},
+  {name:'Step 6',dur:21,draw:sceneGraph,slot:4,lands:true,caps:[[0,'Step 6. 그래프 알고리즘','merge 커밋은 부모가 둘이다'],[LOG_AT,'Step 6. log: 위상 정렬','남은 부모가 0인 커밋부터 꺼내면 부모가 항상 먼저 나온다'],[PATH_AT,'Step 6. path: BFS 최단 경로','도착점에서 거리를 재고, 거리가 줄어드는 쪽으로 걷는다'],[PATH_AT+3.4,'Step 6. path: BFS 최단 경로','거리가 같으면 사전순으로 앞선 hash를 고른다'],[ANC_AT,'Step 6. ancestors: 조상 탐색','부모를 따라가며 방문한 커밋을 기억해 한 번만 센다']]},
+  {name:'Step 7',dur:8.4,draw:sceneParser,slot:5,lands:true,caps:[[0,'Step 7. 파서','명령어는 소문자로, 따옴표 안은 인자 하나로 읽는다'],[4,'Step 7. 파서','따옴표가 없으면 인자가 둘이 되어 거절한다']]},
+  {name:'Step 8',dur:HUB_END+8,draw:sceneCommands,slot:6,lands:true,caps:[[0,'Step 8. 명령 처리',`commands.py가 모듈 ${DATA.hub.length}개를 불러와 한곳에서 부른다`],[HUB_END,'Step 8. 명령 처리','결과를 문자열로 돌려준다. 잘못된 입력에는 정해 둔 문구로 답한다']]},
+  {name:'Step 9',dur:8.6,draw:sceneRepl,slot:7,lands:true,caps:[[0,'Step 9. REPL','읽고, 실행하고, 출력하는 일을 exit까지 반복한다']]},
+  {name:'실행',dur:PROMPT_END,draw:scenePrompt,stack:true},
+  {name:'실행 결과',dur:RUN_END+.4,draw:sceneRun},
+  {name:'출력 살펴보기',dur:TOUR_END,draw:sceneTour},
+  {name:'diff',dur:6.4,draw:sceneDiff},
+  {name:'정렬 비교',dur:7,draw:sceneBench},
+  {name:'검증',dur:VERIFY_END,draw:sceneVerify},
+  {name:'마무리',dur:8.4,draw:sceneEnd},
+].reduce((list,s)=>[...list,{...s,start:list.length?list.at(-1).start+list.at(-1).dur:0}],[]);
+const TOTAL=SCENES.at(-1).start+SCENES.at(-1).dur;
+const LAND=.7;                        /* 무대가 부품 칸으로 들어가는 시간 */
+
+function stack(T,slot){
+  return SLOTS.map((name,i)=>{
+    const [x,y,w,h]=slotBox(i),owner=SCENES.find(s=>s.slot===i&&s.lands),landed=owner.start+owner.dur-.18;
+    const done=ramp(T,landed,.25),bounce=T>landed?1+.05*Math.exp(-6*(T-landed))*Math.cos(14*(T-landed)):1;
+    const active=slot===i&&done<=0;
+    return group(rect(x,y,w,h,{fill:C.paper,stroke:active?C.blue:C.line,sw:active?4:2})+(done?rect(x,y,w,h,{fill:C.blue,op:done}):'')+
+      mono(x+24,y+52,name,{size:28,weight:600,fill:done>.5?C.paper:active?C.blue:C.mute}),{cx:x+w/2,cy:y+h/2,s:bounce})}).join('');
+}
+function caption(t,caps){
+  const k=caps.filter(c=>t>=c[0]).length-1,[at,title,sub]=caps[k],same=k>0&&caps[k-1][1]===title;
+  const line=(y,v,o,from)=>rise(text(480,y,v,o),t,from,14);
+  return (same?text(480,130,title,{size:60,weight:700}):line(130,title,{size:60,weight:700},at))+line(192,sub,{size:34,fill:C.mute},at+(k?0:.12));
+}
+function frame(T){
+  const time=Math.max(0,Math.min(TOTAL-.001,T)),scene=SCENES.filter(s=>time>=s.start).at(-1),t=time-scene.start;
+  if(scene.stack)return rect(0,0,1920,1080,{r:0,fill:C.paper})+stack(time,-1)+scene.draw(t,scene.dur);
+  if(scene.slot===undefined)return (scene.name==='제약'?rect(0,0,1920,1080,{r:0,fill:C.paper})+group(stack(time,0),{op:ramp(t,scene.dur-.5,.5)}):'')+scene.draw(t,scene.dur);
+  const [x,y,w,h]=slotBox(scene.slot),p=scene.lands?ramp(t,scene.dur-LAND,LAND-.1,io):0;
+  const body=group(scene.draw(t,scene.dur),{cx:MID,cy:620,x:(x+w/2-MID)*p,y:(y+h/2-620)*p,s:mix(1,.06,p),op:1-ramp(p,.8,.2)});
+  return rect(0,0,1920,1080,{r:0,fill:C.paper})+stack(time,scene.slot)+group(caption(t,scene.caps),{op:1-p})+body;
+}
+
+const $=id=>document.getElementById(id),film=$('film'),capture=location.hash==='#capture';
+const clock=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+const view={now:0,playing:false,last:0};
+function show(T){view.now=Math.max(0,Math.min(TOTAL,T));film.innerHTML=frame(view.now);
+  if(capture)return;
+  $('seek').value=view.now;$('clock').textContent=`${clock(view.now)} / ${clock(TOTAL)}`;
+  $('seek').setAttribute('aria-valuetext',`${SCENES.filter(s=>view.now>=s.start).at(-1).name}, ${clock(view.now)}`)}
+function setPlaying(on){view.playing=on;view.last=performance.now();$('play').textContent=on?'일시 정지':'재생';if(on)requestAnimationFrame(tick)}
+function tick(at){if(!view.playing)return;show(view.now+Math.max(0,at-view.last)/1000);view.last=at;view.now>=TOTAL?setPlaying(false):requestAnimationFrame(tick)}
+const toggle=()=>{if(!view.playing&&view.now>=TOTAL)show(0);setPlaying(!view.playing)};
+window.film={show,TOTAL,scenes:SCENES.map(({name,start,dur})=>({name,start,dur}))};
+if(capture){document.body.className='capture';show(0)}
+else{
+  $('seek').max=TOTAL;$('seek').oninput=e=>{setPlaying(false);show(+e.target.value)};
+  $('play').onclick=toggle;film.onclick=toggle;
+  addEventListener('keydown',e=>{if(e.target.matches('button,input'))return;
+    if(e.key===' '){e.preventDefault();toggle()}
+    if(e.key==='ArrowRight')show(view.now+3);if(e.key==='ArrowLeft')show(view.now-3)});
+  /* 움직임 줄이기를 켠 사람에게는 자동 재생하지 않는다 */
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  show(calm?3.5:0);if(!calm)document.fonts.ready.then(()=>setPlaying(true));
+}
+
+}
+</script>
+</body>
+</html>

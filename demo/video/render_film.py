@@ -1,7 +1,7 @@
 """index.html을 프레임 단위로 찍어 mini-git-guide.mp4로 만든다. playwright(chromium)와 ffmpeg가 필요하다.
 
-    python3 demo/film/render_film.py                  # 전체 녹화
-    python3 demo/film/render_film.py --stills 3 12.5  # 지정한 시각만 PNG로 저장
+    python3 demo/video/render_film.py                  # 전체 녹화
+    python3 demo/video/render_film.py --stills 3 12.5  # 지정한 시각만 PNG로 저장
 """
 
 from __future__ import annotations
