@@ -41,7 +41,7 @@ START_TIME = datetime(2024, 1, 15, 9, 0, 0)
 STEP_MINUTES = 15
 BENCH_SIZE = 3000
 SCRIPTS = ("kit.js", "motion.js", "build_scenes.js", "relay_scenes.js", "hub_scene.js", "result_scenes.js",
-           "tour_scenes.js", "player.js")
+           "tour_scenes.js", "cues.js", "player.js")
 SCRIPT_MARK, DATA_MARK = "/*SCRIPTS*/", "/*DATA*/null"
 
 BASIC = ('init "Alice"', 'commit "Initial commit"', "branch feature", "switch feature",

@@ -10,7 +10,7 @@
 python main.py                      # Python 3.10 이상, 외부 패키지 없음
 python main.py < demo/01_basic.txt  # 시나리오 파일로 시연 (명령도 함께 출력됨)
 bash demo/run_all.sh                # 모든 시연 시나리오 실행
-python -m unittest discover -s tests -t . -v   # 테스트 (59개)
+python -m unittest discover -s tests -t . -v   # 테스트 (61개)
 ```
 
 ## 시연 재생기
@@ -36,16 +36,25 @@ python3 demo/player/build_motion.py      # 엔진, 시나리오, 템플릿을 �
 
 ## 수행 과정 영상
 
-[mini-git-guide.mp4](https://newids.github.io/codyssey-b5-2/video/mini-git-guide.mp4)는 `docs/01_GUIDE.md`의 Step 1~9를 순서대로 쌓고 실행 결과, 보너스, 테스트까지 보여 주는 3분 모션 그래픽입니다(소리 없음). `demo/video/index.html`을 브라우저로 열면 같은 내용을 재생 위치를 옮겨 가며 볼 수 있습니다.
+[mini-git-guide.mp4](https://newids.github.io/codyssey-b5-2/video/mini-git-guide.mp4)는 `docs/01_GUIDE.md`의 Step 1~9를 순서대로 쌓고 실행 결과, 보너스, 테스트까지 보여 주는 3분 모션 그래픽입니다. 한국어 나레이션, 배경 음악, 효과음이 들어 있습니다. `demo/video/index.html`을 브라우저로 열면 같은 화면을 소리 없이, 재생 위치를 옮겨 가며 볼 수 있습니다.
 
 ```bash
 python3 demo/video/build_film.py      # 엔진을 실행해 index.html을 다시 만들기
-python3 demo/video/render_film.py     # mp4로 녹화 (playwright의 chromium과 ffmpeg 필요)
+python3 demo/video/render_film.py     # mp4로 녹화 (playwright의 chromium, numpy, supertonic, ffmpeg 필요)
+python3 demo/video/render_film.py --sound  # 화면은 두고 소리만 다시 입히기
 ```
 
-mp4는 저장소에 넣지 않습니다. `main`에 푸시하면 GitHub Actions가 녹화해 위 주소에 올리고, `index.html`이나 `render_film.py`가 바뀌지 않았으면 전에 녹화한 파일을 다시 씁니다.
+mp4는 저장소에 넣지 않습니다. `main`에 푸시하면 GitHub Actions가 녹화해 위 주소에 올리고, 화면, 원고, 녹화 코드가 바뀌지 않았으면 전에 녹화한 파일을 다시 씁니다.
 
 hash, 출력, 정렬 순서, 체크리스트 결과는 엔진을 실행해 얻은 값이고, `bench`의 실행 시간은 시연 재생기와 같은 측정값입니다. 카드에 보이는 코드와 모듈 연결도 `mini_git/` 소스에서 읽습니다.
+
+| 소리 | 만드는 방법 | 파일 |
+| --- | --- | --- |
+| 나레이션 | 원고를 [Supertonic 3](https://huggingface.co/Supertone/supertonic-3)(OpenRAIL-M)가 읽음. **AI가 만든 합성 음성** | `narration.json`, `sound.py` |
+| 효과음 | 장면의 시각 상수에서 시각표를 만들고 파형을 직접 합성 | `cues.js`, `synth.py` |
+| 배경 음악 | 96 BPM, D장조 화음을 직접 합성. 말하는 동안 작아짐 | `synth.py` |
+
+문장이 다음 문장이나 장면 끝을 넘으면 녹화가 오류로 멈춥니다. 이때는 `narration.json`의 문장이나 시각을 고칩니다.
 
 움직임은 [video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft)(Apache-2.0)의 레시피를 참고해 SVG로 새로 구현했습니다.
 
@@ -152,7 +161,7 @@ mini_git/
   parser.py                shlex 기반 파서, --key=value 옵션
   commands.py              명령 핸들러, 출력 포맷, 에러 메시지
   diff.py / benchmark.py   보너스
-tests/                     unittest 59개 (단위 + CLI 통합 + REPL + 시연 재생기와 영상)
+tests/                     unittest 61개 (단위 + CLI 통합 + REPL + 시연 재생기와 영상)
 demo/                      시연 시나리오 5개 + run_all.sh
   player/                  시연 재생기 (index.html, 생성기, 템플릿)
   video/                   수행 과정 영상 (index.html, 생성기, 녹화기)

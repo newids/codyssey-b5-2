@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import sys
@@ -49,6 +50,23 @@ class FilmTest(unittest.TestCase):
         """화면의 테스트 수가 unittest가 찾는 테스트 수와 같다."""
         suite = unittest.defaultTestLoader.discover(os.path.join(ROOT, "tests"), top_level_dir=ROOT)
         self.assertEqual(sum(row["count"] for row in self.data["tests"]), suite.countTestCases())
+
+    def test_narration_follows_the_scene_order(self):
+        """원고의 장면 이름이 player.js에 있고, 문장이 재생 순서대로 놓여 있다."""
+        with open(os.path.join(FILM, "player.js"), encoding="utf-8") as fh:
+            scenes = re.findall(r"^  \{name:'([^']+)'", fh.read(), re.M)
+        with open(os.path.join(FILM, "narration.json"), encoding="utf-8") as fh:
+            lines = json.load(fh)
+        self.assertEqual({line["scene"] for line in lines}, set(scenes))
+        order = [(scenes.index(line["scene"]), line["at"]) for line in lines]
+        self.assertEqual(order, sorted(set(order)))
+
+    def test_every_scene_has_sound_cues(self):
+        with open(os.path.join(FILM, "player.js"), encoding="utf-8") as fh:
+            scenes = re.findall(r"^  \{name:'([^']+)'", fh.read(), re.M)
+        with open(os.path.join(FILM, "cues.js"), encoding="utf-8") as fh:
+            cues = re.findall(r"^  '([^']+)'[:(]", fh.read(), re.M)
+        self.assertEqual(cues, scenes)
 
     def test_generated_html_is_up_to_date(self):
         """엔진, 테스트, 장면을 고쳤다면 build_film.py를 다시 실행해야 한다."""

@@ -54,7 +54,7 @@ function show(T){view.now=Math.max(0,Math.min(TOTAL,T));film.innerHTML=frame(vie
 function setPlaying(on){view.playing=on;view.last=performance.now();$('play').textContent=on?'일시 정지':'재생';if(on)requestAnimationFrame(tick)}
 function tick(at){if(!view.playing)return;show(view.now+Math.max(0,at-view.last)/1000);view.last=at;view.now>=TOTAL?setPlaying(false):requestAnimationFrame(tick)}
 const toggle=()=>{if(!view.playing&&view.now>=TOTAL)show(0);setPlaying(!view.playing)};
-window.film={show,TOTAL,scenes:SCENES.map(({name,start,dur})=>({name,start,dur}))};
+window.film={show,TOTAL,scenes:SCENES.map(({name,start,dur})=>({name,start,dur})),cues:soundCues};
 if(capture){document.body.className='capture';show(0)}
 else{
   $('seek').max=TOTAL;$('seek').oninput=e=>{setPlaying(false);show(+e.target.value)};
