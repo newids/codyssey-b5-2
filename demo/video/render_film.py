@@ -1,4 +1,4 @@
-"""index.html을 프레임 단위로 찍고 소리를 입혀 mini-git-guide.mp4로 만든다.
+"""index.html을 프레임 단위로 찍고 소리를 입혀 walkthrough.mp4로 만든다.
 playwright(chromium), numpy, supertonic, ffmpeg가 필요하다.
 
     python3 demo/video/render_film.py                  # 전체 녹화
@@ -20,7 +20,7 @@ from concurrent.futures import ProcessPoolExecutor
 from playwright.sync_api import sync_playwright
 
 HERE = pathlib.Path(__file__).resolve().parent
-OUTPUT = HERE / "mini-git-guide.mp4"
+OUTPUT = HERE / "walkthrough.mp4"
 FPS = 30
 WORKERS = max(1, min(6, (os.cpu_count() or 2) - 2))
 SIZE = {"width": 1920, "height": 1080}

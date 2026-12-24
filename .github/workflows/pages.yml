@@ -36,7 +36,7 @@ jobs:
         id: video
         uses: actions/cache@v6
         with:
-          path: demo/video/mini-git-guide.mp4
+          path: demo/video/walkthrough.mp4
           key: video-${{ hashFiles('demo/video/index.html', 'demo/video/narration.json', 'demo/video/render_film.py', 'demo/video/sound.py', 'demo/video/synth.py') }}
       - name: Record video
         if: steps.video.outputs.cache-hit != 'true'
@@ -51,7 +51,7 @@ jobs:
         run: |
           mkdir -p _site/video
           cp demo/player/index.html _site/index.html
-          cp demo/video/mini-git-guide.mp4 _site/video/
+          cp demo/video/index.html demo/video/walkthrough.mp4 _site/video/
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

@@ -36,7 +36,7 @@ python3 demo/player/build_motion.py      # 엔진, 시나리오, 템플릿을 �
 
 ## 수행 과정 영상
 
-[mini-git-guide.mp4](https://newids.github.io/codyssey-b5-2/video/mini-git-guide.mp4)는 `docs/01_GUIDE.md`의 Step 1~9를 순서대로 쌓고 실행 결과, 보너스, 테스트까지 보여 주는 3분 모션 그래픽입니다. 한국어 나레이션, 배경 음악, 효과음이 들어 있습니다. `demo/video/index.html`을 브라우저로 열면 같은 화면을 소리 없이, 재생 위치를 옮겨 가며 볼 수 있습니다.
+[walkthrough.mp4](https://newids.github.io/codyssey-b5-2/video/walkthrough.mp4)는 `docs/01_GUIDE.md`의 Step 1~9를 순서대로 쌓고 실행 결과, 보너스, 테스트까지 보여 주는 3분 모션 그래픽입니다. 한국어 나레이션, 배경 음악, 효과음이 들어 있습니다. 영상 플레이어 [index.html](https://newids.github.io/codyssey-b5-2/video/)에서는 같은 화면을 소리 없이, 재생 위치를 옮겨 가며 볼 수 있습니다.
 
 ```bash
 python3 demo/video/build_film.py      # 엔진을 실행해 index.html을 다시 만들기
@@ -164,7 +164,7 @@ mini_git/
 tests/                     unittest 61개 (단위 + CLI 통합 + REPL + 시연 재생기와 영상)
 demo/                      시연 시나리오 5개 + run_all.sh
   player/                  시연 재생기 (index.html, 생성기, 템플릿)
-  video/                   수행 과정 영상 (index.html, 생성기, 녹화기)
+  video/                   수행 과정 영상 (플레이어 index.html, 생성기, 녹화기. walkthrough.mp4는 배포할 때 녹화)
 docs/                      수행 가이드, 학습 정리, 평가 답변서
 ```
 

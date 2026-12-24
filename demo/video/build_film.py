@@ -1,7 +1,7 @@
 """수행 과정 영상 생성기.
 
     python3 demo/video/build_film.py      # demo/video/index.html 을 다시 만든다
-    python3 demo/video/render_film.py     # index.html 을 mini-git-guide.mp4 로 녹화한다
+    python3 demo/video/render_film.py     # index.html 을 walkthrough.mp4 로 녹화한다
 
 docs/01_GUIDE.md의 Step 1~9와 실행 결과를 한 편의 모션 그래픽으로 만든다.
 hash, 출력, 정렬 순서, 색인, 경로, 체크리스트는 모두 실제 엔진을 실행해 얻는다.
