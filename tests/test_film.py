@@ -68,6 +68,12 @@ class FilmTest(unittest.TestCase):
             cues = re.findall(r"^  '([^']+)'[:(]", fh.read(), re.M)
         self.assertEqual(cues, scenes)
 
+    def test_page_links_to_the_demo_player_and_the_repository(self):
+        with open(os.path.join(FILM, "index.html"), encoding="utf-8") as fh:
+            html = fh.read()
+        self.assertIn('href="https://newids.github.io/codyssey-b5-2/"', html)
+        self.assertIn('href="https://github.com/newids/codyssey-b5-2" aria-label="GitHub 저장소"', html)
+
     def test_generated_html_is_up_to_date(self):
         """엔진, 테스트, 장면을 고쳤다면 build_film.py를 다시 실행해야 한다."""
         with open(os.path.join(FILM, "index.html"), encoding="utf-8") as fh:

@@ -10,7 +10,7 @@
 python main.py                      # Python 3.10 이상, 외부 패키지 없음
 python main.py < demo/01_basic.txt  # 시나리오 파일로 시연 (명령도 함께 출력됨)
 bash demo/run_all.sh                # 모든 시연 시나리오 실행
-python -m unittest discover -s tests -t . -v   # 테스트 (61개)
+python -m unittest discover -s tests -t . -v   # 테스트 (63개)
 ```
 
 ## 시연 재생기
@@ -161,7 +161,7 @@ mini_git/
   parser.py                shlex 기반 파서, --key=value 옵션
   commands.py              명령 핸들러, 출력 포맷, 에러 메시지
   diff.py / benchmark.py   보너스
-tests/                     unittest 61개 (단위 + CLI 통합 + REPL + 시연 재생기와 영상)
+tests/                     unittest 63개 (단위 + CLI 통합 + REPL + 시연 재생기와 영상)
 demo/                      시연 시나리오 5개 + run_all.sh
   player/                  시연 재생기 (index.html, 생성기, 템플릿)
   video/                   수행 과정 영상 (플레이어 index.html, 생성기, 녹화기. walkthrough.mp4는 배포할 때 녹화)

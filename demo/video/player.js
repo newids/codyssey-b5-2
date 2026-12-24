@@ -59,7 +59,7 @@ if(capture){document.body.className='capture';show(0)}
 else{
   $('seek').max=TOTAL;$('seek').oninput=e=>{setPlaying(false);show(+e.target.value)};
   $('play').onclick=toggle;film.onclick=toggle;
-  addEventListener('keydown',e=>{if(e.target.matches('button,input'))return;
+  addEventListener('keydown',e=>{if(e.target.closest('button,input,a'))return;
     if(e.key===' '){e.preventDefault();toggle()}
     if(e.key==='ArrowRight')show(view.now+3);if(e.key==='ArrowLeft')show(view.now-3)});
   /* 움직임 줄이기를 켠 사람에게는 자동 재생하지 않는다 */

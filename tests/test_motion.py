@@ -99,6 +99,12 @@ class MotionTest(unittest.TestCase):
         self.assertEqual(self.originals, (
             graph.MinHeap, graph.deque, graph.bfs_distances, repository.merge_sort, sorting._merge))
 
+    def test_page_links_to_the_film_and_the_repository(self):
+        with open(os.path.join(MOTION, "index.html"), encoding="utf-8") as fh:
+            html = fh.read()
+        self.assertIn('href="https://newids.github.io/codyssey-b5-2/video/"', html)
+        self.assertIn('href="https://github.com/newids/codyssey-b5-2" aria-label="GitHub 저장소"', html)
+
     def test_generated_html_is_up_to_date(self):
         """엔진, 시나리오, 템플릿을 고쳤다면 build_motion.py를 다시 실행해야 한다."""
         with open(os.path.join(MOTION, "index.html"), encoding="utf-8") as fh:
