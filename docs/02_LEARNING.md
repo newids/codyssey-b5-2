@@ -239,7 +239,7 @@ V = 커밋 수, E = 부모 간선 수(≈ V), N = 커밋 수, L = 메시지 토�
 | `INIT` | 초기화 | `O(1)` |
 | `BRANCH` / `SWITCH` | dict 대입/조회 | `O(1)` |
 | `COMMIT` | dict 삽입 + 색인 갱신 | `O(L)` |
-| `LOG` | Kahn 위상 정렬 | `O(V + E)` (선형 선택 시 최악 `O(V²)`) |
+| `LOG` | Kahn 위상 정렬 + 최소 힙 | `O((V + E) log V)` (선형 선택 시 최악 `O(V²)`) |
 | `LOG --sort-by` | 병합 정렬 | `O(N log N)` |
 | `PATH` | BFS + 탐욕 역추적 | `O(V + E)` |
 | `ANCESTORS` | BFS + visited | `O(V + E)` |
