@@ -69,6 +69,21 @@ hash, 출력, 정렬 순서, 체크리스트 결과는 엔진을 실행해 얻�
 | 검증: 쌓이는 테스트 카드 | list-stack-press | `tour_scenes.js` |
 | 마무리: 끝 낱말 롤러 | vertical-word-roll-blur-cycle | `relay_scenes.js` |
 
+## 평가 답변 영상
+
+[evaluation.mp4](https://newids.github.io/codyssey-b5-2/evaluation/evaluation.mp4)는 `B5-2 평가문항.md`의 질문 20개를 하나씩 보여 주고 코드와 실행 결과로 답하는 8분 20초 모션 그래픽입니다. 영상 플레이어 [index.html](https://newids.github.io/codyssey-b5-2/evaluation/)에서는 질문별로 이동하면서 답변과 근거 파일을 글로도 볼 수 있습니다. 주소 끝에 `#3-2`처럼 붙이면 그 질문에서 시작합니다.
+
+```bash
+python3 demo/evaluation/build_evaluation.py           # stage.html(녹화용 화면)과 index.html(플레이어) 다시 만들기
+python3 demo/evaluation/render_evaluation.py --voice  # 대본(answers.py)을 고친 뒤 음성 길이 다시 재기
+python3 demo/evaluation/render_evaluation.py          # mp4로 녹화 (필요한 도구는 위 영상과 같음)
+python3 -m unittest discover -s demo/evaluation       # 질문 원문, 대본, 숫자, 링크 확인 (9개)
+```
+
+화면의 hash, 경로, 정렬 결과, 횟수는 실제 엔진을 실행한 값입니다. 정렬 시간(ms)은 한 번 측정해 둔 값이고, 일부러 만든 예와 설명용 예시는 화면에 그렇게 적었습니다. mp4는 위 영상처럼 배포할 때 녹화합니다. 나레이션은 AI 합성 음성입니다.
+
+이 영상의 움직임도 video-shotcraft의 element-body-moves, glass-pill-dictation-typing, graze-face-tour, integration-hub-map, list-stack-press, typewriter-moves, vertical-word-roll-blur-cycle, word-relay-filmstrip을 참고해 새로 구현했습니다.
+
 ## 명령어
 
 명령어는 대소문자를 구분하지 않습니다. 공백이 들어간 인자는 따옴표로 감쌉니다(`commit "Add login feature"`).
@@ -165,6 +180,7 @@ tests/                     unittest 63개 (단위 + CLI 통합 + REPL + 시연 �
 demo/                      시연 시나리오 5개 + run_all.sh
   player/                  시연 재생기 (index.html, 생성기, 템플릿)
   video/                   수행 과정 영상 (플레이어 index.html, 생성기, 녹화기. walkthrough.mp4는 배포할 때 녹화)
+  evaluation/              평가 답변 영상 (플레이어 index.html, 대본, 생성기, 녹화기, 테스트. evaluation.mp4는 배포할 때 녹화)
 docs/                      수행 가이드, 학습 정리, 평가 답변서
 ```
 

@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Mini Git 평가 답변 영상의 녹화용 화면</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+<style>
+html,body{height:100%;margin:0;background:#0a0d18}
+#film{width:100%;height:100%;display:block}
+#film text{white-space:pre}
+.s{font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+.m{font-family:"IBM Plex Mono",Menlo,Consolas,"IBM Plex Sans KR","Apple SD Gothic Neo",monospace}
+</style>
+</head>
+<body>
+<svg id="film" viewBox="0 0 1920 1080" role="img" aria-label="Mini Git 평가 질문 20개와 답변"></svg>
+<script>
+{
+const DATA={"scenes":[{"id":"intro","name":"소개","group":"","question":"","start":0.0,"dur":9.33,"q":0,"lines":[[0.6,"B5-2 Mini Git 평가 질문 20개에 차례로 답합니다."],[4.07,"화면의 결과는 이 저장소의 코드를 실행해 얻은 값입니다."]],"voice":[{"at":0.6,"text":"미니 깃 평가 질문 스무 개에, 차례로 답합니다."},{"at":4.07,"text":"화면의 결과는, 이 저장소의 코드를 실행해 얻은 값입니다."}],"basis":[]},{"id":"1-1","name":"INIT","group":"기능 동작","question":"INIT \u003cuser_name> 실행 후 main 브랜치/HEAD/현재 사용자 설정이 정상적으로 초기화되어 있는가?","start":9.33,"dur":19.03,"q":5.5,"lines":[[6.1,"INIT을 실행하면 빈 저장소와 main 브랜치가 생깁니다."],[9.83,"HEAD는 main을 가리킵니다. 첫 커밋 전이라 main은 비어 있습니다."],[14.87,"현재 사용자는 입력한 이름 Alice로 정해집니다."]],"voice":[{"at":0.6,"text":"일 다시 일. 저장소가 정상적으로 초기화되는가?"},{"at":6.1,"text":"초기화하면, 빈 저장소와 메인 브랜치가 생깁니다."},{"at":9.83,"text":"헤드는 메인을 가리킵니다. 첫 커밋 전이라, 메인은 비어 있습니다."},{"at":14.87,"text":"현재 사용자는, 입력한 이름으로 정해집니다."}],"basis":["mini_git/repository.py","demo/01_basic.txt"]},{"id":"1-2","name":"BRANCH와 SWITCH","group":"기능 동작","question":"BRANCH \u003cname> 생성 후 SWITCH \u003cname> 로 전환되며, 이후 COMMIT 이 해당 브랜치에 반영되는가?","start":28.36,"dur":21.72,"q":5.79,"lines":[[6.39,"BRANCH는 지금 커밋을 가리키는 이름표를 하나 더 만듭니다."],[11.41,"SWITCH는 HEAD만 feature로 옮깁니다."],[14.6,"이제 COMMIT하면 feature만 새 커밋으로 이동합니다."],[18.06,"main은 처음 커밋에 그대로 있습니다."]],"voice":[{"at":0.6,"text":"일 다시 이. 전환한 브랜치에 커밋이 반영되는가?"},{"at":6.39,"text":"브랜치를 만들면, 지금 커밋을 가리키는 이름표가 하나 더 생깁니다."},{"at":11.41,"text":"전환하면, 헤드만 새 브랜치로 옮겨 갑니다."},{"at":14.6,"text":"이제 커밋하면, 새 브랜치만 앞으로 이동합니다."},{"at":18.06,"text":"메인은 처음 커밋에 그대로 있습니다."}],"basis":["mini_git/repository.py","tests/test_repository.py"]},{"id":"1-3","name":"LOG 순서","group":"기능 동작","question":"LOG 가 \"부모 커밋이 자식 커밋보다 먼저\" 출력되도록 동작하는가?","start":50.08,"dur":18.95,"q":4.8,"lines":[[5.4,"LOG를 실행한 결과입니다. 줄마다 부모 hash가 함께 나옵니다."],[10.16,"선을 따라가면 부모는 언제나 자식보다 위에 있습니다."],[14.22,"merge 커밋도 두 부모가 모두 나온 뒤에 출력됩니다."]],"voice":[{"at":0.6,"text":"일 다시 삼. 로그가 부모 커밋부터 출력되는가?"},{"at":5.4,"text":"로그를 실행한 결과입니다. 줄마다 부모 해시가 함께 나옵니다."},{"at":10.16,"text":"선을 따라가면, 부모는 언제나 자식보다 위에 있습니다."},{"at":14.22,"text":"병합 커밋도, 두 부모가 모두 나온 뒤에 출력됩니다."}],"basis":["mini_git/graph.py","demo/02_graph.txt"]},{"id":"1-4","name":"PATH","group":"기능 동작","question":"PATH \u003ca> \u003cb> 가 경로가 있으면 최단 경로를, 없으면 No path 를 출력하는가?","start":69.03,"dur":21.32,"q":5.3,"lines":[[5.9,"merge를 거치면 2칸, 처음 커밋으로 돌면 3칸입니다. 짧은 쪽을 출력합니다."],[12.42,"길이가 같으면 hash가 사전순으로 앞서는 경로를 고릅니다."],[16.61,"이어지지 않은 두 커밋에는 No path를 출력합니다."]],"voice":[{"at":0.6,"text":"일 다시 사. 최단 경로와, 경로 없음을 구분해 출력하는가?"},{"at":5.9,"text":"병합 커밋을 거치면 두 칸, 처음 커밋으로 돌면 세 칸입니다. 짧은 쪽을 출력합니다."},{"at":12.42,"text":"길이가 같으면, 해시가 사전순으로 앞서는 경로를 고릅니다."},{"at":16.61,"text":"이어지지 않은 두 커밋은, 경로가 없다고 출력합니다."}],"basis":["mini_git/graph.py","demo/02_graph.txt","demo/05_bonus.txt"]},{"id":"1-5","name":"ANCESTORS","group":"기능 동작","question":"ANCESTORS \u003chash> 가 모든 조상을 빠짐없이 출력하는가?","start":90.35,"dur":17.35,"q":4.8,"lines":[[5.4,"Release 커밋에서 부모를 따라가며 만난 커밋을 모두 모읍니다."],[10.01,"조상 5개가 가까운 순서로 나옵니다."],[12.97,"두 길이 만나는 처음 커밋도 한 번만 나옵니다."]],"voice":[{"at":0.6,"text":"일 다시 오. 모든 조상을 빠짐없이 출력하는가?"},{"at":5.4,"text":"마지막 커밋에서, 부모를 따라가며 만난 커밋을 모두 모읍니다."},{"at":10.01,"text":"조상 다섯 개가, 가까운 순서로 나옵니다."},{"at":12.97,"text":"두 길이 만나는 처음 커밋도, 한 번만 나옵니다."}],"basis":["mini_git/graph.py","tests/test_graph.py"]},{"id":"1-6","name":"SEARCH와 정렬","group":"기능 동작","question":"SEARCH \u003ckeyword> / SEARCH --author=\u003cname> / LOG --sort-by=date|author 가 요구사항대로 동작하는가?","start":107.7,"dur":24.55,"q":7.07,"lines":[[7.67,"LOGIN으로 검색해도 login이 든 커밋 2개를 찾습니다."],[11.99,"--author=Bob은 Bob의 커밋 2개만 보여 줍니다."],[16.0,"--sort-by=date는 만든 시각 순서입니다."],[18.71,"--sort-by=author는 작성자 이름순이고, 같은 작성자끼리는 시각 순서입니다."]],"voice":[{"at":0.6,"text":"일 다시 육. 검색과 정렬이 요구사항대로 동작하는가?"},{"at":7.67,"text":"대문자로 검색해도, 같은 단어가 든 커밋 두 개를 찾습니다."},{"at":11.99,"text":"작성자로 검색하면, 그 사람의 커밋만 보여 줍니다."},{"at":16.0,"text":"날짜 정렬은, 만든 시각 순서입니다."},{"at":18.71,"text":"작성자 정렬은 이름순이고, 같은 작성자끼리는 시각 순서입니다."}],"basis":["mini_git/commands.py","mini_git/repository.py","demo/03_search_sort.txt"]},{"id":"2-1","name":"책임 분리","group":"설계 설명","question":"커밋 저장소/브랜치/HEAD/사용자 정보를 어떤 구조로 분리했고, 각 책임을 설명할 수 있는가?","start":132.25,"dur":23.64,"q":4.8,"lines":[[5.4,"Repository 안에서 필드마다 맡은 일을 하나씩 나눴습니다."],[9.57,"HEAD는 브랜치 이름을, 브랜치는 커밋 hash를 가리킵니다."],[13.62,"탐색, 정렬, 색인, 커밋 생성은 별도 모듈에 있습니다."],[18.23,"Repository는 상태를 지키고 알고리즘은 불러 쓰기만 합니다."]],"voice":[{"at":0.6,"text":"이 다시 일. 저장소의 정보를 어떤 구조로 나눴는가?"},{"at":5.4,"text":"저장소 안에서, 필드마다 맡은 일을 하나씩 나눴습니다."},{"at":9.57,"text":"헤드는 브랜치 이름을, 브랜치는 커밋 해시를 가리킵니다."},{"at":13.62,"text":"탐색, 정렬, 색인, 커밋 생성은, 별도 모듈에 있습니다."},{"at":18.23,"text":"저장소는 상태를 지키고, 알고리즘은 불러 쓰기만 합니다."}],"basis":["mini_git/repository.py"]},{"id":"2-2","name":"hash와 중복 방지","group":"설계 설명","question":"커밋 hash로 빠르게 조회하기 위해 어떤 키-값 구조를 사용했고, 중복/충돌을 어떻게 방지했는지 설명할 수 있는가?","start":155.89,"dur":25.29,"q":5.64,"lines":[[6.24,"hash를 키로 하는 dict라서 평균 O(1)에 커밋을 찾습니다."],[10.3,"순번, 작성자, 메시지로 SHA-1을 계산해 앞 7자리를 씁니다."],[15.87,"7자리가 이미 있으면 한 자리씩 늘려 겹치지 않게 합니다."],[20.42,"같은 메시지로 200번 커밋해도 hash 200개가 모두 다릅니다."]],"voice":[{"at":0.6,"text":"이 다시 이. 커밋을 빠르게 찾고, 해시 중복을 막는 방법은?"},{"at":6.24,"text":"해시를 키로 하는 딕셔너리라서, 한 번에 커밋을 찾습니다."},{"at":10.3,"text":"순번, 작성자, 메시지를 섞어 계산한 값에서, 앞 일곱 자리를 씁니다."},{"at":15.87,"text":"일곱 자리가 이미 있으면, 한 자리씩 늘려 겹치지 않게 합니다."},{"at":20.42,"text":"같은 메시지로 이백 번 커밋해도, 해시가 모두 다릅니다."}],"basis":["mini_git/commit.py","tests/test_graph.py"]},{"id":"2-3","name":"역색인 갱신","group":"설계 설명","question":"커밋이 추가될 때 역색인(author/keyword)을 어떤 시점에, 어떤 방식으로 갱신하도록 설계했는지 설명할 수 있는가?","start":181.18,"dur":26.35,"q":5.93,"lines":[[6.53,"커밋을 저장하고 브랜치를 옮긴 직후, 같은 함수에서 갱신합니다."],[11.56,"메시지를 공백으로 나누고 소문자로 바꿔 단어마다 hash를 붙입니다."],[16.92,"작성자 이름도 소문자로 바꿔 작성자 색인에 넣습니다."],[21.24,"한 메시지에 같은 단어가 반복돼도 한 번만 등록합니다."]],"voice":[{"at":0.6,"text":"이 다시 삼. 역색인을 언제, 어떻게 갱신하는가?"},{"at":6.53,"text":"커밋을 저장하고 브랜치를 옮긴 직후, 같은 함수에서 갱신합니다."},{"at":11.56,"text":"메시지를 공백으로 나누고, 소문자로 바꿔, 단어마다 해시를 붙입니다."},{"at":16.92,"text":"작성자 이름도 소문자로 바꿔, 작성자 색인에 넣습니다."},{"at":21.24,"text":"한 메시지에 같은 단어가 반복돼도, 한 번만 등록합니다."}],"basis":["mini_git/repository.py","mini_git/inverted_index.py"]},{"id":"2-4","name":"탐색 재사용","group":"설계 설명","question":"LOG, PATH, ANCESTORS 에서 사용하는 그래프 탐색 로직을 어떻게 재사용 가능하게 구성했는지 설명할 수 있는가?","start":207.53,"dur":24.46,"q":5.93,"lines":[[6.53,"너비 우선 탐색 하나를 만들고, 이웃을 구하는 함수를 바꿔 끼웁니다."],[11.81,"ANCESTORS는 부모만 이웃으로 봅니다."],[14.69,"PATH는 부모와 자식을 모두 이웃으로 봅니다."],[18.46,"LOG는 PATH와 같은 자식 목록 함수로 위상 정렬을 합니다."]],"voice":[{"at":0.6,"text":"이 다시 사. 그래프 탐색 로직을 어떻게 재사용하는가?"},{"at":6.53,"text":"너비 우선 탐색 하나를 만들고, 이웃을 구하는 함수를 바꿔 끼웁니다."},{"at":11.81,"text":"조상 탐색은, 부모만 이웃으로 봅니다."},{"at":14.69,"text":"경로 탐색은, 부모와 자식을 모두 이웃으로 봅니다."},{"at":18.46,"text":"로그는, 경로 탐색과 같은 자식 목록 함수로 위상 정렬을 합니다."}],"basis":["mini_git/graph.py"]},{"id":"2-5","name":"docstring 기준","group":"설계 설명","question":"주요 함수/클래스에 docstring/주석을 어떤 기준으로 작성했는지 설명할 수 있는가?","start":231.99,"dur":21.93,"q":4.8,"lines":[[5.4,"첫 줄에는 무엇을 하는 함수인지 씁니다."],[8.47,"알고리즘 함수에는 주로 시간복잡도를, 병합 정렬에는 공간복잡도까지 적었습니다."],[14.82,"왜 그렇게 동작하는지도 남깁니다."],[17.01,"주석은 코드만 봐서는 알기 어려운 의도에만 답니다."]],"voice":[{"at":0.6,"text":"이 다시 오. 설명과 주석을 어떤 기준으로 썼는가?"},{"at":5.4,"text":"첫 줄에는, 무엇을 하는 함수인지 씁니다."},{"at":8.47,"text":"알고리즘 함수에는 주로 시간복잡도를, 병합 정렬에는 공간복잡도까지 적었습니다."},{"at":14.82,"text":"왜 그렇게 동작하는지도 남깁니다."},{"at":17.01,"text":"주석은, 코드만 봐서는 알기 어려운 의도에만 답니다."}],"basis":["mini_git/sorting.py","docs/04_ANSWERS.md"]},{"id":"3-1","name":"DAG","group":"원리 설명","question":"커밋 그래프가 왜 DAG여야 하는지, 사이클이 생기면 어떤 문제가 발생하는지 설명할 수 있는가?","start":253.92,"dur":27.58,"q":4.81,"lines":[[5.41,"커밋은 과거의 부모를 가리킵니다. merge는 부모가 둘이라 트리가 아닌 DAG입니다."],[10.95,"사이클 안에는 시작점이 없고, 방문 기록 없이는 순회가 끝나지 않습니다."],[16.45,"부모를 먼저 출력할 순서도 없어서 CycleError를 냅니다."],[20.25,"부모는 이미 있는 커밋이고 커밋은 바뀌지 않아 사이클이 생기지 않습니다."]],"voice":[{"at":0.6,"text":"삼 다시 일. 커밋 그래프에 왜 사이클이 없어야 하는가?"},{"at":5.41,"text":"커밋은 과거의 부모를 가리킵니다. 병합하면 부모가 둘이라, 트리가 아닙니다."},{"at":10.95,"text":"사이클 안에는 시작점이 없고, 방문 기록 없이는 순회가 끝나지 않습니다."},{"at":16.45,"text":"부모를 먼저 출력할 순서도 없어서, 오류를 냅니다."},{"at":20.25,"text":"여기서는 부모가 이미 있는 커밋이고, 커밋은 바뀌지 않아, 사이클이 생기지 않습니다."}],"basis":["mini_git/graph.py","mini_git/commit.py","tests/test_graph.py"]},{"id":"3-2","name":"위상 정렬","group":"원리 설명","question":"LOG 에서 \"부모가 먼저\" 조건을 만족시키기 위해 어떤 접근(예: 위상 정렬 성격의 출력)을 적용했는지 설명할 수 있는가?","start":281.5,"dur":25.33,"q":5.93,"lines":[[6.53,"Kahn 위상 정렬입니다. 커밋마다 아직 안 나온 부모 수를 셉니다."],[12.71,"0인 커밋을 꺼내고, 그 자식들의 수를 1씩 줄입니다."],[16.89,"0이 여럿이면 최소 힙이 먼저 만든 커밋을 고릅니다."],[20.83,"모두 꺼내면 부모가 먼저인 순서가 됩니다. O((V+E) log V)입니다."]],"voice":[{"at":0.6,"text":"삼 다시 이. 부모가 먼저 나오게 하려고 어떤 방법을 썼는가?"},{"at":6.53,"text":"칸 알고리즘으로 위상 정렬을 합니다. 커밋마다, 아직 안 나온 부모 수를 셉니다."},{"at":12.71,"text":"영인 커밋을 꺼내고, 그 자식들의 수를 하나씩 줄입니다."},{"at":16.89,"text":"영이 여럿이면, 최소 힙이 먼저 만든 커밋을 고릅니다."},{"at":20.83,"text":"모두 꺼내면, 부모가 먼저인 순서가 됩니다."}],"basis":["mini_git/graph.py","mini_git/min_heap.py"]},{"id":"3-3","name":"BFS와 무방향","group":"원리 설명","question":"PATH 에서 최단 경로를 찾기 위해 어떤 알고리즘(예: BFS)을 선택했고, 간선을 무방향으로 정의한 이유를 설명할 수 있는가?","start":306.83,"dur":26.79,"q":6.14,"lines":[[6.74,"너비 우선 탐색은 도착 커밋에서 1칸, 2칸 순서로 퍼집니다."],[11.8,"간선의 길이가 모두 같아서 처음 닿은 거리가 최단 거리입니다."],[16.38,"부모 방향으로만 가면 갈라진 두 브랜치는 서로 닿지 못합니다."],[21.04,"무방향이면 공통 조상을 거쳐 두 커밋의 거리를 잴 수 있습니다."]],"voice":[{"at":0.6,"text":"삼 다시 삼. 최단 경로 알고리즘과, 무방향으로 정의한 이유는?"},{"at":6.74,"text":"너비 우선 탐색은, 도착 커밋에서 한 칸, 두 칸, 순서로 퍼집니다."},{"at":11.8,"text":"간선의 길이가 모두 같아서, 처음 닿은 거리가 최단 거리입니다."},{"at":16.38,"text":"부모 방향으로만 가면, 갈라진 두 브랜치는 서로 닿지 못합니다."},{"at":21.04,"text":"무방향이면, 공통 조상을 거쳐 두 커밋의 거리를 잴 수 있습니다."}],"basis":["mini_git/graph.py","tests/test_graph.py"]},{"id":"3-4","name":"정렬 복잡도","group":"원리 설명","question":"정렬 알고리즘의 평균/최악 시간복잡도와 안정 정렬 여부를 설명할 수 있는가?","start":333.62,"dur":27.28,"q":4.99,"lines":[[5.59,"병합 정렬은 평균과 최악이 모두 O(n log n)이고 안정 정렬입니다."],[10.61,"키가 같으면 왼쪽을 먼저 가져와 원래 순서를 지킵니다."],[15.02,"첫 원소가 피벗인 퀵 정렬은 정렬된 입력에서 O(n²)이 됩니다."],[20.21,"정렬된 3000개를 재 보니 퀵은 약 591ms, 병합은 약 5ms였습니다."]],"voice":[{"at":0.6,"text":"삼 다시 사. 정렬의 시간복잡도와, 안정 정렬 여부는?"},{"at":5.59,"text":"병합 정렬은, 평균과 최악의 복잡도가 같고, 안정 정렬입니다."},{"at":10.61,"text":"키가 같으면 왼쪽을 먼저 가져와, 원래 순서를 지킵니다."},{"at":15.02,"text":"첫 원소가 기준인 퀵 정렬은, 이미 정렬된 입력에서 크게 느려집니다."},{"at":20.21,"text":"정렬된 삼천 개를 재 보니, 퀵은 오백구십일, 병합은 오 밀리초쯤 걸렸습니다."}],"basis":["mini_git/sorting.py","demo/player/scenario.py"]},{"id":"3-5","name":"역색인","group":"원리 설명","question":"역색인이 순회 검색보다 빠른 이유를, 자료구조/시간복잡도 관점에서 설명할 수 있는가?","start":360.9,"dur":22.34,"q":4.8,"lines":[[5.4,"순회 검색은 커밋 200개의 메시지를 모두 확인합니다."],[9.46,"역색인은 단어로 한 번 찾아 결과 3개만 꺼냅니다. O(1 + k)입니다."],[13.68,"커밋할 때 미리 색인해 두어서 검색이 빨라집니다."],[17.52,"대신 색인을 저장할 메모리와 갱신 비용이 듭니다."]],"voice":[{"at":0.6,"text":"삼 다시 오. 역색인이 순회 검색보다 빠른 이유는?"},{"at":5.4,"text":"순회 검색은, 커밋 이백 개의 메시지를 모두 확인합니다."},{"at":9.46,"text":"역색인은, 단어로 한 번 찾아, 결과 세 개만 꺼냅니다."},{"at":13.68,"text":"커밋할 때 미리 색인해 두어서, 검색이 빨라집니다."},{"at":17.52,"text":"대신, 색인을 저장할 메모리와 갱신 비용이 듭니다."}],"basis":["mini_git/inverted_index.py","mini_git/repository.py"]},{"id":"4-1","name":"10배 커지면","group":"확장과 변형","question":"커밋 수가 10배 늘어났을 때 병목이 될 지점을 예측하고, 개선 방향(자료구조/알고리즘)을 설명할 수 있는가?","start":383.24,"dur":29.89,"q":5.36,"lines":[[5.96,"PATH는 부를 때마다 자식 목록을 새로 만들고 전체로 퍼집니다. 일이 10배가 됩니다."],[12.79,"자식 목록을 커밋할 때 갱신하고, 양쪽 끝에서 함께 탐색해 줄입니다."],[18.49,"LOG는 생성 순서를 그대로 쓰고, 정렬 결과는 다음 커밋까지 보관합니다."],[23.84,"SEARCH는 흔한 단어가 문제라서 짧은 목록부터 교집합을 구합니다."]],"voice":[{"at":0.6,"text":"사 다시 일. 커밋이 열 배로 늘면, 병목은 어디인가?"},{"at":5.96,"text":"경로 탐색은 부를 때마다 자식 목록을 새로 만들고 전체로 퍼집니다. 일이 열 배가 됩니다."},{"at":12.79,"text":"자식 목록을 커밋할 때 갱신하고, 양쪽 끝에서 함께 탐색해 줄입니다."},{"at":18.49,"text":"로그는 생성 순서를 그대로 쓰고, 정렬 결과는 다음 커밋까지 보관합니다."},{"at":23.84,"text":"검색은 흔한 단어가 문제라서, 짧은 목록부터 교집합을 구합니다."}],"basis":["mini_git/graph.py","mini_git/sorting.py","docs/04_ANSWERS.md"]},{"id":"4-2","name":"부모 방향만","group":"확장과 변형","question":"PATH 의 간선 정의를 \"부모 방향만 허용\"으로 바꾸면 결과가 어떻게 달라지고, 구현은 무엇을 바꿔야 하는지 설명할 수 있는가?","start":413.13,"dur":24.75,"q":6.14,"lines":[[6.74,"도착 커밋이 조상일 때는 그대로 경로가 나옵니다."],[10.44,"형제 브랜치나 자손으로 가는 길은 No path가 됩니다."],[14.62,"거리는 도착 커밋에서 자식 방향으로 재고, 걸을 때는 부모만 따라갑니다."],[20.06,"directed_shortest_path로 구현해 테스트까지 해 두었습니다."]],"voice":[{"at":0.6,"text":"사 다시 이. 경로를 부모 방향만 허용하면, 무엇이 달라지는가?"},{"at":6.74,"text":"도착 커밋이 조상일 때는, 그대로 경로가 나옵니다."},{"at":10.44,"text":"형제 브랜치나, 자손으로 가는 길은, 경로 없음이 됩니다."},{"at":14.62,"text":"거리는 도착 커밋에서 자식 방향으로 재고, 걸을 때는 부모만 따라갑니다."},{"at":20.06,"text":"이 함수는 미리 구현해서, 테스트까지 해 두었습니다."}],"basis":["mini_git/graph.py","tests/test_graph.py"]},{"id":"4-3","name":"작성자순과 선후","group":"확장과 변형","question":"LOG --sort-by=author 요구사항이 \"부모-자식 선후도 유지\"로 강화된다면, 어떤 전략으로 해결할지 설명할 수 있는가?","start":437.88,"dur":27.23,"q":6.21,"lines":[[6.81,"작성자순으로만 정렬하면 자식이 부모보다 먼저 나올 수 있습니다."],[11.81,"그래서 위상 정렬에서 다음 커밋을 고르는 기준만 작성자로 바꿉니다."],[17.22,"부모가 먼저라는 조건을 지키면서, 가능한 만큼 작성자순이 됩니다."],[22.3,"priority 인자만 바꾸면 되고, 테스트로 확인했습니다."]],"voice":[{"at":0.6,"text":"사 다시 삼. 작성자순이면서 부모가 먼저여야 한다면?"},{"at":6.81,"text":"작성자순으로만 정렬하면, 자식이 부모보다 먼저 나올 수 있습니다."},{"at":11.81,"text":"그래서 위상 정렬에서, 다음 커밋을 고르는 기준만 작성자로 바꿉니다."},{"at":17.22,"text":"부모가 먼저라는 조건을 지키면서, 가능한 만큼 작성자순이 됩니다."},{"at":22.3,"text":"우선순위 인자만 바꾸면 되고, 테스트로 확인했습니다."}],"basis":["mini_git/graph.py","tests/test_graph.py"]},{"id":"4-4","name":"카운터와 난수","group":"확장과 변형","question":"해시 생성 방식을 카운터 기반 ↔ 난수 기반으로 바꿀 때 테스트/재현성/디버깅에 미치는 영향을 설명할 수 있는가?","start":465.11,"dur":25.7,"q":5.5,"lines":[[6.1,"순번을 쓰면 기대하는 hash를 테스트에 그대로 적을 수 있습니다."],[10.74,"다시 실행해도 hash가 같습니다. 난수라면 매번 달라집니다."],[15.1,"신고받은 hash로 같은 상황을 다시 만들어 볼 수 있습니다."],[19.22,"난수로 바꾼다면 시드를 고정하거나 가짜 생성기를 넣어 테스트합니다."]],"voice":[{"at":0.6,"text":"사 다시 사. 해시 생성을 카운터나 난수로 바꾸면, 영향은?"},{"at":6.1,"text":"순번을 쓰면, 기대하는 해시를 테스트에 그대로 적을 수 있습니다."},{"at":10.74,"text":"다시 실행해도 해시가 같습니다. 난수라면 매번 달라집니다."},{"at":15.1,"text":"신고받은 해시로, 같은 상황을 다시 만들어 볼 수 있습니다."},{"at":19.22,"text":"난수로 바꾼다면, 시드를 고정하거나, 가짜 생성기를 넣어 테스트합니다."}],"basis":["mini_git/commit.py","docs/04_ANSWERS.md","tests/test_graph.py"]},{"id":"outro","name":"마무리","group":"","question":"","start":490.81,"dur":8.8,"q":0,"lines":[[0.6,"동작은 출력으로, 설계는 코드로 답했습니다."],[3.74,"직접 실행하면 같은 hash와 같은 결과를 볼 수 있습니다."]],"voice":[{"at":0.6,"text":"동작은 출력으로, 설계는 코드로 답했습니다."},{"at":3.74,"text":"직접 실행하면, 같은 해시와 같은 결과를 볼 수 있습니다."}],"basis":[]}],"init":{"ran":[{"line":"init \"Alice\"","out":"Initialized repository.\nCurrent branch: main\nCurrent user: Alice"},{"line":"status","out":"Current branch: main\nHEAD: (no commits)\nCurrent user: Alice\nBranches: *main"}],"branches":{"main":null},"head":"main","user":"Alice"},"steps":[{"line":"commit \"Initial commit\"","branches":{"main":"05123e5"},"head":"main"},{"line":"branch feature","branches":{"main":"05123e5","feature":"05123e5"},"head":"main"},{"line":"switch feature","branches":{"main":"05123e5","feature":"05123e5"},"head":"feature"},{"line":"commit \"Add login feature\"","branches":{"main":"05123e5","feature":"806ef5d"},"head":"feature"}],"commits":[{"hash":"05123e5","message":"Initial commit","author":"Alice","time":"2024-01-15 09:00:00","parents":[],"branch":"main"},{"hash":"806ef5d","message":"Add login feature","author":"Alice","time":"2024-01-15 09:15:00","parents":["05123e5"],"branch":"feature"},{"hash":"da1122f","message":"Add login test","author":"Alice","time":"2024-01-15 09:30:00","parents":["806ef5d"],"branch":"feature"},{"hash":"a2b633d","message":"Add payment feature","author":"Alice","time":"2024-01-15 09:45:00","parents":["05123e5"],"branch":"main"},{"hash":"bcb3434","message":"Merge branch 'feature' into main","author":"Alice","time":"2024-01-15 10:00:00","parents":["a2b633d","da1122f"],"branch":"main"},{"hash":"6c57917","message":"Release v1","author":"Alice","time":"2024-01-15 10:15:00","parents":["bcb3434"],"branch":"main"}],"order":["05123e5","806ef5d","da1122f","a2b633d","bcb3434","6c57917"],"paths":{"short":{"line":"path da1122f a2b633d","out":"Path: da1122f -> bcb3434 -> a2b633d","ends":["da1122f","a2b633d"]},"around":["da1122f","806ef5d","05123e5","a2b633d"],"tie":{"line":"path 05123e5 6b5b581","out":"Path: 05123e5 -> 56701b8 -> 6b5b581","ends":["05123e5","6b5b581"]},"none":{"line":"path c64eb8f cb184f8","out":"No path","ends":["c64eb8f","cb184f8"]}},"ancestors":{"line":"ancestors 6c57917","found":["bcb3434","a2b633d","da1122f","05123e5","806ef5d"]},"people":[{"hash":"05123e5","message":"Initial commit","author":"Alice","time":"2024-01-15 09:00:00","parents":[],"branch":"main"},{"hash":"f9cdeec","message":"Fix login bug","author":"Bob","time":"2024-01-15 09:15:00","parents":["05123e5"],"branch":"main"},{"hash":"92a4333","message":"Add login page","author":"Alice","time":"2024-01-15 09:30:00","parents":["f9cdeec"],"branch":"main"},{"hash":"999b6f4","message":"Update README","author":"Carol","time":"2024-01-15 09:45:00","parents":["92a4333"],"branch":"main"},{"hash":"cf2a266","message":"Refactor payment module","author":"Bob","time":"2024-01-15 10:00:00","parents":["999b6f4"],"branch":"main"}],"queries":[{"line":"search \"LOGIN\"","hits":["f9cdeec","92a4333"]},{"line":"search --author=Bob","hits":["f9cdeec","cf2a266"]},{"line":"log --sort-by=date","order":["05123e5","f9cdeec","92a4333","999b6f4","cf2a266"]},{"line":"log --sort-by=author","order":["05123e5","92a4333","f9cdeec","cf2a266","999b6f4"]}],"hash":{"source":"1|Alice|Add login feature","digest":"806ef5df4265ddbd59e29a7f6a43cdac4c70d24e","hash":"806ef5d","longer":"806ef5df","made":200,"unique":200},"index":{"message":"Add login feature","author":"Alice","code":["self.commits[commit_hash] = new_commit","self.branches[self.head] = commit_hash","self._seq += 1","self._index(new_commit)","for token in tokenize(commit.message):","    self.keyword_index.add(token, commit.hash)","self.author_index.add(normalize_author(commit.author), commit.hash)"],"words":[["add",["8fe89e1"]],["login",["8fe89e1"]],["feature",["8fe89e1"]]],"writer":["alice",["8fe89e1"]],"repeat":[["fix",["32246fe"]],["bug",["32246fe"]]]},"modules":["from mini_git import graph","from mini_git.commit import Commit, make_hash","from mini_git.inverted_index import InvertedIndex, intersect, normalize_author, tokenize","from mini_git.sorting import merge_sort"],"doc":["\"\"\"안정(stable) 병합 정렬. LOG --sort-by 에서 사용한다.","시간복잡도: 최선/평균/최악 O(n log n)","공간복잡도: O(n)","안정성: 안정 — 병합할 때 키가 같으면 왼쪽(먼저 있던) 원소를 먼저 가져간다."],"comment":["# 스택은 LIFO이므로 greater → equal → less 순으로 넣어야 less가 먼저 처리된다."],"stable":["if key_of(left[i]) \u003c= key_of(right[j]):"],"cycle":"CycleError: cycle detected: commit graph is not a DAG","kahn":[{"picked":"05123e5","left":{"05123e5":0,"806ef5d":1,"da1122f":1,"a2b633d":1,"bcb3434":2,"6c57917":1}},{"picked":"806ef5d","left":{"806ef5d":0,"da1122f":1,"a2b633d":0,"bcb3434":2,"6c57917":1}},{"picked":"da1122f","left":{"da1122f":0,"a2b633d":0,"bcb3434":2,"6c57917":1}},{"picked":"a2b633d","left":{"a2b633d":0,"bcb3434":1,"6c57917":1}},{"picked":"bcb3434","left":{"bcb3434":0,"6c57917":1}},{"picked":"6c57917","left":{"6c57917":0}}],"dist":{"a2b633d":0,"05123e5":1,"bcb3434":1,"806ef5d":2,"da1122f":2,"6c57917":2},"goal":"a2b633d","bench":[["random",3000,"merge",7.54],["random",3000,"quick",6.74],["random",3000,"insertion",239.8],["sorted",3000,"merge",5.07],["sorted",3000,"quick",591.11],["sorted",3000,"insertion",0.48]],"scan":{"total":200,"places":[37,98,161],"found":["ad40cf8","af584c0","1b859f9"]},"growth":[{"path":100,"sort":509,"search":100},{"path":1000,"sort":7873,"search":1000}],"pairs":[{"kind":"조상으로","ends":["da1122f","05123e5"],"both":["da1122f","806ef5d","05123e5"],"parents":["da1122f","806ef5d","05123e5"]},{"kind":"형제 브랜치로","ends":["806ef5d","a2b633d"],"both":["806ef5d","05123e5","a2b633d"],"parents":null},{"kind":"자손으로","ends":["05123e5","da1122f"],"both":["05123e5","806ef5d","da1122f"],"parents":null}],"directed":["dist = bfs_distances([goal], lambda h: children[h])","return _walk_lexicographic(start, goal, dist, parent_neighbors(commits))"],"mixed":{"commits":[{"hash":"05123e5","message":"Initial commit","author":"Alice","time":"2024-01-15 09:00:00","parents":[],"branch":"main"},{"hash":"f3a77cd","message":"Add search","author":"Carol","time":"2024-01-15 09:15:00","parents":["05123e5"],"branch":"feature"},{"hash":"8cae133","message":"Fix parser","author":"Bob","time":"2024-01-15 09:30:00","parents":["05123e5"],"branch":"main"},{"hash":"eeaa6e6","message":"Add tests","author":"Alice","time":"2024-01-15 09:45:00","parents":["8cae133"],"branch":"main"}],"plain":["05123e5","eeaa6e6","8cae133","f3a77cd"],"log":["05123e5","f3a77cd","8cae133","eeaa6e6"],"priority":["05123e5","8cae133","eeaa6e6","f3a77cd"]}};
+/* 그리기 도구. 모든 장면은 시각 t만 받아 SVG 문자열을 돌려주는 순수 함수다. */
+const C={blue:'#1240e0',deep:'#0d2796',tint:'#d5deff',zone:'#eef2ff',paper:'#ffffff',ink:'#0b1020',mute:'#525c7a',line:'#c3cdf2',
+  red:'#c81e2b',redT:'#ffdfe1',amber:'#8a4b00',amberT:'#ffe9c7',
+  night:'#0a0d18',panel:'#131a30',nline:'#33406e',sky:'#8ea6ff',skyT:'#22326f',snow:'#eef1ff',fog:'#a3aed0',rose:'#ff8088',gold:'#f5b95e'};
+const LIGHT={bg:C.paper,node:C.paper,ink:C.ink,mute:C.mute,line:C.line,accent:C.blue,on:C.paper,tint:C.tint};
+const DARK={bg:C.night,node:C.panel,ink:C.snow,mute:C.fog,line:C.nline,accent:C.sky,on:C.night,tint:C.skyT};
+
+const clamp=x=>Math.max(0,Math.min(1,x));
+const mix=(a,b,p)=>a+(b-a)*p;
+const out=x=>1-Math.pow(1-x,4);
+const io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const settle=x=>x>=1?1:1-Math.exp(-7*x)*Math.cos(7.5*x)*(1-x);   /* 살짝 넘쳤다가 멈춘다 */
+const ramp=(t,start,dur=.6,ease=out)=>ease(clamp((t-start)/dur));
+const sum=list=>list.reduce((a,b)=>a+b,0);
+const range=n=>Array.from({length:n},(_,i)=>i);
+const esc=v=>String(v).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
+const n=v=>Math.round(v*100)/100;
+/* [[시각, 값]...] 을 따라 움직이는 값. 값이 배열이면 원소마다 보간한다. */
+const track=(t,keys,dur=.7,ease=io)=>keys.slice(1).reduce((now,[at,to])=>{
+  const p=ramp(t,at,dur,ease);
+  return Array.isArray(to)?to.map((v,i)=>mix(now[i],v,p)):mix(now,to,p)},keys[0][1]);
+
+const rect=(x,y,w,h,{r=14,fill='none',stroke='none',sw=2,op=1,dash=''}={})=>
+  `<rect x="${n(x)}" y="${n(y)}" width="${n(Math.max(0,w))}" height="${n(Math.max(0,h))}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" opacity="${n(op)}"${dash?` stroke-dasharray="${dash}"`:''}/>`;
+const text=(x,y,value,{size=32,fill=C.ink,weight=500,anchor='start',mono=false,op=1}={})=>
+  `<text class="${mono?'m':'s'}" x="${n(x)}" y="${n(y)}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}" opacity="${n(op)}">${esc(value)}</text>`;
+const mono=(x,y,value,o={})=>text(x,y,value,{...o,mono:true});
+/* 선은 p(0~1)만큼 그려진다 */
+const path=(d,{stroke=C.mute,sw=4,p=1,op=1}={})=>p<=0?'':
+  `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="${n(1-p)}" opacity="${n(op)}"/>`;
+const dot=(x,y,r,fill,op=1)=>`<circle cx="${n(x)}" cy="${n(y)}" r="${n(Math.max(0,r))}" fill="${fill}" opacity="${n(op)}"/>`;
+const group=(body,{x=0,y=0,s=1,cx=0,cy=0,op=1}={})=>op<=0?'':
+  `<g transform="translate(${n(x+cx)} ${n(y+cy)}) scale(${Math.round(s*1e4)/1e4}) translate(${n(-cx)} ${n(-cy)})" opacity="${n(op)}">${body}</g>`;
+/* 등장: 아래에서 올라오며 나타난다 */
+const rise=(body,t,at,dist=26)=>{const p=ramp(t,at,.6);return group(body,{y:(1-p)*dist,op:p})};
+const pop=(body,t,at,cx,cy)=>{const p=clamp((t-at)/.7);return p<=0?'':group(body,{cx,cy,s:settle(p),op:clamp(p*5)})};
+const MONO=.6;   /* IBM Plex Mono 글자 너비 / 글자 크기 */
+const wide=(value,size)=>value.length*size*MONO;
+const pill=(x,y,value,{size=28,fill=C.blue,ink=C.paper,stroke='none',h=56,pad=20,op=1}={})=>{
+  const w=wide(value,size)+pad*2;
+  return rect(x-w/2,y-h/2,w,h,{r:h/2,fill,stroke,op})+mono(x,y+size*.35,value,{size,fill:ink,anchor:'middle',weight:600,op})};
+const typed=(value,t,at,speed=34)=>value.slice(0,Math.max(0,Math.floor((t-at)*speed)));
+
+/* ---- 커밋 그래프 ---- */
+const curve=(a,b)=>{const m=(a[0]+b[0])/2;return `M${n(a[0])} ${n(a[1])}C${n(m)} ${n(a[1])} ${n(m)} ${n(b[1])} ${n(b[0])} ${n(b[1])}`};
+const NODE_W=184,NODE_H=64;
+const edge=(from,to,o={})=>curve([from[0]+NODE_W/2,from[1]],[to[0]-NODE_W/2,to[1]])&&path(curve([from[0]+NODE_W/2,from[1]],[to[0]-NODE_W/2,to[1]]),o);
+const messageLines=message=>{const cut=message.indexOf(' into ');return cut<0?[message]:[message.slice(0,cut),message.slice(cut+1)]};
+const node=([x,y],commit,{on=0,skin=LIGHT,label=true}={})=>
+  rect(x-NODE_W/2,y-NODE_H/2,NODE_W,NODE_H,{r:32,fill:skin.node,stroke:skin.accent,sw:3})+
+  (on>0?rect(x-NODE_W/2,y-NODE_H/2,NODE_W,NODE_H,{r:32,fill:skin.accent,op:on}):'')+
+  mono(x,y+10,commit.hash,{size:30,weight:600,anchor:'middle',fill:on>.5?skin.on:skin.ink})+
+  (label?messageLines(commit.message).map((line,i)=>text(x,y+68+i*32,line,{size:26,anchor:'middle',fill:skin.ink})).join(''):'');
+const badge=([x,y],value,{fill=C.amber,ink=C.paper,op=1,s=1}={})=>
+  group(dot(x+NODE_W/2-6,y-NODE_H/2-2,23,fill)+mono(x+NODE_W/2-6,y-NODE_H/2+8,value,{size:28,weight:700,anchor:'middle',fill:ink}),{op,s,cx:x+NODE_W/2-6,cy:y-NODE_H/2-2});
+const branchTag=([x,y],name,skin=LIGHT)=>rect(x-72,y-24,144,48,{r:10,fill:skin.tint})+mono(x,y+10,name,{size:28,weight:600,anchor:'middle',fill:skin.ink});
+const headTag=([x,y],skin=LIGHT)=>rect(x-56,y-24,112,48,{r:10,fill:skin.ink})+mono(x,y+10,'HEAD',{size:28,weight:700,anchor:'middle',fill:skin.bg})+
+  path(`M${n(x+58)} ${n(y)}h24`,{stroke:skin.ink,sw:4});
+
+/* 움직임 도구: 원근 투영, 흐림, 글자 단위 배치. 여기도 모두 순수 함수다.
+   장면 레시피는 github.com/Vincentwei1021/video-shotcraft(Apache-2.0)의 카드를 참고해 SVG로 새로 짰다. */
+const F=1/30;                          /* 레시피의 프레임 단위 */
+const cubicOut=x=>1-Math.pow(1-x,3),cubicIn=x=>x*x*x;
+const linear=x=>x;
+const fall=x=>x*x*(1.9-.9*x);          /* 가속하며 떨어져 부드럽게 닿는다 */
+
+/* 방향별 가우시안 흐림. 같은 세기는 같은 필터 id를 쓴다. */
+const blur=(body,sx,sy=sx,pad=40)=>{   /* pad: 좁은 도형은 번질 자리를 %로 더 준다 */
+  const a=Math.round(sx*2)/2,b=Math.round(sy*2)/2;
+  if(!body||(a<.5&&b<.5))return body;
+  const id=`b${a*10}_${b*10}_${pad}`;
+  return `<filter id="${id}" x="-${pad}%" y="-150%" width="${100+pad*2}%" height="400%"><feGaussianBlur stdDeviation="${a} ${b}"/></filter><g filter="url(#${id})">${body}</g>`;
+};
+const clipTo=(id,shape,body)=>`<clipPath id="${id}">${shape}</clipPath><g clip-path="url(#${id})">${body}</g>`;
+const glow=(id,x,y,r,color,op)=>op<=0?'':
+  `<radialGradient id="${id}"><stop offset="0" stop-color="${color}"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></radialGradient><circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="url(#${id})" opacity="${n(op)}"/>`;
+
+/* 글자 너비(글자 크기 1 기준). 본문 글꼴은 자주 쓰는 글자만 실측값을 둔다. */
+const HANGUL=.892,SANS={' ':.236,G:.719,M:.86,i:.286,n:.58,t:.383,',':.3};
+const isHangul=c=>c>='가'&&c<='힣';
+const advance=(c,isMono)=>isHangul(c)?HANGUL:isMono?MONO:SANS[c]??.58;
+const spanOf=(value,size,isMono=false)=>sum([...value].map(c=>advance(c,isMono)))*size;
+
+/* 평면 위의 점 (x, y, 높이 z)를 화면 [x, y, 배율]로 옮기는 카메라. 각도는 도 단위다. */
+function camera({rx=0,ry=0,rz=0,cx=960,cy=540,tx=cx,ty=cy,s=1,f=1800}={}){
+  const [a,b,c]=[rx,ry,rz].map(v=>v*Math.PI/180);
+  return (px,py,pz=0)=>{
+    const x0=(px-cx)*s,y0=(py-cy)*s,z0=pz*s;
+    const x1=x0*Math.cos(c)-y0*Math.sin(c),y1=x0*Math.sin(c)+y0*Math.cos(c);
+    const x2=x1*Math.cos(b)+z0*Math.sin(b),z2=-x1*Math.sin(b)+z0*Math.cos(b);
+    const y3=y1*Math.cos(a)-z2*Math.sin(a),z3=y1*Math.sin(a)+z2*Math.cos(a);
+    const k=f/Math.max(1,f-z3);
+    return [tx+x2*k,ty+y3*k,k];
+  };
+}
+/* 평면 위 한 점 둘레의 내용을 아핀 변환으로 눕힌다. 작은 조각일수록 원근에 가깝다. */
+function lay(cam,x,y,z,body){
+  const o=cam(x,y,z),u=cam(x+1,y,z),v=cam(x,y+1,z),r=q=>Math.round(q*1e4)/1e4;
+  return `<g transform="matrix(${r(u[0]-o[0])} ${r(u[1]-o[1])} ${r(v[0]-o[0])} ${r(v[1]-o[1])} ${n(o[0])} ${n(o[1])})">${body}</g>`;
+}
+const isVisible=([x,y,k],pad=160)=>x>-pad&&x<1920+pad&&y>-pad&&y<1080+pad&&k<6;
+/* 고정폭 글을 몇 글자씩 잘라 눕힌다 */
+function layMono(cam,x,y,z,value,o={},chunk=3){
+  const size=o.size||32,chars=[...value];
+  let at=x;
+  return range(Math.ceil(chars.length/chunk)).map(i=>{
+    const part=chars.slice(i*chunk,(i+1)*chunk).join(''),here=at;
+    at+=spanOf(part,size,true);
+    return part.trim()&&isVisible(cam(here,y,z))?lay(cam,here,y,z,mono(0,0,part,o)):''}).join('');
+}
+const CORNER=range(5).map(i=>i*Math.PI/8);
+function layRect(cam,x,y,w,h,z,{r=14,fill='none',stroke='none',sw=2,op=1}={}){
+  const corner=(cx,cy,from)=>CORNER.map(a=>cam(cx+r*Math.cos(from+a),cy+r*Math.sin(from+a),z));
+  const points=[...corner(x+w-r,y+r,-Math.PI/2),...corner(x+w-r,y+h-r,0),...corner(x+r,y+h-r,Math.PI/2),...corner(x+r,y+r,Math.PI)];
+  return `<path d="M${points.map(p=>`${n(p[0])} ${n(p[1])}`).join('L')}Z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round" opacity="${n(op)}"/>`;
+}
+
+/* 바닥에 남는 그림자 두 겹. 높이 lift(0~1)가 커질수록 크고 흐리고 옅어지며 오른쪽 아래로 밀린다. */
+const groundShadow=(cam,[x,y,w,h],lift)=>lift<=.01?'':
+  group(blur(layRect(cam,x+10*lift,y+26*lift,w+12*lift,h+8*lift,0,{r:18,fill:C.deep}),mix(10,26,lift)),{op:.32*Math.min(1,lift*3)})+
+  group(blur(layRect(cam,x+8*lift,y+10*lift,w,h,0,{r:16,fill:C.ink}),mix(2,14,lift)),{op:mix(.36,.22,lift)*Math.min(1,lift*8)});
+
+/* 한 글자씩 자기 자리에 놓는다. 앞 글자가 바뀌지 않으므로 줄이 떨리지 않는다. */
+function glyphs(x,y,value,o={},each=()=>({})){
+  const chars=[...value],size=o.size||32;
+  return chars.map((c,i)=>c===' '?'':group(text(x+spanOf(chars.slice(0,i).join(''),size,o.mono),y,c,o),each(i))).join('');
+}
+
+/* 질문 카드, 머리말, 자막, 소개와 마무리. 그리기 도구는 ../video의 kit.js와 motion.js를 함께 쓴다.
+   레시피 참고: github.com/Vincentwei1021/video-shotcraft(Apache-2.0). 주석의 영어 이름이 레시피 이름이다. */
+const QUESTIONS=DATA.scenes.filter(s=>s.question),GROUP_IDS=[...new Set(QUESTIONS.map(s=>s.id[0]))];
+const byHash=Object.fromEntries(DATA.commits.map(c=>[c.hash,c]));
+const BODY={};
+
+/* 폭에 맞춰 낱말 단위로 줄을 나누고, 정한 줄 수에 들어가는 가장 큰 글자를 고른다 */
+const wrapped=(value,size,max)=>value.split(' ').reduce((rows,word)=>{const next=rows.length?`${rows.at(-1)} ${word}`:word;
+  return rows.length&&spanOf(next,size)<=max?[...rows.slice(0,-1),next]:[...rows,word]},[]);
+function fitted(value,sizes,max,rows){
+  for(const size of sizes){const lines=wrapped(value,size,max);if(lines.length<=rows)return{size,lines}}
+  throw new Error(`글이 너무 깁니다: ${value}`);
+}
+const turn=(t,b)=>b.filter(at=>t>=at).length-1;          /* 지금 보고 있는 답변의 차례. 시작 전이면 -1 */
+const within=(t,from,to,d=.4)=>ramp(t,from,d)*(1-ramp(t,to,d));
+const card=(x,y,w,h,{on=0,fill=C.paper,r=20,bad=false,dash=''}={})=>rect(x,y,w,h,{r,fill,stroke:bad?C.red:on?C.blue:C.line,sw:on||bad?5:3,dash});
+const tag=(x,y,value,{fill=C.tint,ink=C.ink,size=28,h=50}={})=>{const w=spanOf(value,size)+36;return rect(x-w/2,y-h/2,w,h,{r:h/2,fill})+text(x,y+size*.36,value,{size,weight:600,anchor:'middle',fill:ink})};
+const check=(x,y,r,p,color=C.blue)=>p<=0?'':dot(x,y,r*Math.min(1,p*1.4),color)+path(`M${n(x-r*.42)} ${n(y+r*.02)}l${n(r*.3)} ${n(r*.32)}l${n(r*.56)} ${n(-r*.62)}`,{stroke:C.paper,sw:r*.2,p:ramp(p,.3,.7)});
+const cross=(x,y,r,p,color=C.red)=>p<=0?'':path(`M${n(x-r)} ${n(y-r)}L${n(x+r)} ${n(y+r)}`,{stroke:color,sw:r*.36,p:clamp(p*2)})+path(`M${n(x+r)} ${n(y-r)}L${n(x-r)} ${n(y+r)}`,{stroke:color,sw:r*.36,p:clamp(p*2-1)});
+const arrow=(from,to,{stroke=C.mute,sw=4,p=1,op=1,head=16}={})=>{                /* 곧은 화살표 */
+  if(p<=0)return'';
+  const len=Math.hypot(to[0]-from[0],to[1]-from[1]),ux=(to[0]-from[0])/len,uy=(to[1]-from[1])/len,x=from[0]+ux*len*p,y=from[1]+uy*len*p;
+  return path(`M${n(from[0])} ${n(from[1])}L${n(x-ux*head*.6)} ${n(y-uy*head*.6)}`,{stroke,sw,op})+
+    `<path d="M${n(x)} ${n(y)}L${n(x-ux*head-uy*head*.6)} ${n(y-uy*head+ux*head*.6)}L${n(x-ux*head+uy*head*.6)} ${n(y-uy*head-ux*head*.6)}Z" fill="${stroke}" opacity="${n(op)}"/>`};
+const HASH_W=176;                       /* hash 알약의 너비 */
+const hashPill=(x,y,hash,{on=false,bad=false,op=1,w=HASH_W}={})=>rect(x-w/2,y-31,w,62,{r:31,fill:on?C.blue:C.paper,stroke:bad?C.red:C.blue,sw:3,op})+mono(x,y+10,hash,{size:30,weight:600,anchor:'middle',fill:on?C.paper:C.ink,op});
+const codeBar=(x,y,w,lines,{size=30,hot=-1,step=52,fill=C.ink}={})=>rect(x,y,w,lines.length*step+36,{r:18,fill})+
+  lines.map((line,i)=>(i===hot?rect(x+14,y+18+i*step,w-28,step,{r:10,fill:C.skyT}):'')+mono(x+32,y+18+i*step+step/2+size*.34,line,{size,weight:i===hot?600:500,fill:i===hot?C.paper:C.tint})).join('');
+
+/* ---- 질문: 번호와 질문 전문을 크게 보여 준 뒤 위로 물러난다 ---- */
+const ticks=here=>QUESTIONS.map((q,i)=>rect(100+i*64+GROUP_IDS.indexOf(q.id[0])*40,930,50,12,{r:6,fill:i===here?C.paper:i<here?C.sky:C.deep})).join('');
+function questionCard(scene,t){
+  const {size,lines}=fitted(scene.question,[64,58,52],1660,3),here=QUESTIONS.indexOf(scene);
+  return rect(0,0,1920,1080,{r:0,fill:C.blue})+rise(text(100,170,`항목 ${scene.id[0]}  ${scene.group}`,{size:44,weight:600,fill:C.tint})+
+    mono(88,370,scene.id,{size:220,weight:700,fill:C.paper}),t,.1)+
+    lines.map((line,i)=>rise(text(100,560+i*size*1.45,line,{size,weight:600,fill:C.paper}),t,.3+i*.12)).join('')+
+    ticks(here)+mono(1820,946,`${here+1} / ${QUESTIONS.length}`,{size:34,anchor:'end',fill:C.tint});
+}
+/* 답변하는 동안에도 질문 전문을 위에 남겨 둔다 */
+function heading(scene){
+  const {size,lines}=fitted(scene.question,[36,33,30],1560,2),top=lines.length>1?78:100;
+  return pill(160,88,scene.id,{size:38,h:68,pad:26})+lines.map((line,i)=>text(256,top+i*size*1.36+4,line,{size,weight:600})).join('');
+}
+function caption(scene,t,skin=LIGHT){
+  const now=turn(t,scene.lines.map(l=>l[0]));if(now<0)return'';
+  const [at,value]=scene.lines[now],{size,lines}=fitted(value,[38,36],1700,1);
+  return rise(text(960,1022,lines[0],{size,weight:600,anchor:'middle',fill:skin.ink}),t,at,12);
+}
+const SWAP=.4;
+function sceneItem(scene,t){
+  const b=scene.lines.map(l=>l[0]),shut=ramp(t,scene.q-SWAP,SWAP*2,io);
+  const answer=t<=scene.q-SWAP?'':rect(0,0,1920,1080,{r:0,fill:C.paper})+rect(0,956,1920,124,{r:0,fill:C.zone})+heading(scene)+
+    group(BODY[scene.id](t,b),{op:ramp(t,scene.q,.5)*(1-ramp(t,scene.dur-.35,.3,linear))})+caption(scene,t);
+  return answer+(shut<1?group(questionCard(scene,t),{y:-1080*shut}):'');
+}
+
+/* ---- 소개: 쓰던 말을 지우고 고쳐 쓴다 (typewriter-moves) ---- */
+const FIRST='동작합니다',SECOND='이유까지 답합니다',TYPE={start:.9,wipe:.9+FIRST.length*4*F+16*F};
+TYPE.again=TYPE.wipe+FIRST.length*3*F;TYPE.end=TYPE.again+SECOND.length*3*F;
+function retyped(t){
+  const count=(from,step)=>Math.max(0,Math.floor((t-from)/step+1e-6));
+  return t<TYPE.wipe?FIRST.slice(0,count(TYPE.start,4*F)):t<TYPE.again?FIRST.slice(0,Math.max(0,FIRST.length-count(TYPE.wipe,3*F))):SECOND.slice(0,count(TYPE.again,3*F));
+}
+function sceneIntro(scene,t){
+  const now=retyped(t),busy=t<TYPE.end&&!(t>TYPE.start+FIRST.length*4*F&&t<TYPE.wipe),blink=Math.floor(t/(4*F))%2===0,shown=t>.5&&(busy||(blink&&t<TYPE.end+.6));
+  return rect(0,0,1920,1080,{r:0,fill:C.blue})+rise(text(100,170,'B5-2 평가 답변',{size:44,weight:600,fill:C.tint})+text(100,350,'Mini Git은',{size:124,weight:700,fill:C.paper}),t,.1)+
+    glyphs(100,520,now,{size:124,weight:700,fill:C.paper})+(shown?rect(112+spanOf(now,124),422,10,116,{r:3,fill:C.paper}):'')+
+    GROUP_IDS.map((id,g)=>{const mine=QUESTIONS.filter(q=>q.id[0]===id),x=100+g*438;
+      return rise(rect(x,660,406,200,{r:22,stroke:C.sky,sw:3})+text(x+32,722,`항목 ${id}`,{size:32,weight:600,fill:C.tint})+text(x+374,722,`${mine.length}개`,{size:32,weight:600,anchor:'end',fill:C.paper})+
+        text(x+32,784,mine[0].group,{size:42,weight:700,fill:C.paper})+mine.map((_,i)=>rect(x+32+i*56,816,44,12,{r:6,fill:C.sky})).join(''),t,TYPE.end+.1+g*.15)}).join('')+caption(scene,t,DARK);
+}
+
+/* ---- 마무리: 끝말이 세로로 굴러 멈춘다 (vertical-word-roll-blur-cycle) ---- */
+const PROOFS=['출력으로','코드로','테스트로'],PROOF_AT=[1.6,2.9],PROOF_LEN=.55;
+const rollEase=x=>x>=1?1:x<=0?0:.7*(1-Math.pow(1-x,5))+.3*(1+2.70158*Math.pow(x-1,3)+1.70158*Math.pow(x-1,2));
+const rollAt=t=>sum(PROOF_AT.map(at=>rollEase((t-at)/PROOF_LEN)));
+function sceneOutro(scene,t){
+  const size=124,row=size*1.35,x=100,y=400,where=rollAt(t),speed=Math.abs(rollAt(t+F)-where)*16;
+  const reel=PROOFS.map((word,i)=>{const d=Math.abs(i-where);return d>=1?'':blur(text(x,y+(i-where)*row,word,{size,weight:700,fill:d<.4?C.paper:C.sky,op:1-d}),0,Math.min(12,7*d+speed))}).join('');
+  const links=[['시연 재생기','명령을 한 단계씩'],['가이드 영상','만드는 과정 3분'],['GitHub 저장소','코드와 테스트']];
+  return rect(0,0,1920,1080,{r:0,fill:C.blue})+rise(text(100,170,'질문을 받으면',{size:44,weight:600,fill:C.tint}),t,.1)+
+    clipTo('reel',rect(80,y-row*1.32,900,row*2.45,{r:0,fill:'#000'}),reel)+rise(text(590,y,'답합니다',{size,weight:700,fill:C.paper}),t,.2)+
+    links.map(([name,about],i)=>rise(rect(100+i*584,680,552,176,{r:22,stroke:C.sky,sw:3})+text(136+i*584,752,name,{size:42,weight:700,fill:C.paper})+text(136+i*584,812,about,{size:32,fill:C.tint}),t,scene.lines[1][0]+.2+i*.2)).join('')+
+    text(1820,920,'나레이션은 AI 합성 음성입니다',{size:28,anchor:'end',fill:C.tint,op:ramp(t,1)})+caption(scene,t,DARK);
+}
+
+/* 항목 1 기능 동작. BODY[번호](t, b): t는 장면 안의 시각, b는 답변마다 시작하는 시각 */
+
+/* 1-1: 왼쪽 터미널의 출력과 오른쪽 저장소의 필드를 나란히 짚는다 */
+BODY['1-1']=(t,b)=>{
+  const {ran,branches,head,user}=DATA.init,rows=ran.flatMap(({line,out:reply})=>[{cmd:line},...reply.split('\n').map(v=>({v}))]);
+  const start=[b[0],b[0]+1.6],hot=turn(t,b),pick=[/Initialized|Branches/,/HEAD|^Current branch/,/user/][hot],second=rows.findLastIndex(r=>r.cmd);
+  const lines=rows.map((r,i)=>{const from=start[i>=second?1:0],k=i>=second?i-second:i,y=300+i*66;
+    if(r.cmd)return t<from?'':mono(140,y,'mini-git>',{size:32,fill:C.fog})+mono(332,y,typed(r.cmd,t,from,26),{size:32,weight:600,fill:C.paper});
+    const lit=pick?.test(r.v)&&t>start[1]+.6?ramp(t,b[hot],.4):0;
+    return group((lit?rect(128,y-42,wide(r.v,32)+24,58,{r:10,fill:C.skyT,op:lit}):'')+mono(140,y,r.v,{size:32,fill:C.snow}),{op:ramp(t,from+.55+k*.08,.25)})}).join('');
+  const fields=[['main 브랜치','self.branches',`{"main": ${branches.main===null?'None':branches.main}}`],['HEAD','self.head',`"${head}"`],['현재 사용자','self.user',`"${user}"`]];
+  return rect(100,220,860,680,{r:24,fill:C.night})+lines+fields.map(([name,field,value],i)=>rise(card(1000,220+i*232,820,216,{on:hot===i})+text(1040,286+i*232,name,{size:40,weight:700})+
+    mono(1040,336+i*232,field,{size:28,fill:C.mute})+mono(1040,398+i*232,value,{size:42,weight:600,fill:C.blue})+check(1756,328+i*232,32,ramp(t,b[i]+.8,.5)),t,b[i])).join('');
+};
+
+/* 1-2: 명령을 하나 실행할 때마다 표에 한 줄이 생긴다. 바뀐 칸만 칠한다 */
+BODY['1-2']=(t,b)=>{
+  const at=[b[0]-.3,b[0]+1.3,b[1],b[2]],cols=[['main',970],['feature',1290],['HEAD',1630]];
+  const cell=(row,name)=>name==='HEAD'?row.head:row.branches[name]??'없음';
+  const steady=ramp(t,b[3],.5);
+  return text(140,262,'실행한 명령',{size:32,weight:600,fill:C.mute})+cols.map(([name,x])=>mono(x,262,name,{size:34,weight:600,anchor:'middle',fill:C.mute})).join('')+
+    DATA.steps.map((row,i)=>rise(card(100,290+i*150,1720,134,{on:turn(t,at)===i&&!steady})+mono(140,370+i*150,row.line,{size:34,weight:600})+
+      cols.map(([name,x])=>{const value=cell(row,name),fresh=!i?name==='main':value!==cell(DATA.steps[i-1],name),on=fresh?ramp(t,at[i]+.45,.4):0;
+        return (on?rect(x-110,325+i*150,220,64,{r:32,fill:C.blue,op:on}):'')+mono(x,369+i*150,value,{size:value==='없음'?28:34,weight:fresh?700:500,anchor:'middle',fill:on>.5?C.paper:value==='없음'?C.mute:C.ink})}).join(''),t,at[i])).join('')+
+    (steady?rect(842,302,256,560,{r:24,stroke:C.blue,sw:6,op:steady})+group(tag(970,916,'그대로',{fill:C.blue,ink:C.paper}),{op:steady}):'');
+};
+
+/* 1-3: 출력된 줄 사이에 자식에서 부모로 선을 긋는다. 선은 모두 위로 향한다 */
+BODY['1-3']=(t,b)=>{
+  const rowY=i=>268+i*112,place=Object.fromEntries(DATA.order.map((h,i)=>[h,i])),merge=DATA.order.findIndex(h=>byHash[h].parents.length>1),end=ramp(t,b[2],.5);
+  const arcs=DATA.order.flatMap((h,i)=>byHash[h].parents.map(p=>[i,place[p]]));
+  return DATA.order.map((h,i)=>{const c=byHash[h],on=end&&(i===merge||byHash[DATA.order[merge]].parents.includes(h));
+    return rise(card(560,rowY(i)-46,1260,96,{on})+mono(600,rowY(i)+14,`${i+1}`,{size:36,weight:700,fill:C.blue})+mono(660,rowY(i)+13,h,{size:36,weight:600})+text(850,rowY(i)+12,c.message,{size:32})+
+      mono(1784,rowY(i)+12,c.parents.length?`<- ${c.parents.join(', ')}`:'부모 없음',{size:28,anchor:'end',fill:on&&i===merge?C.blue:C.mute,weight:on&&i===merge?700:500}),t,b[0]+i*.22)}).join('')+
+    arcs.map(([from,to],k)=>{const p=ramp(t,b[1]+k*.3,.6,io),reach=70+(from-to)*92,hot=end&&from===merge,y1=rowY(from),y2=rowY(to);
+      return p?path(`M548 ${y1}C${548-reach} ${y1} ${548-reach} ${y2} 540 ${y2}`,{stroke:hot?C.blue:C.mute,sw:hot?8:5,p,op:end&&!hot?.35:1})+(p>=1?dot(540,y2,10,hot?C.blue:C.mute):''):''}).join('')+
+    group(text(100,300,'부모',{size:36,weight:700})+text(100,800,'자식',{size:36,weight:700})+arrow([136,750],[136,330],{stroke:C.blue,sw:6,p:ramp(t,b[1]+.4,1,io),head:24}),{op:ramp(t,b[1],.4)});
+};
+
+/* 1-4: 최단, 동률, 경로 없음을 한 줄씩 */
+const chain=(x,y,list,t,at,o={})=>list.map((h,i)=>pop(hashPill(x+i*236,y,h,{...o,on:o.on}),t,at+i*.25,x+i*236,y)+(i?path(`M${x+(i-1)*236+HASH_W/2+4} ${y}H${x+i*236-HASH_W/2-4}`,{stroke:o.on?C.blue:C.line,sw:6,p:ramp(t,at+i*.25-.1,.3)}):'')).join('');
+BODY['1-4']=(t,b)=>{
+  const {short,around,tie,none}=DATA.paths,walk=o=>o.out.replace('Path: ','').split(' -> '),y=i=>218+i*232,hot=turn(t,b);
+  const other=walk(tie).map((h,i)=>i===1?'806ef5d':h),box=(i,line)=>card(100,y(i),1720,216,{on:hot===i})+mono(140,y(i)+58,line,{size:32,weight:600});
+  const verdict=(i,value,at,fill=C.blue)=>rise(text(1776,y(i)+124,value,{size:52,weight:700,anchor:'end',fill}),t,at);
+  return rise(box(0,short.line),t,b[0])+chain(650,y(0)+62,walk(short),t,b[0]+.5,{on:true})+chain(650,y(0)+150,around,t,b[0]+1.8)+
+      verdict(0,'2칸',b[0]+1.4)+rise(text(1776,y(0)+176,'돌면 3칸',{size:30,anchor:'end',fill:C.mute}),t,b[0]+2.8)+
+    rise(box(1,tie.line),t,b[1])+chain(650,y(1)+62,walk(tie),t,b[1]+.5,{on:true})+chain(650,y(1)+150,other,t,b[1]+1.2)+
+      rise(mono(1776,y(1)+118,'567… < 806…',{size:36,weight:700,anchor:'end',fill:C.blue}),t,b[1]+1.9)+rise(text(1776,y(1)+168,'둘 다 2칸',{size:30,anchor:'end',fill:C.mute}),t,b[1]+1.9)+
+    rise(box(2,none.line),t,b[2])+none.ends.map((h,i)=>pop(hashPill(650+i*472,y(2)+108,h),t,b[2]+.4+i*.2,650+i*472,y(2)+108)).join('')+
+      path(`M752 ${y(2)+108}H1020`,{stroke:C.line,sw:6,p:ramp(t,b[2]+.8,.4)})+cross(886,y(2)+108,24,ramp(t,b[2]+1.2,.4,linear))+verdict(2,none.out,b[2]+1.5,C.red);
+};
+
+/* 1-5: 조상 카드가 아래에서 날아와 쌓이고, 닿을 때마다 쌓인 카드가 눌린다 (list-stack-press) */
+const MAP={'05123e5':[1070,560],'806ef5d':[1240,420],'da1122f':[1420,420],'a2b633d':[1330,700],'bcb3434':[1590,560],'6c57917':[1750,560]};
+const smallNode=(h,on,{op=1,ring=false}={})=>{const [x,y]=MAP[h];return rect(x-70,y-27,140,54,{r:27,fill:on?C.blue:C.paper,stroke:C.blue,sw:ring?7:3,op})+mono(x,y+9,h,{size:26,weight:600,anchor:'middle',fill:on?C.paper:C.ink,op})};
+const smallEdges=(style=()=>({}))=>DATA.commits.flatMap(c=>c.parents.map(p=>{const a=MAP[c.hash],z=MAP[p];return path(`M${a[0]-66} ${a[1]}L${z[0]+66} ${z[1]}`,{stroke:C.line,sw:5,...style(c.hash,p)})})).join('');
+const LANDING=22*F*.86,flight=x=>{const p=1-Math.pow(1-x,3);return p+Math.sin(Math.PI*x)*.045*x},dent=(t,at)=>{const k=(t-at)/(8*F);return k<=0||k>=1?0:Math.sin(Math.PI*k)};
+const ancestorAt=(b,i)=>i<2?b[0]+1+i*1.1:b[1]-.2+(i-2)*.75;
+BODY['1-5']=(t,b)=>{
+  const {line,found}=DATA.ancestors,land=found.map((_,i)=>ancestorAt(b,i)+LANDING),seen=land.filter(at=>t>=at).length,meet='05123e5',again=ramp(t,b[2],.5);
+  const cards=found.map((h,i)=>{const p=clamp((t-ancestorAt(b,i))/(22*F));if(!p)return'';
+    const e=flight(p),air=1-Math.min(1,e),push=Math.max(0,...land.slice(i+1).map(at=>dent(t,at))),y=330+i*114+700*(1-e)+9*push,hot=again&&h===meet;
+    return `<g transform="rotate(${n((i%2?-2:2)*air)} 520 ${n(y+50)})">${air>.01?blur(rect(108,y+14+30*air,824,96,{r:20,fill:C.deep,op:.22*(1-air*.5)}),6+16*air):''}${card(100,y,840,100,{on:hot})}${mono(140,y+62,h,{size:36,weight:600,fill:C.blue})}${text(340,y+61,messageLines(byHash[h].message)[0],{size:32})}</g>`}).join('');
+  const start=line.split(' ')[1],reached=new Set(found.slice(0,seen));
+  return rect(100,220,840,84,{r:18,fill:C.ink})+mono(136,273,line,{size:34,weight:600,fill:C.paper})+cards+
+    smallEdges((child,parent)=>reached.has(parent)&&(child===start||reached.has(child))?{stroke:C.blue,sw:again&&parent===meet?9:6}:{})+
+    DATA.commits.map(c=>smallNode(c.hash,reached.has(c.hash),{ring:c.hash===start||(again&&c.hash===meet)})).join('')+
+    text(1750,506,'시작',{size:28,weight:600,anchor:'middle',fill:C.blue})+(again?rise(text(1070,506,'한 번만',{size:28,weight:700,anchor:'middle',fill:C.blue}),t,b[2]):'')+
+    text(1060,310,'찾은 조상',{size:36,weight:600,fill:C.mute})+text(1240,314,`${seen}개`,{size:64,weight:700,fill:C.blue});
+};
+
+/* 1-6: 유리 입력창에 명령을 치면 아래 목록이 걸러지거나 다시 줄을 선다 (glass-pill-dictation-typing) */
+BODY['1-6']=(t,b)=>{
+  const now=Math.max(0,turn(t,b)),{line,hits,order}=DATA.queries[now],begin=DATA.people.map(c=>c.hash),done=b[now]+.2+line.length/24,typing=typed(line,t,b[now]+.1,24);
+  const light=t<b[0]?1:1-ramp(t,b[now]+.1,line.length/24+.2,linear),slots=k=>DATA.queries[k]?.order??begin;
+  const place=(h,k)=>k<0?begin.indexOf(h):slots(k).indexOf(h),p=ramp(t,done,.8,io),entry=ramp(t,b[0]-.5,20*F);
+  const bar=rect(340,216,1240,116,{r:58,fill:C.night})+clipTo('ask',rect(340,216,1240,116,{r:58,fill:'#000'}),glow('askA',1400,300,420,C.blue,.95*light)+glow('askB',1530,270,220,C.sky,.8*light))+
+    rect(340,216,1240,116,{r:58,stroke:C.sky,sw:3,op:.5})+mono(400,289,typing,{size:44,weight:600,fill:C.snow})+(t<done?rect(404+wide(typing,44),250,4,50,{r:2,fill:C.snow}):'');
+  const rows=DATA.people.map((c,i)=>{
+    const spot=mix(place(c.hash,now-1),place(c.hash,now),p),was=DATA.queries[now-1]?.hits,wasIn=was?+was.includes(c.hash):1,isIn=hits?+hits.includes(c.hash):1;
+    const lit=mix(wasIn,isIn,p),y=370+spot*106,on=hits&&isIn&&p>.5,byName=!hits&&line.includes('author')&&p>.5,byDate=!hits&&!line.includes('author')&&p>.5;
+    return {spot,body:group(card(240,y,1440,94,{on})+mono(280,y+59,c.hash,{size:34,weight:600,fill:C.blue})+text(480,y+59,c.message,{size:34,weight:500})+
+      (byName?rect(1140,y+18,140,58,{r:12,fill:C.tint}):'')+text(1210,y+59,c.author,{size:34,weight:byName||(on&&now===1)?700:500,anchor:'middle'})+
+      (byDate?rect(1488,y+18,160,58,{r:12,fill:C.tint}):'')+mono(1568,y+59,c.time.slice(11,16),{size:34,weight:byDate?700:500,anchor:'middle'}),{op:mix(.28,1,lit)})}});
+  const count=hits&&t>done?rise(tag(1790,274,`${hits.length}개`,{fill:C.blue,ink:C.paper,size:34,h:62}),t,done):'';
+  return blur(group(bar,{cx:960,cy:274,s:mix(1.25,1,entry)}),6*(1-entry))+rows.map(r=>r.body).join('')+['시각은','시연용 값'].map((v,i)=>text(1766,830+i*38,v,{size:28,anchor:'middle',fill:C.mute})).join('')+count;
+};
+
+/* 항목 2 설계 설명 */
+
+/* 2-1: 가운데 Repository에 필드와 모듈이 한꺼번에 이어지고 관 안으로 신호가 흐른다 (integration-hub-map) */
+const FIELDS=[['commits','dict[hash, Commit]','커밋 저장'],['branches','dict[name, hash]','이름표'],['head','str','현재 브랜치 이름'],['user','str','새 커밋의 작성자'],['keyword_index, author_index','InvertedIndex','검색']];
+const MODULE_ROLE={graph:'탐색: LOG, PATH, ANCESTORS',sorting:'병합 정렬',inverted_index:'단어를 커밋으로 연결',commit:'커밋 노드와 hash'};
+const MODULES=DATA.modules.map(line=>line.match(/mini_git\.(\w+)|import (\w+)$/)).map(m=>m[1]??m[2]);
+BODY['2-1']=(t,b)=>{
+  const hub=[800,400,320,300],hot=turn(t,b),fieldY=i=>216+i*138,modY=i=>240+i*166,flow=(t*1.1)%1;
+  const pipe=(from,to,at,i,inward)=>{const p=ramp(t,at,9*F,linear);if(!p)return'';const m=(from[0]+to[0])/2,q=(flow+i*.23)%1,k=inward?q:1-q,u=1-k,
+      x=u*u*u*from[0]+3*u*u*k*m+3*u*k*k*m+k*k*k*to[0],y=u*u*u*from[1]+3*u*u*k*from[1]+3*u*k*k*to[1]+k*k*k*to[1];
+    return path(`M${from[0]} ${from[1]}C${m} ${from[1]} ${m} ${to[1]} ${to[0]} ${to[1]}`,{stroke:C.tint,sw:14,p})+path(`M${from[0]} ${from[1]}C${m} ${from[1]} ${m} ${to[1]} ${to[0]} ${to[1]}`,{stroke:C.blue,sw:4,p})+(p>=1?dot(x,y,9,C.blue):'')};
+  const refer=[2,1,0].map((k,i)=>[k,b[1]+.2+i*.9]),lit=k=>hot===1&&refer.some(([f,at])=>f===k&&t>at);
+  return FIELDS.map((_,i)=>pipe([660,fieldY(i)+62],[hub[0],470+i*40],b[0]+.6,i,true)).join('')+MODULES.map((_,i)=>pipe([hub[0]+hub[2],480+i*46],[1260,modY(i)+70],b[2]+.5,i,false)).join('')+
+    pop(rect(...hub,{r:30,fill:C.blue})+text(960,540,'Repository',{size:46,weight:700,anchor:'middle',fill:C.paper})+text(960,596,hot===3?'상태를 지키고 불러 쓴다':'상태와 조율',{size:28,anchor:'middle',fill:C.tint}),t,b[0]-.3,960,550)+
+    FIELDS.map(([name,type,role],i)=>pop(card(100,fieldY(i),560,124,{on:lit(i)||hot===0})+mono(132,fieldY(i)+52,name,{size:name.length>12?28:36,weight:700})+
+      mono(132,fieldY(i)+98,type,{size:28,fill:C.mute})+text(630,fieldY(i)+98,role,{size:28,weight:600,anchor:'end',fill:C.blue}),t,b[0]+.2,380,fieldY(i)+62)).join('')+
+    MODULES.map((name,i)=>pop(card(1260,modY(i),560,140,{on:hot===2})+mono(1296,modY(i)+60,`${name}.py`,{size:36,weight:700})+text(1296,modY(i)+110,MODULE_ROLE[name],{size:30,fill:C.mute}),t,b[2],1540,modY(i)+70)).join('');
+};
+
+/* 2-2: 조회, 만들기, 겹쳤을 때를 위에서 아래로 */
+BODY['2-2']=(t,b)=>{
+  const {source,digest:full,hash,longer,made,unique}=DATA.hash,hot=turn(t,b),y=[216,404,676],dx=26;
+  const cells=(top,size,on,color=C.blue)=>rect(150,top-42,size*dx+22,62,{r:12,fill:color,op:on})+[...full].map((c,i)=>mono(161+i*dx+(i<size?0:24),top+4,c,{size:40,weight:i<size?700:400,fill:i<size&&on>.5?C.paper:C.mute,op:i<size?1:.45})).join('');
+  const grow=ramp(t,b[2]+1.7,.5),fixed=Math.floor(clamp((t-b[1]-1)/1.2)*40),shown=[...full].map((c,i)=>i<fixed?c:'0123456789abcdef'[(i*7+Math.floor(t*24)*(i%5+3))%16]).join('');
+  return rise(card(100,y[0],1720,172,{on:hot===0})+text(140,y[0]+56,'조회',{size:34,weight:700,fill:C.blue})+mono(140,y[0]+124,`commits["${hash}"]`,{size:40,weight:600}),t,b[0]-.2)+
+      arrow([700,y[0]+108],[900,y[0]+108],{stroke:C.blue,sw:6,p:ramp(t,b[0]+1,.4),head:22})+rise(rect(930,y[0]+58,620,100,{r:18,fill:C.tint})+text(962,y[0]+122,`Commit  ${byHash[hash].message}`,{size:36,weight:600}),t,b[0]+1.3)+rise(mono(1776,y[0]+122,'O(1)',{size:46,weight:700,anchor:'end',fill:C.blue}),t,b[0]+1.7)+
+    (t<b[1]-.2?'':rise(card(100,y[1],1720,256,{on:hot===1})+text(140,y[1]+56,'만들기',{size:34,weight:700,fill:C.blue})+mono(300,y[1]+56,source,{size:36,weight:600})+text(1776,y[1]+56,'순번 | 작성자 | 메시지',{size:30,anchor:'end',fill:C.mute})+
+      text(140,y[1]+112,'SHA-1',{size:28,fill:C.mute})+(fixed<40?mono(161,y[1]+182,'',{}):'')+(fixed<40?[...shown].map((c,i)=>mono(161+i*dx,y[1]+182,c,{size:40,fill:C.ink})).join(''):cells(y[1]+178,7,ramp(t,b[1]+2.4,.4)))+
+      rise(text(1776,y[1]+182,'앞 7자리를 hash로',{size:34,weight:700,anchor:'end',fill:C.blue}),t,b[1]+2.6),t,b[1]))+
+    (t<b[2]-.2?'':rise(card(100,y[2],1720,226,{on:hot>=2})+text(140,y[2]+56,'겹치면',{size:34,weight:700,fill:C.blue})+mono(300,y[2]+56,hash,{size:36,weight:600,fill:C.red})+text(482,y[2]+56,'이미 있음 (일부러 겹치게 한 시험)',{size:30,fill:C.mute})+
+      (grow>.5?cells(y[2]+140,8,1):cells(y[2]+140,7,ramp(t,b[2]+.6,.4),C.red))+rise(text(1776,y[2]+144,`${longer.length}자리로 늘림`,{size:34,weight:700,anchor:'end',fill:C.blue}),t,b[2]+2),t,b[2]))+
+    rise(rect(1300,y[2]+18,484,64,{r:32,fill:C.blue})+text(1542,y[2]+61,`커밋 ${made}번 → hash ${unique}개`,{size:32,weight:700,anchor:'middle',fill:C.paper}),t,b[3]+.4);
+};
+
+/* 2-3: 실제 코드가 한 줄씩 실행되면서 색인이 채워진다 */
+BODY['2-3']=(t,b)=>{
+  const {message,code,words,writer,repeat}=DATA.index,at=[b[0]+.2,b[0]+1.1,b[0]+1.9,b[0]+2.6,b[1],b[1]+1.4,b[2]],hot=turn(t,at);
+  const parts=message.split(' '),fly=i=>ramp(t,b[1]+1+i*.45,.7,io),rowY=i=>470+i*82,from=i=>1180+spanOf(parts.slice(0,i).join(' ')+(i?' ':''),36);
+  const table=(x,y,w,[term,list],p,on)=>group(card(x,y,w,72,{on,r:14})+mono(x+28,y+47,term,{size:32,weight:700})+mono(x+w-28,y+47,list.join(', '),{size:32,anchor:'end',fill:C.blue,weight:600}),{op:p});
+  const gone=ramp(t,b[3]-.4,.3,linear),swap=ramp(t,b[3]-.05,.35);
+  return group(text(100,250,'repository.py',{size:30,weight:600,fill:C.mute}))+codeBar(100,276,1010,code.slice(0,4),{size:24,hot:hot<4?hot:3,step:62})+
+    text(100,602,'_index(commit)',{size:30,weight:600,fill:C.mute,op:ramp(t,b[0]+2.6,.4)})+group(codeBar(100,622,1010,code.slice(4),{size:23,hot:hot-4,step:62}),{op:ramp(t,b[0]+2.6,.4)})+
+    group(text(1150,250,'커밋 메시지',{size:30,weight:600,fill:C.mute})+card(1150,276,670,100)+text(1180,340,message,{size:36,weight:600})+
+      text(1150,446,'keyword_index',{size:30,weight:600,fill:C.mute})+words.map((row,i)=>table(1150,rowY(i),670,row,ramp(fly(i),.8,.2),t>=b[1]&&t<b[2])).join('')+
+      parts.map((w,i)=>{const p=fly(i);return p<=0||p>=1?'':text(mix(from(i),1178,p),mix(340,rowY(i)+47,p),p>.5?w.toLowerCase():w,{size:mix(36,32,p),weight:700,fill:C.blue})}).join('')+
+      text(1150,770,'author_index',{size:30,weight:600,fill:C.mute,op:ramp(t,b[2],.4)})+table(1150,794,670,writer,ramp(t,b[2]+.6,.4),t>=b[2]),{op:1-gone})+
+    (swap?group(text(1150,250,'같은 단어가 반복된 메시지',{size:30,weight:600,fill:C.mute})+card(1150,276,670,100)+text(1180,340,'fix fix bug',{size:36,weight:600})+
+      text(1150,446,'keyword_index',{size:30,weight:600,fill:C.mute})+repeat.map((row,i)=>table(1150,rowY(i),670,row,ramp(t,b[3]+.6+i*.4,.4),i===0)).join('')+
+      rise(tag(1485,690,`fix 목록에는 hash가 ${repeat[0][1].length}개`,{fill:C.blue,ink:C.paper,size:32,h:64}),t,b[3]+1.6),{op:swap}):'');
+};
+
+/* 2-4: 책상 위의 카드 세 장을 차례로 들어 올린다. 그림자는 책상에 남는다 (element-body-moves) */
+const USERS=[['ANCESTORS','parent_neighbors','시작: 기준 커밋','시작 커밋만 뺀다'],['PATH','undirected_neighbors','시작: 도착 커밋','거리표를 따라 걷는다'],['LOG','build_children','남은 부모 수를 센다','최소 힙으로 꺼낸다']];
+BODY['2-4']=(t,b)=>{
+  const cam=camera({rx:24,cx:960,cy:660,ty:680,f:2200}),hot=turn(t,b);
+  const lift=i=>{const u=t-b[i+1],end=i<2?b[i+2]-.35-b[i+1]:99;return u<=0?0:u<end?settle(clamp(u/.7)):1-cubicIn(clamp((u-end)/.3))};
+  const cards=USERS.map(([name,func,start,after],i)=>{const h=lift(i),x=130+i*570,y=470,w=520,z=110*h,on=h>.3;
+    const line=(dy,value,o)=>o.mono?layMono(cam,x+36,y+dy,z,value,o,4):lay(cam,x+36,y+dy,z,text(0,0,value,o));
+    return {h,body:groundShadow(cam,[x,y,w,370],h)+layRect(cam,x,y,w,370,z,{r:22,fill:on?C.blue:C.paper,stroke:C.blue,sw:4})+line(76,name,{size:50,weight:700,fill:on?C.paper:C.ink})+
+      line(142,i<2?'이웃 함수':'함께 쓰는 함수',{size:28,fill:on?C.tint:C.mute})+line(194,func,{mono:true,size:36,weight:600,fill:on?C.paper:C.blue})+line(272,start,{size:32,fill:on?C.paper:C.ink})+line(324,after,{size:32,fill:on?C.paper:C.ink})}});
+  const top=hot===3;
+  return layRect(cam,60,430,1800,450,0,{r:30,fill:C.tint})+[...cards].sort((a,z)=>a.h-z.h).map(c=>c.body).join('')+
+    rise(rect(420,222,1080,120,{r:24,fill:C.ink,op:top?.45:1})+mono(960,298,'bfs_distances(sources, neighbors)',{size:42,weight:700,anchor:'middle',fill:C.paper}),t,b[0]-.2)+
+    range(2).map(i=>{const p=ramp(t,b[0]+1.2+i*.3,.5),to=[400,960][i];return path(`M${to===960?960:680} 342V${to===960?430:386}${to===960?'':`H${to}V430`}`,{stroke:C.blue,sw:6,p,op:1-ramp(t,b[3],.4)})}).join('')+
+    (top?rise(tag(1555,390,'topological_order에서 사용',{size:28}),t,b[3]+.3):'');
+};
+
+/* 2-5: 비스듬히 누운 소스 위로 글이 내려앉고, 화면이 바로 서면 기준을 하나씩 짚는다 (graze-face-tour) */
+BODY['2-5']=(t,b)=>{
+  const flat=ramp(t,b[0]-.5,2.2,io),cam=camera({rx:mix(34,0,flat),rz:mix(-5,0,flat),cx:960,cy:560,tx:960,ty:560,s:mix(.9,1,flat),f:1700}),hot=turn(t,b);
+  const rows=[...DATA.doc.map((v,i)=>[v,318+i*96]),[DATA.comment[0],796]],why=[['무엇을',0],['복잡도',1],['왜',3],['의도',4]];
+  const lines=rows.map(([value,y],i)=>{const h=1-fall(clamp((t-(b[0]-.4+i*.22))/.5)),size=i===4?28:32,o={size,weight:500,fill:C.ink},z=44*h;
+    return (h>.01?group(blur(layMono(cam,170+z*.3,y+z*.5,0,value,{...o,fill:C.deep},5),3+12*h),{op:.12+.2*(1-h)}):'')+group(layMono(cam,170,y,z,value,o,5),{op:clamp((1-h)*3)})}).join('');
+  const marks=flat<1?'':why.map(([label,row],k)=>{const p=ramp(t,b[k]+(k?0:.6),.4);if(!p)return'';const now=hot===k,last=k===1?2:row,y=rows[row][1];
+    return rect(140,y-52,1480,rows[last][1]-y+76,{r:14,fill:C.tint,op:now?p:.35})+tag(1712,(y+rows[last][1])/2-12,label,{fill:now?C.blue:C.tint,ink:now?C.paper:C.ink,size:32,h:60})}).join('');
+  return layRect(cam,90,210,1740,440,0,{r:26,fill:C.zone,stroke:C.line,sw:3})+layRect(cam,90,690,1740,190,0,{r:26,fill:C.zone,stroke:C.line,sw:3})+marks+lines+
+    group(mono(170,248,'merge_sort()의 docstring',{size:26,fill:C.mute})+mono(170,732,'quick_sort()의 주석',{size:26,fill:C.mute}),{op:ramp(flat,.9,.1)});
+};
+
+/* 항목 3 원리 설명 */
+
+/* 3-1: 왼쪽은 merge가 있는 이력, 오른쪽은 일부러 만든 사이클 */
+BODY['3-1']=(t,b)=>{
+  const dag=[[210,560],[470,400],[470,720],[740,560]],pairs=[[1,0],[2,0],[3,1],[3,2]],names=['05123e5','806ef5d','56701b8','6b5b581'],mid=[1400,540],R=190,hot=turn(t,b);
+  const link=(a,z,o)=>{const d=Math.atan2(z[1]-a[1],z[0]-a[0]);return arrow([a[0]+Math.cos(d)*96,a[1]+Math.sin(d)*40],[z[0]-Math.cos(d)*104,z[1]-Math.sin(d)*44],o)};
+  const ring=i=>[mid[0]+R*Math.cos(-Math.PI/2+i*2*Math.PI/3),mid[1]+R*Math.sin(-Math.PI/2+i*2*Math.PI/3)],turns=Math.max(0,t-b[1]-1)*1.6,stop=b[2]+.6,run=Math.min(turns,(stop-b[1]-1)*1.6);
+  const visits=Math.floor(run)+1,angle=-Math.PI/2+run*2*Math.PI/3,seen=ramp(t,b[1]-.2,.5);
+  const arcs=range(3).map(i=>{const from=-Math.PI/2+i*2*Math.PI/3+.36,to=from+2*Math.PI/3-.72,p=ramp(t,b[1]+.3+i*.2,.4),e=mix(from,to,p),x=mid[0]+R*Math.cos(e),y=mid[1]+R*Math.sin(e);
+    return p?`<path d="M${n(mid[0]+R*Math.cos(from))} ${n(mid[1]+R*Math.sin(from))}A${R} ${R} 0 0 1 ${n(x)} ${n(y)}" fill="none" stroke="${C.red}" stroke-width="6"/>`+(p>=1?arrow([x+Math.sin(e)*20,y-Math.cos(e)*20],[x-Math.sin(e)*8,y+Math.cos(e)*8],{stroke:C.red,sw:6,head:24}):''):''}).join('');
+  return card(100,212,800,690,{on:hot===0||hot===3})+text(140,276,'커밋 그래프 (DAG)',{size:38,weight:700,fill:C.blue})+
+    pairs.map(([a,z],i)=>link(dag[a],dag[z],{stroke:C.blue,sw:5,p:ramp(t,b[0]+.6+i*.2,.4),head:22})).join('')+dag.map((p,i)=>pop(hashPill(...p,names[i],{on:i===3&&hot===0}),t,b[0]+i*.12,...p)).join('')+
+    rise(text(740,634,'부모 2개',{size:32,weight:600,anchor:'middle',fill:C.blue}),t,b[0]+1.4)+rise(text(210,634,'시작점',{size:32,weight:600,anchor:'middle',fill:C.blue}),t,b[0]+1.6)+
+    (t<b[3]?'':rise(rect(140,800,720,76,{r:16,fill:C.ink})+mono(500,850,'@dataclass(frozen=True)',{size:34,weight:600,anchor:'middle',fill:C.paper}),t,b[3]+.3))+
+    group(card(940,212,880,690,{bad:hot===1||hot===2})+text(980,276,'사이클이 있다면 (일부러 만든 예)',{size:38,weight:700,fill:C.red})+arcs+
+      ['A','B','C'].map((name,i)=>{const [x,y]=ring(i);return dot(x,y,50,C.red)+dot(x,y,45,C.paper)+mono(x,y+15,name,{size:44,weight:700,anchor:'middle'})}).join('')+
+      (turns>0?dot(mid[0]+R*Math.cos(angle),mid[1]+R*Math.sin(angle),16,C.red)+text(1400,532,`${visits}번째`,{size:46,weight:700,anchor:'middle',fill:C.red})+text(1400,580,'방문',{size:32,anchor:'middle',fill:C.mute}):'')+
+      (t<b[2]?'':rise(rect(970,800,820,76,{r:16,fill:C.redT})+mono(1380,848,DATA.cycle,{size:25,weight:600,anchor:'middle',fill:C.red}),t,b[2]+.6)),{op:seen});
+};
+
+/* 3-2: 줄은 커밋, 칸은 한 번 꺼낼 때마다의 남은 부모 수 */
+const kahnAt=(b,i)=>i<1?b[1]+.4:i<2?b[2]+1.9:b[2]+2.6+(i-2)*.7;
+BODY['3-2']=(t,b)=>{
+  const rows=DATA.commits,x=i=>770+i*146,y=i=>330+i*88,done=DATA.kahn.filter((_,i)=>t>=kahnAt(b,i)).length;
+  const head=text(140,262,'커밋',{size:30,weight:600,fill:C.mute})+DATA.kahn.map((_,i)=>rise(text(x(i),262,i?`${i+1}번째`:'처음',{size:30,weight:600,anchor:'middle',fill:C.mute}),t,i?kahnAt(b,i)-.4:b[0])).join('');
+  const list=rows.map((c,r)=>rise(rect(100,y(r)-42,1720,80,{r:14,fill:r%2?C.paper:C.zone})+mono(140,y(r)+11,c.hash,{size:34,weight:600})+text(316,y(r)+11,messageLines(c.message)[0],{size:30,fill:C.mute}),t,b[0]+r*.06)).join('');
+  const cells=DATA.kahn.map((step,i)=>{const from=i?kahnAt(b,i-1)+.35:b[0]+.6;
+    return rows.map((c,r)=>{if(!(c.hash in step.left)||t<from)return'';const left=step.left[c.hash],picked=step.picked===c.hash&&t>=kahnAt(b,i),drop=i&&DATA.kahn[i-1].left[c.hash]!==left;
+      return pop(rect(x(i)-52,y(r)-34,104,64,{r:14,fill:picked?C.blue:left===0?C.tint:'none',stroke:left===0?C.blue:'none',sw:3})+mono(x(i),y(r)+13,left,{size:38,weight:left===0||drop?700:500,anchor:'middle',fill:picked?C.paper:drop?C.blue:C.ink}),t,from+r*.03,x(i),y(r))}).join('')}).join('');
+  const tie=within(t,b[2],kahnAt(b,1)-.1,.25),out=ramp(t,b[1]+.4,.4);
+  return head+list+cells+(tie?group(tag(x(1)+232,y(2)+0,'0이 둘: 먼저 만든 쪽',{fill:C.amberT,ink:C.amber,size:28}),{op:tie}):'')+
+    group(text(140,892,'꺼낸 순서',{size:32,weight:700,fill:C.blue}),{op:out})+DATA.kahn.slice(0,done).map((s,i)=>pop(hashPill(410+i*206,882,s.picked,{on:true}),t,kahnAt(b,i)+.1,410+i*206,882)).join('')+
+    (t<b[3]?'':rise(mono(1812,892,'O((V+E)logV)',{size:26,weight:700,anchor:'end',fill:C.blue}),t,b[3]+.4));
+};
+
+/* 3-3: 왼쪽은 도착점에서 퍼지는 거리, 오른쪽은 방향이 있을 때와 없을 때 */
+BODY['3-3']=(t,b)=>{
+  const spots={'05123e5':[230,560],'806ef5d':[400,370],'da1122f':[620,370],'a2b633d':[510,750],'bcb3434':[760,560],'6c57917':[900,760]},far=Math.max(...Object.values(DATA.dist)),hot=turn(t,b);
+  const waveAt=d=>b[0]+.6+d*1.1,lit=h=>ramp(t,waveAt(DATA.dist[h]),.4),lines=DATA.commits.flatMap(c=>c.parents.map(p=>[c.hash,p]));
+  const goal=spots[DATA.goal],ripple=range(far+1).map(d=>{const u=(t-waveAt(d))/1;return u<=0||u>=1?'':`<circle cx="${goal[0]}" cy="${goal[1]}" r="${n(60+300*d*.5+150*u)}" fill="none" stroke="${C.blue}" stroke-width="6" opacity="${n(.35*(1-u))}"/>`}).join('');
+  const left=card(100,212,920,690,{on:hot<2})+clipTo('sea',rect(103,215,914,684,{r:18,fill:'#000'}),ripple)+
+    lines.map(([a,z])=>path(`M${spots[a]}L${spots[z]}`,{stroke:Math.min(lit(a),lit(z))>.5?C.blue:C.line,sw:6})).join('')+
+    Object.entries(spots).map(([h,p])=>rect(p[0]-HASH_W/2,p[1]-31,HASH_W,62,{r:31,fill:C.paper})+hashPill(...p,h,{on:h===DATA.goal})+(lit(h)?pop(dot(p[0]+74,p[1]-36,27,C.amber)+mono(p[0]+74,p[1]-25,DATA.dist[h],{size:32,weight:700,anchor:'middle',fill:C.paper}),t,waveAt(DATA.dist[h]),p[0]+74,p[1]-36):'')).join('')+
+    text(510,836,'도착',{size:32,weight:600,anchor:'middle',fill:C.blue})+text(140,270,'도착 커밋에서 잰 거리',{size:34,weight:700,fill:C.blue});
+  const {both}=DATA.pairs[1],px=[1190,1440,1690],panel=(top,title,at,free)=>{if(t<at-.2)return'';const link=(i,dir)=>{const from=px[i]+(dir>0?92:-92),to=px[i+dir]+(dir>0?-92:92),p=ramp(t,at+.6,.4);return free?path(`M${from} ${top+170}H${to}`,{stroke:C.blue,sw:7,p}):arrow([from,top+170],[to,top+170],{stroke:C.mute,sw:6,p,head:22})};
+    return rise(card(1060,top,760,335,{on:free&&hot===3,bad:!free&&hot===2})+text(1100,top+62,title,{size:34,weight:700,fill:free?C.blue:C.red})+both.map((h,i)=>hashPill(px[i],top+170,h,{on:free&&t>at+1})).join('')+
+      (free?link(0,1)+link(1,1):link(0,1)+link(2,-1))+rise(text(1440,top+280,free?`${both.length-1}칸`:'No path',{size:48,weight:700,anchor:'middle',fill:free?C.blue:C.red}),t,at+1.4),t,at)};
+  return left+panel(212,'부모 방향으로만',b[2],false)+panel(567,'무방향',b[3],true);
+};
+
+/* 3-4: 표, 비교 코드, 실측 막대 */
+const SORTS=[['merge','병합 (사용)','n log n','n log n','안정'],['quick','퀵 (비교용)','n log n','n²','안정 (제자리는 불안정)'],['insertion','삽입 (비교용)','n²','n²','안정']];
+BODY['3-4']=(t,b)=>{
+  const cols=[640,880,1150],hot=turn(t,b),y=i=>280+i*112,time=Object.fromEntries(DATA.bench.filter(r=>r[0]==='sorted').map(r=>[r[2],r[3]])),top=Math.max(...Object.values(time)),bar=ramp(t,b[3]+.4,1.6,io);
+  return ['평균','최악','안정성'].map((v,i)=>text(cols[i],252,v,{size:32,weight:600,anchor:'middle',fill:C.mute})).join('')+(t<b[3]?'':rise(text(1340,252,'정렬된 3000개 실측 (ms)',{size:32,weight:600,fill:C.mute}),t,b[3]))+
+    SORTS.map(([key,name,avg,worst,stable],i)=>{const from=i?b[0]+.6+i*.3:b[0]-.2,slow=key==='quick'&&hot>=2;
+      return rise(card(100,y(i),1720,100,{on:i===0&&hot<2,bad:slow&&hot===2})+text(140,y(i)+63,name,{size:36,weight:700,fill:i?C.ink:C.blue})+mono(cols[0],y(i)+63,avg,{size:36,anchor:'middle'})+
+        mono(cols[1],y(i)+63,worst,{size:36,weight:slow?700:500,anchor:'middle',fill:slow?C.red:C.ink})+text(cols[2],y(i)+63,stable,{size:stable.length>2?30:32,anchor:'middle'})+
+        (bar?rect(1340,y(i)+28,Math.max(6,260*bar*time[key]/top),44,{r:8,fill:slow?C.red:C.blue})+mono(1784,y(i)+63,(time[key]*bar).toFixed(2),{size:34,weight:700,anchor:'end'}):''),t,from)}).join('')+
+    (t<b[1]?'':rise(codeBar(100,650,1010,DATA.stable,{size:34,step:70}),t,b[1])+rise(text(100,816,'키가 같으면 왼쪽 먼저 (설명용 예시)',{size:32,weight:600,fill:C.mute}),t,b[1]+.4)+
+      [['왼쪽','Alice','1번째'],['오른쪽','Alice','3번째']].map(([side,who,nth],i)=>{const x=660+i*330,go=ramp(t,b[1]+1.4+i*.7,.6,io),tx=mix(x,1200+i*320,go),ty=mix(780,690,go);
+        return rise(rect(tx,ty,290,110,{r:18,fill:i?C.paper:C.blue,stroke:C.blue,sw:4})+text(tx+28,ty+46,`${who}  ${side}`,{size:32,weight:700,fill:i?C.ink:C.paper})+text(tx+28,ty+90,nth,{size:30,fill:i?C.mute:C.tint}),t,b[1]+.5+i*.15)}).join('')+rise(text(1200,860,'합친 뒤에도 1번째가 앞',{size:34,weight:700,fill:C.blue}),t,b[1]+2.8));
+};
+
+/* 3-5: 200개를 모두 훑는 검색과 한 번에 짚는 검색 */
+BODY['3-5']=(t,b)=>{
+  const {total,places,found}=DATA.scan,sweep=ramp(t,b[0]+.2,3.4,linear)*total,hot=turn(t,b),jump=b[1]+.5;
+  const grid=range(total).map(i=>{const x=152+(i%20)*40,y=400+Math.floor(i/20)*42,seen=i<sweep,hit=places.includes(i);return rect(x-15,y-15,30,30,{r:7,fill:hit&&seen?C.blue:seen?C.fog:C.zone,stroke:C.line,sw:1.5})}).join('');
+  const right=t<b[1]-.2?'':rise(card(1010,212,810,430,{on:hot===1})+text(1050,276,'역색인',{size:38,weight:700,fill:C.blue})+text(1780,276,'O(1 + k)',{size:38,weight:700,anchor:'end',fill:C.blue})+
+    rect(1050,330,200,72,{r:14,fill:C.ink})+mono(1150,378,'login',{size:36,weight:700,anchor:'middle',fill:C.paper})+arrow([1262,366],[1370,366],{stroke:C.blue,sw:6,p:ramp(t,jump,.3),head:22})+
+    found.map((h,i)=>pop(hashPill(1480,366+i*76,h,{on:true}),t,jump+.3+i*.1,1480,366+i*76)).join('')+rise(text(1050,566,'꺼낸 결과',{size:32,fill:C.mute})+text(1220,570,`${found.length}개`,{size:60,weight:700,fill:C.blue}),t,jump+.7),t,b[1]-.2);
+  const cost=t<b[2]?'':rise(card(1010,666,810,236,{on:hot>=2})+text(1050,726,'커밋할 때 미리',{size:34,weight:700,fill:C.blue})+text(1050,776,'메시지 단어마다 색인에 추가',{size:32}),t,b[2])+(t<b[3]?'':rise(path('M1050 806H1780',{stroke:C.line,sw:3})+text(1050,860,'대가: 색인 메모리와 갱신 비용',{size:32,weight:600,fill:C.amber}),t,b[3]));
+  return card(100,212,870,690,{on:hot===0})+text(140,276,'순회 검색 (비교용 가정)',{size:38,weight:700})+text(930,276,'O(N × L)',{size:38,weight:700,anchor:'end'})+text(140,334,'확인한 커밋',{size:32,fill:C.mute})+text(330,338,`${Math.floor(sweep)}개`,{size:52,weight:700,fill:sweep>=total?C.red:C.ink})+
+    grid+text(140,866,'N은 커밋 수, L은 메시지 길이, k는 결과 수',{size:28,fill:C.mute})+right+cost;
+};
+
+/* 항목 4 확장과 변형 */
+
+/* 4-1: 100개와 1000개에서 센 일의 양, 그리고 개선 방향 */
+BODY['4-1']=(t,b)=>{
+  const [small,large]=DATA.growth,hot=turn(t,b),y=i=>296+i*206,wideBar=ramp(t,b[0]+1.2,1.4,io);
+  const rows=[['PATH','방문한 커밋','path',['자식 목록을 커밋할 때 갱신','양쪽 끝에서 함께 탐색'],b[1]],['작성자순 LOG','정렬 비교 횟수','sort',['기본 LOG는 생성 순서를 사용','정렬 결과를 다음 커밋까지 보관'],b[2]],['SEARCH','흔한 단어의 결과','search',['짧은 목록부터 교집합'],b[3]]];
+  return text(140,262,'명령',{size:30,weight:600,fill:C.mute})+text(470,262,'커밋 100개 → 1000개에서 센 값',{size:30,weight:600,fill:C.mute})+(t<b[1]?'':rise(text(1240,262,'개선 방향',{size:30,weight:600,fill:C.mute}),t,b[1]))+
+    rows.map(([name,unit,key,fix,at],i)=>{const a=small[key],z=large[key],times=z/a,on=hot===i+1||(hot===0&&i===0);
+      return rise(card(100,y(i)-16,1080,190,{on,bad:hot===0&&i===0})+text(140,y(i)+72,name,{size:42,weight:700})+text(140,y(i)+122,unit,{size:30,fill:C.mute})+
+        [[a,'100개'],[z,'1000개']].map(([v,label],k)=>text(470,y(i)+58+k*68,label,{size:28,fill:C.mute})+rect(590,y(i)+30+k*68,Math.max(8,(k?260*(times>1?1:.03):260/Math.max(times,1)*(times>1?1:.03))*(k?wideBar:1)),36,{r:8,fill:k&&times>1?C.red:C.blue})+
+          mono(1000,y(i)+60+k*68,v,{size:34,weight:700,anchor:'end'})).join('')+rise(text(1158,y(i)+92,times>1.5?`${times<11?Math.round(times):times.toFixed(1)}배`:'그대로',{size:times>1.5?38:28,weight:700,anchor:'end',fill:times>1.5?C.red:C.blue}),t,b[0]+2.6),t,b[0]-.2+i*.15)+
+        (t<at?'':rise(card(1210,y(i)-16,610,190,{on:hot===i+1,fill:C.zone})+fix.map((v,k)=>dot(1252,y(i)+(fix.length>1?52:80)+k*62,8,C.blue)+text(1276,y(i)+(fix.length>1?63:91)+k*62,v,{size:32,weight:600})).join(''),t,at))}).join('');
+};
+
+/* 4-2: 같은 두 커밋을 두 규칙으로 찾은 결과 */
+BODY['4-2']=(t,b)=>{
+  const y=i=>300+i*136,at=[b[0],b[1],b[1]+1.2],hot=turn(t,b),short=list=>list?list.map((h,i)=>[h,i]):null;
+  const route=(x,yy,list,from)=>list?short(list).map(([h,i])=>pop(hashPill(x+i*208,yy,h,{on:true,w:168}),t,from+i*.15,x+i*208,yy)+(i?path(`M${x+(i-1)*208+86} ${yy}H${x+i*208-86}`,{stroke:C.blue,sw:7,p:ramp(t,from+i*.15,.2)}):'')).join(''):rise(text(x+208,yy+16,'No path',{size:44,weight:700,anchor:'middle',fill:C.red}),t,from);
+  return text(140,262,'도착 커밋',{size:30,weight:600,fill:C.mute})+text(700,262,'지금: 무방향',{size:32,weight:700,anchor:'middle',fill:C.blue})+text(1420,262,'부모 방향만',{size:32,weight:700,anchor:'middle',fill:C.blue})+
+    DATA.pairs.map(({kind,both,parents},i)=>t<at[i]-.3?'':rise(card(100,y(i)-14,1720,122,{on:i?hot===1:hot===0})+text(140,y(i)+60,kind,{size:36,weight:700})+route(492,y(i)+47,both,at[i]+.3)+path(`M1086 ${y(i)+8}V${y(i)+86}`,{stroke:C.line,sw:3})+route(1212,y(i)+47,parents,at[i]+.8),t,at[i]-.2)).join('')+
+    (t<b[2]?'':rise(codeBar(100,722,1720,DATA.directed,{size:32,step:62,hot:t<b[2]+2.6?0:t<b[3]?1:-1}),t,b[2]))+(t<b[3]?'':rise(tag(1520,908,'test_directed_variant_only_follows_parents',{fill:C.blue,ink:C.paper,size:24,h:48}),t,b[3]+.4));
+};
+
+/* 4-3: 같은 커밋 네 개가 기준에 따라 다시 줄을 선다 */
+BODY['4-3']=(t,b)=>{
+  const {commits,plain,log,priority}=DATA.mixed,hot=turn(t,b),of=Object.fromEntries(commits.map(c=>[c.hash,c])),xs=[100,690,1280],y=i=>330+i*118;
+  const lists=[['지금 LOG',log,b[0]-.3],['작성자순 정렬',plain,b[0]+.6],['위상 정렬 + 작성자 우선',priority,b[1]+.6]];
+  const broken=list=>list.filter((h,i)=>of[h].parents.some(p=>list.indexOf(p)>i));
+  return lists.map(([name,list,at],k)=>{if(t<at)return'';const bad=broken(list),src=k===2?lists[0][1]:lists[Math.max(0,k-1)][1];
+    return rise(rect(xs[k],220,540,590,{r:24,fill:k===2?C.tint:C.zone})+text(xs[k]+30,284,name,{size:36,weight:700,fill:k===1?C.red:C.blue}),t,at)+
+      list.map((h,i)=>{const p=k?ramp(t,at+.2+i*.12,.7,io):1,x=mix(xs[k===2?0:Math.max(0,k-1)],xs[k],p)+24,yy=mix(y(src.indexOf(h)),y(i),p),wrong=bad.includes(h)?ramp(t,b[0]+2,.4):0,c=of[h];
+        return group(card(x,yy-10,492,104,{bad:wrong>.5})+text(x+28,yy+54,c.author,{size:36,weight:700})+text(x+150,yy+38,c.message,{size:30})+mono(x+150,yy+76,c.parents.length?`${h} <- ${c.parents[0]}`:h,{size:24,fill:wrong>.5?C.red:C.mute}),{op:k?ramp(p,0,.2):ramp(t,at+i*.08,.4)})}).join('')+
+      (bad.length?group(rise(tag(xs[k]+270,848,`${of[bad[0]].message}가 부모보다 먼저`,{fill:C.redT,ink:C.red,size:28}),t,b[0]+2.2),{op:1-ramp(t,b[3]-.3,.3)}):k===2?rise(tag(xs[k]+270,848,'부모가 먼저, 그 안에서 작성자순',{fill:C.blue,ink:C.paper,size:28}),t,b[2]):'')}).join('')+
+    (t<b[3]?'':rise(rect(100,820,1130,76,{r:18,fill:C.ink})+mono(130,869,'topological_order(commits, priority=…)',{size:32,weight:600,fill:C.paper})+text(1200,868,'기준만 교체',{size:28,anchor:'end',fill:C.tint}),t,b[3]));
+};
+
+/* 4-4: 왼쪽 근거 카드가 한 칸씩 넘어가고 오른쪽 큰 낱말이 교대한다 (word-relay-filmstrip) */
+const RELAY=[
+  {word:'테스트',note:'기대값을 그대로 적는다',rows:[['순번 (설명용 예시)',['assertEqual(hash,',`            "${DATA.hash.hash}")`]],['난수',['출력에서 hash를 읽어','다음 명령에 넣어야 한다']]]},
+  {word:'재현성',note:'몇 번을 실행해도 같다',rows:[['순번 (이 구현)',[`1회  ${DATA.hash.hash}`,`2회  ${DATA.hash.hash}`]],['난수 (설명용 예시)',['1회  3f9a1c7','2회  b07e42d']]]},
+  {word:'디버깅',note:'같은 상황을 다시 만든다',rows:[['순번 (이 구현)',['신고받은 hash로','같은 커밋을 찾는다']],['난수',['실행마다 hash가 달라','로그를 맞춰 보기 어렵다']]]},
+  {word:'바꾼다면',note:'make_hash를 갈아 끼운다',rows:[['시드 고정',['같은 난수 순서를','다시 만든다']],['가짜 생성기 주입',['테스트가 정한 hash를','차례로 돌려준다']]]}];
+BODY['4-4']=(t,b)=>{
+  const STEP=18*F,H=560,GAP_Y=90,swift=x=>x<.5?8*x**4:1-Math.pow(-2*x+2,4)/2,pos=sum(b.slice(1).map(at=>swift(clamp((t-at+.1)/STEP)))),speed=Math.abs(sum(b.slice(1).map(at=>swift(clamp((t-at+.1+F)/STEP))))-pos)*24;
+  const film=RELAY.map(({rows},i)=>{const d=Math.abs(i-pos);if(d>1.4)return'';const y=275+(i-pos)*(H+GAP_Y),dark=i%2,ink=dark?C.paper:C.ink;
+    return blur(group(rect(100,y,960,H,{r:28,fill:dark?C.ink:C.zone,stroke:dark?C.ink:C.line,sw:3})+rows.map(([name,lines],k)=>{const yy=y+34+k*254;
+      return rect(136,yy,888,238,{r:20,fill:dark?C.panel:C.paper,stroke:dark?C.nline:C.line,sw:3})+text(172,yy+58,name,{size:32,weight:700,fill:dark?C.sky:k&&i<3?C.mute:C.blue})+lines.map((v,m)=>mono(172,yy+122+m*62,v,{size:38,weight:600,fill:ink})).join('')}).join(''),{cx:580,cy:y+H/2,s:1-.06*Math.min(1,d),op:1-.6*Math.min(1,d)}),0,Math.min(8,3*Math.min(1,d)+speed))}).join('');
+  const now=Math.max(0,turn(t,b)),old=now&&t<b[now]+8*F?RELAY[now-1]:null,leave=old?cubicIn(clamp((t-b[now])/(8*F))):0,enter=b[now]+(now?7*F:0);
+  const word=[...RELAY[now].word].map((c,i,all)=>c===' '?'':text(1190+spanOf(all.slice(0,i).join(''),124),555+150*(1-ramp(t,enter+i*1.6*F,.4)),c,{size:124,weight:700,fill:C.blue})).join('');
+  return clipTo('strip',rect(90,205,980,710,{r:0,fill:'#000'}),film)+path('M1060 555H1160',{stroke:C.blue,sw:5,p:ramp(t,b[now]+10*F,16*F)})+
+    mono(1190,390,`0${now+1} / 0${RELAY.length}`,{size:34,weight:600,fill:C.mute})+clipTo('word',rect(1180,430,660,160,{r:0,fill:'#000'}),(old?text(1190,555-160*leave,old.word,{size:124,weight:700,fill:C.fog}):'')+(t>=enter?word:''))+
+    rise(text(1194,660,RELAY[now].note,{size:38,weight:500,fill:C.ink}),t,enter+.2,14);
+};
+
+/* 장면 순서, 효과음 시각표, 녹화용 창구. render_film.py가 window.film을 읽는다. */
+const SCENES=DATA.scenes,TOTAL=SCENES.at(-1).start+SCENES.at(-1).dur,SLIDE=.5;
+const DRAW={intro:sceneIntro,outro:sceneOutro},drawScene=(scene,t)=>(DRAW[scene.id]??sceneItem)(scene,t);
+function frame(T){
+  const time=Math.max(0,Math.min(TOTAL-.001,T)),i=SCENES.findLastIndex(s=>time>=s.start),scene=SCENES[i],t=time-scene.start,p=i?ramp(t,0,SLIDE,io):1;
+  return p<1?drawScene(SCENES[i-1],SCENES[i-1].dur-.001)+group(drawScene(scene,t),{y:1080*(1-p)}):drawScene(scene,t);
+}
+/* [답변 차례, 답변 시작부터의 시각, 소리, 값]. 장면 코드의 시각과 맞춘다 */
+const HITS={
+  '1-1':[[0,.8,'lock'],[1,.8,'lock'],[2,.8,'lock']],
+  '1-2':[[0,.1,'pop',0],[0,1.7,'pop',1],[1,.45,'whoosh',.5],[2,.45,'chime',1],[3,.1,'tick',3]],
+  '1-3':[...range(6).map(i=>[0,i*.22,'tick',i]),...range(6).map(i=>[1,i*.3+.5,'pop',i]),[2,.2,'chime',2]],
+  '1-4':[[0,.5,'pop',0],[0,.75,'pop',1],[0,1,'pop',2],[0,1.5,'chime',1],[1,.5,'pop',0],[1,1.9,'chime',2],[2,.5,'pop',1],[2,1.3,'error']],
+  '1-5':[...range(2).map(i=>[0,1+i*1.1+LANDING,'tap']),...range(3).map(i=>[1,-.2+i*.75+LANDING,'tap']),[2,.2,'chime',2]],
+  '1-6':DATA.queries.flatMap(({line,hits},k)=>[...range(Math.floor(line.length/2)).map(i=>[k,.1+i/12,'key',i]),[k,.3+line.length/24,hits?'chime':'whoosh',hits?k:.7]]),
+  '2-1':[[0,.2,'pop',2],[0,.6,'whoosh',.5],[1,.2,'tick',0],[1,1.1,'tick',2],[1,2,'tick',4],[2,0,'pop',3],[2,.5,'whoosh',.5],[3,.1,'chime',1]],
+  '2-2':[[0,1.3,'chime',1],[1,1,'shimmer',1.2],[1,2.5,'lock'],[2,.6,'error'],[2,1.8,'lock'],[3,.5,'chime',2]],
+  '2-3':[...[.2,1.1,1.9,2.6].map((at,i)=>[0,at,'tick',i]),...range(3).map(i=>[1,1.6+i*.45,'pop',i]),[2,.7,'pop',3],[3,.7,'pop',1],[3,1.7,'lock']],
+  '2-4':[[0,0,'pop',1],[0,1.2,'tick',2],...[1,2,3].map(i=>[i,0,'whoosh',.4]),[2,-.05,'tap'],[3,-.05,'tap']],
+  '2-5':[...range(5).map(i=>[0,.1+i*.22,'tap']),[1,.1,'tick',1],[2,.1,'tick',2],[3,.1,'tick',4]],
+  '3-1':[[0,.4,'pop',1],[0,1.4,'chime',1],[1,1,'whoosh',.6],...range(4).map(i=>[1,1.6+i*.625,'tick',i]),[2,.7,'error'],[3,.4,'lock']],
+  '3-2':[[0,.6,'pop',1],[1,.5,'lock'],[1,.8,'tick',2],[2,.1,'tick',4],[2,2,'lock'],...range(4).map(i=>[2,2.7+i*.7,'pop',i+1]),[3,.5,'chime',2]],
+  '3-3':[...range(3).map(d=>[0,.6+d*1.1,'tick',d]),[1,.2,'chime',0],[2,.6,'whoosh',.4],[2,1.4,'error'],[3,.7,'whoosh',.4],[3,1.4,'chime',2]],
+  '3-4':[[0,.1,'pop',1],[0,.9,'tick',1],[0,1.2,'tick',2],[1,1.9,'lock'],[1,2.6,'lock'],[2,.1,'error'],[3,.4,'whoosh',1.4],[3,2,'lock']],
+  '3-5':[...range(12).map(i=>[0,.3+i*.28,'tick',i%5]),[1,.5,'whoosh',.3],[1,.9,'chime',2],[2,.1,'pop',1],[3,.1,'tick',0]],
+  '4-1':[[0,1.2,'whoosh',1.4],[0,2.7,'error'],[1,.1,'pop',1],[2,.1,'pop',2],[3,.1,'pop',3]],
+  '4-2':[[0,.4,'pop',1],[0,.9,'chime',1],[1,.8,'error'],[1,2,'error'],[2,.1,'tick',1],[2,2.6,'tick',3],[3,.5,'chime',2]],
+  '4-3':[[0,.8,'whoosh',.7],[0,2.1,'error'],[1,.8,'whoosh',.7],[2,.1,'chime',2],[3,.1,'lock']],
+  '4-4':[[0,.1,'pop',0],...[1,2,3].flatMap(i=>[[i,-.1,'whoosh',.5],[i,.5,'lock']])],
+};
+function soundCues(){
+  const typing=(from,count,step)=>range(count).map(i=>[from+i*step,'key',i]),intro=[...typing(TYPE.start,FIRST.length,4*F),...typing(TYPE.wipe,FIRST.length,3*F),...typing(TYPE.again,SECOND.length,3*F),...GROUP_IDS.map((_,g)=>[TYPE.end+.1+g*.15,'pop',g])];
+  const outro=SCENES.at(-1),last=[...PROOF_AT.map(at=>[at,'whoosh',.5]),[PROOF_AT.at(-1)+PROOF_LEN,'chime',0],...range(3).map(i=>[outro.lines[1][0]+.2+i*.2,'pop',i+1])].map(([at,...rest])=>[outro.start+at,...rest]);
+  return [...intro,...QUESTIONS.flatMap(s=>[[s.start,'whoosh',.6],[s.start+.3,'pop',+s.id[0]],[s.start+s.q-SWAP,'whoosh',.6],
+    ...HITS[s.id].map(([line,at,kind,value=0])=>[s.start+s.lines[line][0]+at,kind,value])]),[outro.start,'whoosh',.6],...last].sort((a,z)=>a[0]-z[0]);
+}
+const film=document.getElementById('film'),show=T=>{film.innerHTML=frame(T)};
+window.film={show,TOTAL,scenes:SCENES.map(({id,start,dur})=>({name:id,start,dur})),cues:soundCues};
+show(+new URLSearchParams(location.search).get('t')||0);
+
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Mini Git 평가 답변 영상</title>
+<meta name="description" content="B5-2 Mini Git 평가 질문 20개에 코드와 실행 결과로 답하는 모션 그래픽 영상. 질문별로 이동하고 답변을 글로 읽을 수 있다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a0d18;--panel:#131a30;--line:#33406e;--ink:#eef1ff;--mute:#a3aed0;--sky:#8ea6ff;--tint:#22326f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p,ul{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit;background:none;border:1px solid transparent;border-radius:8px;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:8px 24px}
+header h1{font-size:20px;line-height:1.2;margin-right:auto}
+#links{display:flex;align-items:center;gap:4px}
+#links a{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 10px;border-radius:8px;color:inherit;font-weight:500;white-space:nowrap;text-underline-offset:4px}
+#links a:hover{background:#ffffff24}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,400px);gap:20px;padding:0 24px 24px}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px}
+#missing{padding:12px 16px;margin-top:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+#chapters{display:grid;gap:12px;margin-top:16px}
+#chapters h3{font-size:15px;font-weight:600;color:var(--mute);margin-bottom:4px}
+#chapters div div{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:6px}
+#chapters button{min-height:44px;padding:6px 12px;text-align:left;border-color:var(--line);line-height:1.35}
+#chapters button:hover,#answer button:hover{background:var(--panel)}
+#chapters b{font:600 15px "IBM Plex Mono",Menlo,Consolas,monospace;color:var(--sky);margin-right:8px}
+#chapters [aria-current=true],#answer [aria-current=true]{background:var(--tint);border-color:var(--sky)}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:14px;align-content:start}
+#group{color:var(--sky);font-weight:600}
+#question{font-size:19px;line-height:1.45}
+#answer{display:grid;gap:4px}
+#answer button{display:block;width:100%;min-height:44px;padding:8px 12px;text-align:left}
+#basis h3{font-size:15px;color:var(--mute);font-weight:600}
+#basis a{display:inline-block;padding:4px 0;font:15px "IBM Plex Mono",Menlo,Consolas,monospace;color:var(--sky)}
+#keys{display:flex;gap:8px}
+#keys button{flex:1;min-height:44px;font-weight:600;background:var(--tint);border-color:var(--line)}
+.small{font-size:14px;color:var(--mute)}
+[hidden]{display:none!important}
+@media(max-width:999px){main{grid-template-columns:minmax(0,1fr)}#film{display:contents}#chapters{order:1;margin-top:0}#missing{margin-top:0}}
+@media(max-width:620px){header,main{padding-inline:16px}header h1{width:100%}#links{margin-left:-10px}#chapters div div{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><h1>Mini Git 평가 답변 영상</h1><nav id="links" aria-label="관련 링크"><a href="https://newids.github.io/codyssey-b5-2/">시연 재생기</a><a href="https://newids.github.io/codyssey-b5-2/video/">가이드 영상</a><a href="https://github.com/newids/codyssey-b5-2" aria-label="GitHub 저장소" title="GitHub 저장소"><svg viewBox="0 0 16 16" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a></nav></header>
+<main>
+<div id="film">
+<video id="video" controls playsinline preload="metadata" aria-label="평가 질문 20개와 답변을 차례로 설명하는 영상">
+<source src="evaluation.mp4" type="video/mp4">
+<source id="online" src="https://newids.github.io/codyssey-b5-2/evaluation/evaluation.mp4" type="video/mp4">
+</video>
+<p id="missing" role="status" hidden>영상을 불러오지 못했습니다. 저장소에서 열었다면 <code>python3 demo/evaluation/render_evaluation.py</code>로 먼저 녹화하세요. 질문과 답변은 글로 읽을 수 있습니다.</p>
+<nav id="chapters" aria-label="평가 질문으로 이동"></nav>
+</div>
+<aside aria-label="질문과 답변"><p id="group"></p><h2 id="question"></h2><ul id="answer"></ul><div id="basis"></div><div id="keys"><button id="prev">이전 질문</button><button id="next">다음 질문</button></div><p class="small">답변을 누르면 그 대목부터 재생합니다. 나레이션은 AI 합성 음성입니다.</p></aside>
+</main>
+<script>
+{
+const SCENES=[{"id":"intro","name":"소개","group":"","question":"","start":0.0,"dur":9.33,"lines":[[0.6,"B5-2 Mini Git 평가 질문 20개에 차례로 답합니다."],[4.07,"화면의 결과는 이 저장소의 코드를 실행해 얻은 값입니다."]],"basis":[]},{"id":"1-1","name":"INIT","group":"기능 동작","question":"INIT \u003cuser_name> 실행 후 main 브랜치/HEAD/현재 사용자 설정이 정상적으로 초기화되어 있는가?","start":9.33,"dur":19.03,"lines":[[6.1,"INIT을 실행하면 빈 저장소와 main 브랜치가 생깁니다."],[9.83,"HEAD는 main을 가리킵니다. 첫 커밋 전이라 main은 비어 있습니다."],[14.87,"현재 사용자는 입력한 이름 Alice로 정해집니다."]],"basis":["mini_git/repository.py","demo/01_basic.txt"]},{"id":"1-2","name":"BRANCH와 SWITCH","group":"기능 동작","question":"BRANCH \u003cname> 생성 후 SWITCH \u003cname> 로 전환되며, 이후 COMMIT 이 해당 브랜치에 반영되는가?","start":28.36,"dur":21.72,"lines":[[6.39,"BRANCH는 지금 커밋을 가리키는 이름표를 하나 더 만듭니다."],[11.41,"SWITCH는 HEAD만 feature로 옮깁니다."],[14.6,"이제 COMMIT하면 feature만 새 커밋으로 이동합니다."],[18.06,"main은 처음 커밋에 그대로 있습니다."]],"basis":["mini_git/repository.py","tests/test_repository.py"]},{"id":"1-3","name":"LOG 순서","group":"기능 동작","question":"LOG 가 \"부모 커밋이 자식 커밋보다 먼저\" 출력되도록 동작하는가?","start":50.08,"dur":18.95,"lines":[[5.4,"LOG를 실행한 결과입니다. 줄마다 부모 hash가 함께 나옵니다."],[10.16,"선을 따라가면 부모는 언제나 자식보다 위에 있습니다."],[14.22,"merge 커밋도 두 부모가 모두 나온 뒤에 출력됩니다."]],"basis":["mini_git/graph.py","demo/02_graph.txt"]},{"id":"1-4","name":"PATH","group":"기능 동작","question":"PATH \u003ca> \u003cb> 가 경로가 있으면 최단 경로를, 없으면 No path 를 출력하는가?","start":69.03,"dur":21.32,"lines":[[5.9,"merge를 거치면 2칸, 처음 커밋으로 돌면 3칸입니다. 짧은 쪽을 출력합니다."],[12.42,"길이가 같으면 hash가 사전순으로 앞서는 경로를 고릅니다."],[16.61,"이어지지 않은 두 커밋에는 No path를 출력합니다."]],"basis":["mini_git/graph.py","demo/02_graph.txt","demo/05_bonus.txt"]},{"id":"1-5","name":"ANCESTORS","group":"기능 동작","question":"ANCESTORS \u003chash> 가 모든 조상을 빠짐없이 출력하는가?","start":90.35,"dur":17.35,"lines":[[5.4,"Release 커밋에서 부모를 따라가며 만난 커밋을 모두 모읍니다."],[10.01,"조상 5개가 가까운 순서로 나옵니다."],[12.97,"두 길이 만나는 처음 커밋도 한 번만 나옵니다."]],"basis":["mini_git/graph.py","tests/test_graph.py"]},{"id":"1-6","name":"SEARCH와 정렬","group":"기능 동작","question":"SEARCH \u003ckeyword> / SEARCH --author=\u003cname> / LOG --sort-by=date|author 가 요구사항대로 동작하는가?","start":107.7,"dur":24.55,"lines":[[7.67,"LOGIN으로 검색해도 login이 든 커밋 2개를 찾습니다."],[11.99,"--author=Bob은 Bob의 커밋 2개만 보여 줍니다."],[16.0,"--sort-by=date는 만든 시각 순서입니다."],[18.71,"--sort-by=author는 작성자 이름순이고, 같은 작성자끼리는 시각 순서입니다."]],"basis":["mini_git/commands.py","mini_git/repository.py","demo/03_search_sort.txt"]},{"id":"2-1","name":"책임 분리","group":"설계 설명","question":"커밋 저장소/브랜치/HEAD/사용자 정보를 어떤 구조로 분리했고, 각 책임을 설명할 수 있는가?","start":132.25,"dur":23.64,"lines":[[5.4,"Repository 안에서 필드마다 맡은 일을 하나씩 나눴습니다."],[9.57,"HEAD는 브랜치 이름을, 브랜치는 커밋 hash를 가리킵니다."],[13.62,"탐색, 정렬, 색인, 커밋 생성은 별도 모듈에 있습니다."],[18.23,"Repository는 상태를 지키고 알고리즘은 불러 쓰기만 합니다."]],"basis":["mini_git/repository.py"]},{"id":"2-2","name":"hash와 중복 방지","group":"설계 설명","question":"커밋 hash로 빠르게 조회하기 위해 어떤 키-값 구조를 사용했고, 중복/충돌을 어떻게 방지했는지 설명할 수 있는가?","start":155.89,"dur":25.29,"lines":[[6.24,"hash를 키로 하는 dict라서 평균 O(1)에 커밋을 찾습니다."],[10.3,"순번, 작성자, 메시지로 SHA-1을 계산해 앞 7자리를 씁니다."],[15.87,"7자리가 이미 있으면 한 자리씩 늘려 겹치지 않게 합니다."],[20.42,"같은 메시지로 200번 커밋해도 hash 200개가 모두 다릅니다."]],"basis":["mini_git/commit.py","tests/test_graph.py"]},{"id":"2-3","name":"역색인 갱신","group":"설계 설명","question":"커밋이 추가될 때 역색인(author/keyword)을 어떤 시점에, 어떤 방식으로 갱신하도록 설계했는지 설명할 수 있는가?","start":181.18,"dur":26.35,"lines":[[6.53,"커밋을 저장하고 브랜치를 옮긴 직후, 같은 함수에서 갱신합니다."],[11.56,"메시지를 공백으로 나누고 소문자로 바꿔 단어마다 hash를 붙입니다."],[16.92,"작성자 이름도 소문자로 바꿔 작성자 색인에 넣습니다."],[21.24,"한 메시지에 같은 단어가 반복돼도 한 번만 등록합니다."]],"basis":["mini_git/repository.py","mini_git/inverted_index.py"]},{"id":"2-4","name":"탐색 재사용","group":"설계 설명","question":"LOG, PATH, ANCESTORS 에서 사용하는 그래프 탐색 로직을 어떻게 재사용 가능하게 구성했는지 설명할 수 있는가?","start":207.53,"dur":24.46,"lines":[[6.53,"너비 우선 탐색 하나를 만들고, 이웃을 구하는 함수를 바꿔 끼웁니다."],[11.81,"ANCESTORS는 부모만 이웃으로 봅니다."],[14.69,"PATH는 부모와 자식을 모두 이웃으로 봅니다."],[18.46,"LOG는 PATH와 같은 자식 목록 함수로 위상 정렬을 합니다."]],"basis":["mini_git/graph.py"]},{"id":"2-5","name":"docstring 기준","group":"설계 설명","question":"주요 함수/클래스에 docstring/주석을 어떤 기준으로 작성했는지 설명할 수 있는가?","start":231.99,"dur":21.93,"lines":[[5.4,"첫 줄에는 무엇을 하는 함수인지 씁니다."],[8.47,"알고리즘 함수에는 주로 시간복잡도를, 병합 정렬에는 공간복잡도까지 적었습니다."],[14.82,"왜 그렇게 동작하는지도 남깁니다."],[17.01,"주석은 코드만 봐서는 알기 어려운 의도에만 답니다."]],"basis":["mini_git/sorting.py","docs/04_ANSWERS.md"]},{"id":"3-1","name":"DAG","group":"원리 설명","question":"커밋 그래프가 왜 DAG여야 하는지, 사이클이 생기면 어떤 문제가 발생하는지 설명할 수 있는가?","start":253.92,"dur":27.58,"lines":[[5.41,"커밋은 과거의 부모를 가리킵니다. merge는 부모가 둘이라 트리가 아닌 DAG입니다."],[10.95,"사이클 안에는 시작점이 없고, 방문 기록 없이는 순회가 끝나지 않습니다."],[16.45,"부모를 먼저 출력할 순서도 없어서 CycleError를 냅니다."],[20.25,"부모는 이미 있는 커밋이고 커밋은 바뀌지 않아 사이클이 생기지 않습니다."]],"basis":["mini_git/graph.py","mini_git/commit.py","tests/test_graph.py"]},{"id":"3-2","name":"위상 정렬","group":"원리 설명","question":"LOG 에서 \"부모가 먼저\" 조건을 만족시키기 위해 어떤 접근(예: 위상 정렬 성격의 출력)을 적용했는지 설명할 수 있는가?","start":281.5,"dur":25.33,"lines":[[6.53,"Kahn 위상 정렬입니다. 커밋마다 아직 안 나온 부모 수를 셉니다."],[12.71,"0인 커밋을 꺼내고, 그 자식들의 수를 1씩 줄입니다."],[16.89,"0이 여럿이면 최소 힙이 먼저 만든 커밋을 고릅니다."],[20.83,"모두 꺼내면 부모가 먼저인 순서가 됩니다. O((V+E) log V)입니다."]],"basis":["mini_git/graph.py","mini_git/min_heap.py"]},{"id":"3-3","name":"BFS와 무방향","group":"원리 설명","question":"PATH 에서 최단 경로를 찾기 위해 어떤 알고리즘(예: BFS)을 선택했고, 간선을 무방향으로 정의한 이유를 설명할 수 있는가?","start":306.83,"dur":26.79,"lines":[[6.74,"너비 우선 탐색은 도착 커밋에서 1칸, 2칸 순서로 퍼집니다."],[11.8,"간선의 길이가 모두 같아서 처음 닿은 거리가 최단 거리입니다."],[16.38,"부모 방향으로만 가면 갈라진 두 브랜치는 서로 닿지 못합니다."],[21.04,"무방향이면 공통 조상을 거쳐 두 커밋의 거리를 잴 수 있습니다."]],"basis":["mini_git/graph.py","tests/test_graph.py"]},{"id":"3-4","name":"정렬 복잡도","group":"원리 설명","question":"정렬 알고리즘의 평균/최악 시간복잡도와 안정 정렬 여부를 설명할 수 있는가?","start":333.62,"dur":27.28,"lines":[[5.59,"병합 정렬은 평균과 최악이 모두 O(n log n)이고 안정 정렬입니다."],[10.61,"키가 같으면 왼쪽을 먼저 가져와 원래 순서를 지킵니다."],[15.02,"첫 원소가 피벗인 퀵 정렬은 정렬된 입력에서 O(n²)이 됩니다."],[20.21,"정렬된 3000개를 재 보니 퀵은 약 591ms, 병합은 약 5ms였습니다."]],"basis":["mini_git/sorting.py","demo/player/scenario.py"]},{"id":"3-5","name":"역색인","group":"원리 설명","question":"역색인이 순회 검색보다 빠른 이유를, 자료구조/시간복잡도 관점에서 설명할 수 있는가?","start":360.9,"dur":22.34,"lines":[[5.4,"순회 검색은 커밋 200개의 메시지를 모두 확인합니다."],[9.46,"역색인은 단어로 한 번 찾아 결과 3개만 꺼냅니다. O(1 + k)입니다."],[13.68,"커밋할 때 미리 색인해 두어서 검색이 빨라집니다."],[17.52,"대신 색인을 저장할 메모리와 갱신 비용이 듭니다."]],"basis":["mini_git/inverted_index.py","mini_git/repository.py"]},{"id":"4-1","name":"10배 커지면","group":"확장과 변형","question":"커밋 수가 10배 늘어났을 때 병목이 될 지점을 예측하고, 개선 방향(자료구조/알고리즘)을 설명할 수 있는가?","start":383.24,"dur":29.89,"lines":[[5.96,"PATH는 부를 때마다 자식 목록을 새로 만들고 전체로 퍼집니다. 일이 10배가 됩니다."],[12.79,"자식 목록을 커밋할 때 갱신하고, 양쪽 끝에서 함께 탐색해 줄입니다."],[18.49,"LOG는 생성 순서를 그대로 쓰고, 정렬 결과는 다음 커밋까지 보관합니다."],[23.84,"SEARCH는 흔한 단어가 문제라서 짧은 목록부터 교집합을 구합니다."]],"basis":["mini_git/graph.py","mini_git/sorting.py","docs/04_ANSWERS.md"]},{"id":"4-2","name":"부모 방향만","group":"확장과 변형","question":"PATH 의 간선 정의를 \"부모 방향만 허용\"으로 바꾸면 결과가 어떻게 달라지고, 구현은 무엇을 바꿔야 하는지 설명할 수 있는가?","start":413.13,"dur":24.75,"lines":[[6.74,"도착 커밋이 조상일 때는 그대로 경로가 나옵니다."],[10.44,"형제 브랜치나 자손으로 가는 길은 No path가 됩니다."],[14.62,"거리는 도착 커밋에서 자식 방향으로 재고, 걸을 때는 부모만 따라갑니다."],[20.06,"directed_shortest_path로 구현해 테스트까지 해 두었습니다."]],"basis":["mini_git/graph.py","tests/test_graph.py"]},{"id":"4-3","name":"작성자순과 선후","group":"확장과 변형","question":"LOG --sort-by=author 요구사항이 \"부모-자식 선후도 유지\"로 강화된다면, 어떤 전략으로 해결할지 설명할 수 있는가?","start":437.88,"dur":27.23,"lines":[[6.81,"작성자순으로만 정렬하면 자식이 부모보다 먼저 나올 수 있습니다."],[11.81,"그래서 위상 정렬에서 다음 커밋을 고르는 기준만 작성자로 바꿉니다."],[17.22,"부모가 먼저라는 조건을 지키면서, 가능한 만큼 작성자순이 됩니다."],[22.3,"priority 인자만 바꾸면 되고, 테스트로 확인했습니다."]],"basis":["mini_git/graph.py","tests/test_graph.py"]},{"id":"4-4","name":"카운터와 난수","group":"확장과 변형","question":"해시 생성 방식을 카운터 기반 ↔ 난수 기반으로 바꿀 때 테스트/재현성/디버깅에 미치는 영향을 설명할 수 있는가?","start":465.11,"dur":25.7,"lines":[[6.1,"순번을 쓰면 기대하는 hash를 테스트에 그대로 적을 수 있습니다."],[10.74,"다시 실행해도 hash가 같습니다. 난수라면 매번 달라집니다."],[15.1,"신고받은 hash로 같은 상황을 다시 만들어 볼 수 있습니다."],[19.22,"난수로 바꾼다면 시드를 고정하거나 가짜 생성기를 넣어 테스트합니다."]],"basis":["mini_git/commit.py","docs/04_ANSWERS.md","tests/test_graph.py"]},{"id":"outro","name":"마무리","group":"","question":"","start":490.81,"dur":8.8,"lines":[[0.6,"동작은 출력으로, 설계는 코드로 답했습니다."],[3.74,"직접 실행하면 같은 hash와 같은 결과를 볼 수 있습니다."]],"basis":[]}];
+const REPO='https://github.com/newids/codyssey-b5-2/blob/main/',$=id=>document.getElementById(id),video=$('video');
+const esc=v=>v.replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
+const questions=SCENES.filter(s=>s.question),groups=[...new Set(questions.map(s=>s.id[0]))];
+let shown=-1,wanted=null;
+$('chapters').innerHTML=groups.map(g=>{const mine=questions.filter(s=>s.id[0]===g);
+  return `<div><h3>항목 ${g} ${mine[0].group}</h3><div>${mine.map(s=>`<button data-id="${s.id}" title="${esc(s.question)}"><b>${s.id}</b>${esc(s.name)}</button>`).join('')}</div></div>`}).join('');
+const chapterButtons=[...$('chapters').querySelectorAll('button')];
+/* 오른쪽의 질문, 답변, 근거 파일 */
+function describe(i){
+  if(i===shown)return;
+  shown=i;const s=SCENES[i];
+  $('group').textContent=s.question?`항목 ${s.id}`:s.name;$('question').textContent=s.question||'평가 질문 20개와 답변';
+  $('answer').innerHTML=s.lines.map(([at,line])=>`<li><button data-at="${s.start+at}">${esc(line)}</button></li>`).join('');
+  $('basis').innerHTML=s.basis.length?`<h3>근거</h3><ul>${s.basis.map(p=>`<li><a href="${REPO}${encodeURI(p)}">${esc(p)}</a></li>`).join('')}</ul>`:'';
+  chapterButtons.forEach(b=>b.setAttribute('aria-current',b.dataset.id===s.id));
+}
+function sync(){
+  const now=wanted??video.currentTime,i=Math.max(0,SCENES.findLastIndex(s=>s.start<=now+.01));describe(i);
+  const line=SCENES[i].lines.filter(l=>SCENES[i].start+l[0]<=now+.01).length-1;
+  [...$('answer').querySelectorAll('button')].forEach((b,k)=>b.setAttribute('aria-current',k===line));
+}
+/* 영상 정보를 아직 못 읽었으면 읽은 다음에 옮긴다 */
+function seek(at,play=true){
+  wanted=at;sync();
+  if(play)video.scrollIntoView({block:'nearest'});
+  const move=()=>{video.currentTime=at;wanted=null;if(play)video.play().catch(e=>{if(e.name!=='NotAllowedError'&&e.name!=='AbortError')throw e})};
+  video.readyState?move():video.addEventListener('loadedmetadata',move,{once:true});
+}
+const sceneOf=id=>SCENES.find(s=>s.id===id);
+const step=d=>seek(SCENES[Math.max(0,Math.min(SCENES.length-1,shown+d))].start);
+$('chapters').onclick=e=>{const b=e.target.closest('button');if(b)seek(sceneOf(b.dataset.id).start)};
+$('answer').onclick=e=>{const b=e.target.closest('button');if(b)seek(+b.dataset.at)};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+video.ontimeupdate=video.onseeking=sync;
+$('online').onerror=()=>{$('missing').hidden=false};
+/* 주소 끝에 #3-2처럼 붙이면 그 질문에서 시작한다 */
+const linked=()=>{const s=sceneOf(location.hash.slice(1));if(s)seek(s.start,false)};
+addEventListener('hashchange',linked);sync();linked();
+}
+</script>
+</body>
+</html>

@@ -20,20 +20,20 @@ from concurrent.futures import ProcessPoolExecutor
 from playwright.sync_api import sync_playwright
 
 HERE = pathlib.Path(__file__).resolve().parent
-OUTPUT = HERE / "walkthrough.mp4"
+PAGE, OUTPUT = HERE / "index.html", HERE / "walkthrough.mp4"
 FPS = 30
 WORKERS = max(1, min(6, (os.cpu_count() or 2) - 2))
 SIZE = {"width": 1920, "height": 1080}
 
 
-def shoot(times: list[float], paths: list[str]) -> dict:
+def shoot(times: list[float], paths: list[str], source: pathlib.Path = PAGE) -> dict:
     """시각마다 한 장씩 찍고 영상 정보(전체 길이, 장면, 효과음 시각)를 돌려준다."""
     with sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page(viewport=SIZE)
         errors: list[str] = []
         page.on("pageerror", lambda error: errors.append(str(error)))
-        page.goto((HERE / "index.html").as_uri() + "#capture", wait_until="networkidle")
+        page.goto(source.as_uri() + "#capture", wait_until="networkidle")
         if errors:
             raise RuntimeError(errors[0])
         # 화면에 처음 나올 글자의 글꼴까지 미리 받아 둔다.
@@ -55,54 +55,59 @@ def ffmpeg(*args: str) -> None:
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *args], check=True)
 
 
-def make_sound(info: dict, folder: str) -> str:
+def build_sound(info: dict, track: pathlib.Path) -> None:
     import sound  # 정지 화면만 찍을 때는 음성 모델이 필요 없다.
 
+    sound.build(info, track)
+
+
+def make_sound(info: dict, folder: str, build) -> str:
     track = f"{folder}/sound.wav"
-    sound.build(info, pathlib.Path(track))
+    build(info, pathlib.Path(track))
     return track
 
 
-def merge(picture: str, track: str, folder: str) -> None:
-    """화면은 다시 압축하지 않고 소리를 입혀 OUTPUT에 저장한다."""
+def merge(picture: str, track: str, folder: str, output: pathlib.Path) -> None:
+    """화면은 다시 압축하지 않고 소리를 입혀 output에 저장한다."""
     merged = f"{folder}/merged.mp4"
     ffmpeg("-i", picture, "-i", track, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
            "-metadata", "comment=나레이션은 Supertonic 3로 만든 AI 합성 음성입니다.", "-metadata:s:a:0", "language=kor",
            "-shortest", "-movflags", "+faststart", merged)
-    shutil.move(merged, OUTPUT)
-    print(f"{OUTPUT} ({OUTPUT.stat().st_size:,} bytes)")
+    shutil.move(merged, output)
+    print(f"{output} ({output.stat().st_size:,} bytes)")
 
 
-def record() -> None:
-    info = shoot([], [])
+def record(source: pathlib.Path, output: pathlib.Path, build) -> None:
+    info = shoot([], [], source)
     frames = math.floor(info["total"] * FPS)
     with tempfile.TemporaryDirectory() as folder:
-        track = make_sound(info, folder)   # 원고가 길면 화면을 찍기 전에 바로 멈춘다.
+        track = make_sound(info, folder, build)   # 원고가 길면 화면을 찍기 전에 바로 멈춘다.
         jobs = [range(start, frames, WORKERS) for start in range(WORKERS)]
         with ProcessPoolExecutor(WORKERS) as pool:
-            done = [pool.submit(shoot, [i / FPS for i in job], [f"{folder}/{i:05d}.jpg" for i in job]) for job in jobs]
+            done = [pool.submit(shoot, [i / FPS for i in job], [f"{folder}/{i:05d}.jpg" for i in job], source) for job in jobs]
             for job in done:
                 job.result()
         picture = f"{folder}/picture.mp4"
         ffmpeg("-framerate", str(FPS), "-i", f"{folder}/%05d.jpg",
                "-c:v", "libx264", "-crf", "18", "-preset", "slow", "-pix_fmt", "yuv420p", picture)
-        merge(picture, track, folder)
+        merge(picture, track, folder, output)
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(source: pathlib.Path = PAGE, output: pathlib.Path = OUTPUT, build=build_sound, about: str = __doc__) -> None:
+    """다른 영상도 화면(source), 저장할 파일(output), 소리 만드는 함수(build)를 넘겨 같은 방법으로 녹화한다."""
+    parser = argparse.ArgumentParser(description=about, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--stills", type=float, nargs="+", help="PNG로 저장할 시각(초)")
     parser.add_argument("--sound", action="store_true", help="이미 있는 mp4의 소리만 바꾸기")
     parser.add_argument("--out", default=tempfile.gettempdir(), help="PNG를 저장할 폴더")
     args = parser.parse_args()
     if args.stills:
-        shoot(args.stills, [os.path.join(args.out, f"film_{time:07.2f}.png") for time in args.stills])
+        shoot(args.stills, [os.path.join(args.out, f"film_{time:07.2f}.png") for time in args.stills], source)
         return
     if args.sound:
         with tempfile.TemporaryDirectory() as folder:
-            merge(str(OUTPUT), make_sound(shoot([], []), folder), folder)
+            merge(str(output), make_sound(shoot([], [], source), folder, build), folder, output)
         return
-    record()
+    record(source, output, build)
 
 
 if __name__ == "__main__":

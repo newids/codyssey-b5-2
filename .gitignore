@@ -14,6 +14,7 @@ venv/
 
 # 배포할 때 GitHub Actions가 녹화하는 영상
 demo/video/*.mp4
+demo/evaluation/*.mp4
 
 # Local tool settings
 .serena/
